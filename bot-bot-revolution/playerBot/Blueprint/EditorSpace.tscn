@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://o228yc6qxquy"]
 
 [ext_resource type="PackedScene" uid="uid://bgdd545qy3ual" path="res://playerBot/Blueprint/Background/backgroundGrid.tscn" id="1_c5he3"]
+[ext_resource type="Theme" uid="uid://na71u2kdmo3b" path="res://main_theme.tres" id="1_n367u"]
+[ext_resource type="Script" uid="uid://82rkjof05meq" path="res://playerBot/Blueprint/editor_space.gd" id="2_2px8g"]
 [ext_resource type="PackedScene" uid="uid://d0i3a0wjkau2k" path="res://mechanicalParts/gearScene.tscn" id="2_rtmrw"]
-[ext_resource type="Script" path="res://playerBot/Blueprint/menu_part_item.gd" id="3_item"]
-[ext_resource type="Script" path="res://playerBot/Blueprint/editing_grid.gd" id="4_grid"]
+[ext_resource type="Script" uid="uid://cyrbgchpma8w5" path="res://playerBot/Blueprint/menu_part_item.gd" id="3_item"]
+[ext_resource type="Script" uid="uid://cdjkqonyo2box" path="res://playerBot/Blueprint/editing_grid.gd" id="4_grid"]
 [ext_resource type="PackedScene" uid="uid://wc6hrvsbsash" path="res://mechanicalParts/40toothGear.tscn" id="5_sgear"]
 [ext_resource type="Texture2D" uid="uid://cy5elq78facft" path="res://mechanicalParts/tooth.png" id="6_tooth"]
 [ext_resource type="Texture2D" uid="uid://5hh1m7a1ijnw" path="res://playerBot/Blueprint/dot.png" id="7_dot"]
@@ -20,12 +22,28 @@ corner_radius_top_right = 9
 corner_radius_bottom_right = 9
 corner_radius_bottom_left = 9
 
+[sub_resource type="LabelSettings" id="LabelSettings_c762i"]
+font_size = 40
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Gradient" id="Gradient_daeuk"]
+offsets = PackedFloat32Array(0.4, 0.41, 0.59, 0.6)
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_pgmyc"]
+gradient = SubResource("Gradient_daeuk")
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+
 [sub_resource type="Theme" id="Theme_c5he3"]
 
 [node name="EditorSpace" type="Control" unique_id=1505347396]
 z_index = -1
 layout_mode = 3
 anchors_preset = 0
+theme = ExtResource("1_n367u")
+script = ExtResource("2_2px8g")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1310302408]
 layout_mode = 0
@@ -46,6 +64,7 @@ theme_override_constants/separation = 12
 [node name="Label" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1579702082]
 layout_mode = 2
 text = "Parts"
+label_settings = SubResource("LabelSettings_c762i")
 horizontal_alignment = 1
 
 [node name="GearItem" type="TextureRect" parent="PanelContainer/VBoxContainer" unique_id=224124609]
@@ -74,6 +93,16 @@ expand_mode = 1
 stretch_mode = 5
 script = ExtResource("3_item")
 
+[node name="WallButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1843222686]
+layout_mode = 2
+toggle_mode = true
+text = "Wall Piece"
+icon = SubResource("GradientTexture2D_pgmyc")
+
+[node name="ClearWalls" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1552542008]
+layout_mode = 2
+text = "Clear Walls"
+
 [node name="EditingGrid" type="PanelContainer" parent="." unique_id=379249141]
 layout_mode = 0
 offset_left = 241.0
@@ -97,3 +126,6 @@ render_target_update_mode = 4
 
 [node name="40ToothGear" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=579158803 instance=ExtResource("2_rtmrw")]
 position = Vector2(365, 155)
+
+[connection signal="toggled" from="PanelContainer/VBoxContainer/WallButton" to="." method="_on_wall_button_toggled"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/ClearWalls" to="." method="_on_clear_walls_pressed"]
