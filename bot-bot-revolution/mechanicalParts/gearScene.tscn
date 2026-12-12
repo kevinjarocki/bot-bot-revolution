@@ -6,9 +6,12 @@
 [ext_resource type="Script" uid="uid://dnwfipxv568ri" path="res://mechanicalParts/gear_drawing.gd" id="3_balqg"]
 [ext_resource type="Texture2D" uid="uid://cy5elq78facft" path="res://mechanicalParts/tooth.png" id="4_d5up0"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_d5up0"]
+resource_local_to_scene = true
+radius = 110.125
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_8ma7j"]
 resource_local_to_scene = true
-radius = 113.0
 
 [node name="Gear" type="Node2D" unique_id=579158803]
 script = ExtResource("1_8bg7y")
@@ -16,18 +19,25 @@ data = ExtResource("2_onl06")
 
 [node name="gearDrawing" type="Node2D" parent="." unique_id=8637574]
 script = ExtResource("3_balqg")
-teeth = 21
-radius_per_tooth = 9.0
+teeth = 40
 tooth_texture = ExtResource("4_d5up0")
 
-[node name="gearArea" type="Area2D" parent="." unique_id=1142921721]
+[node name="meshArea" type="Area2D" parent="." unique_id=1918827377]
+collision_layer = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="gearArea" unique_id=1977651252]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="meshArea" unique_id=1964742267]
+shape = SubResource("CircleShape2D_d5up0")
+
+[node name="bodyArea" type="Area2D" parent="." unique_id=1142921721]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bodyArea" unique_id=1977651252]
 shape = SubResource("CircleShape2D_8ma7j")
+debug_color = Color(0.70196074, 0.17503338, 0.19598708, 0.41960785)
 
 [node name="crankArt" type="Sprite2D" parent="." unique_id=1467965794]
 visible = false
 modulate = Color(0.21133202, 0.2117647, 0.036273487, 1)
+position = Vector2(50, 0)
 texture = ExtResource("1_8ma7j")
 
-[connection signal="input_event" from="gearArea" to="." method="_on_gear_area_input_event"]
+[connection signal="input_event" from="bodyArea" to="." method="_on_gear_area_input_event"]
