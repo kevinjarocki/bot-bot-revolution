@@ -16,7 +16,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-
 func _on_ui_button_mouse_entered() -> void:
 	var sound = AudioStreamPlayer.new()
 	sound.stream = hover_sound
@@ -36,7 +35,6 @@ func _on_btn_play_pressed() -> void:
 	sound.play()
 	get_tree().change_scene_to_file("res://playerBot/Blueprint/EditorSpace.tscn")
 
-
 func _on_btn_quit_pressed() -> void:
 	var sound = sound_scene.instantiate()
 	get_tree().root.add_child(sound)
@@ -44,3 +42,9 @@ func _on_btn_quit_pressed() -> void:
 		get_tree().quit()
 	)
 	sound.play()
+
+func _on_btnsandbox_pressed() -> void:
+	var sound = sound_scene.instantiate()
+	get_tree().root.add_child(sound)
+	sound.play()
+	get_tree().change_scene_to_file("res://levels/sandbox.tscn")
