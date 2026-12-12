@@ -1,16 +1,26 @@
 extends Control
 
 var sound_scene = preload("res://mainMenu/buttonClickAudio.tscn")
+var hover_sound_scene = preload("res://mainMenu/buttonHoverAudio.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$InfoPanel.visible = false
+	for button in $VBoxContainer.get_children():
+		if button is Button:
+			button.mouse_entered.connect(_on_ui_button_mouse_entered)
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+
+func _on_ui_button_mouse_entered() -> void:
+	var sound = hover_sound_scene.instantiate()
+	get_tree().root.add_child(sound)
+	sound.play()
 
 
 func _on_btn_info_pressed() -> void:
