@@ -5,6 +5,6 @@
 
 [node name="BackgroundMusic" type="AudioStreamPlayer" unique_id=764882926]
 stream = ExtResource("1_music")
-volume_db = -39.148
+volume_db = -36.107
 autoplay = true
 script = ExtResource("2_music")
