@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bgdd545qy3ual"]
 
-[ext_resource type="PackedScene" uid="uid://d0i3a0wjkau2k" path="res://mechanicalParts/40toothGear.tscn" id="1_p4uur"]
+[ext_resource type="PackedScene" uid="uid://d0i3a0wjkau2k" path="res://mechanicalParts/gearScene.tscn" id="1_p4uur"]
 
 [sub_resource type="Gradient" id="Gradient_tjrlb"]
 offsets = PackedFloat32Array(0, 0.4511628)
