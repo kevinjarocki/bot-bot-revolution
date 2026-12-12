@@ -3,18 +3,20 @@
 [ext_resource type="Script" uid="uid://urem4gpk2swq" path="res://mechanicalParts/gearScript.gd" id="1_8bg7y"]
 [ext_resource type="Texture2D" uid="uid://5hh1m7a1ijnw" path="res://playerBot/Blueprint/dot.png" id="1_8ma7j"]
 [ext_resource type="Resource" uid="uid://dlrhrf7v1vq8i" path="res://mechanicalParts/40tooth.tres" id="2_onl06"]
+[ext_resource type="Script" uid="uid://dnwfipxv568ri" path="res://mechanicalParts/gear_drawing.gd" id="3_balqg"]
+[ext_resource type="Texture2D" uid="uid://cy5elq78facft" path="res://mechanicalParts/tooth.png" id="4_d5up0"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8ma7j"]
-radius = 111.01801
+resource_local_to_scene = true
+radius = 113.0
 
-[node name="40ToothGear" type="Node2D" unique_id=579158803]
+[node name="Gear" type="Node2D" unique_id=579158803]
 script = ExtResource("1_8bg7y")
 data = ExtResource("2_onl06")
 
-[node name="gearArt" type="Sprite2D" parent="." unique_id=1117607928]
-modulate = Color(0.5, 0.4225, 0.19, 1)
-scale = Vector2(5, 4.348)
-texture = ExtResource("1_8ma7j")
+[node name="gearDrawing" type="Node2D" parent="." unique_id=8637574]
+script = ExtResource("3_balqg")
+tooth_texture = ExtResource("4_d5up0")
 
 [node name="gearArea" type="Area2D" parent="." unique_id=1142921721]
 
@@ -22,6 +24,7 @@ texture = ExtResource("1_8ma7j")
 shape = SubResource("CircleShape2D_8ma7j")
 
 [node name="crankArt" type="Sprite2D" parent="." unique_id=1467965794]
+visible = false
 modulate = Color(0.21133202, 0.2117647, 0.036273487, 1)
 texture = ExtResource("1_8ma7j")
 
