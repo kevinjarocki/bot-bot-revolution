@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://wc6hrvsbsash" path="res://mechanicalParts/40toothGear.tscn" id="5_sgear"]
 [ext_resource type="Texture2D" uid="uid://cy5elq78facft" path="res://mechanicalParts/tooth.png" id="6_tooth"]
 [ext_resource type="Texture2D" uid="uid://5hh1m7a1ijnw" path="res://playerBot/Blueprint/dot.png" id="7_dot"]
+[ext_resource type="Script" uid="uid://dnwfipxv568ri" path="res://mechanicalParts/gear_drawing.gd" id="8_geardraw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ljcrk"]
 bg_color = Color(0.24819998, 0.48106986, 0.73, 1)
@@ -68,14 +69,28 @@ text = "Parts"
 label_settings = SubResource("LabelSettings_c762i")
 horizontal_alignment = 1
 
-[node name="GearItem" type="TextureRect" parent="PanelContainer/VBoxContainer" unique_id=224124609]
-custom_minimum_size = Vector2(0, 64)
+[node name="GearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer" unique_id=224124609]
+custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
-texture = ExtResource("6_tooth")
-expand_mode = 1
-stretch_mode = 5
+stretch = true
 script = ExtResource("3_item")
 part_scene = ExtResource("2_rtmrw")
+
+[node name="SubViewport" type="SubViewport" parent="PanelContainer/VBoxContainer/GearItem" unique_id=224124610]
+transparent_bg = true
+handle_input_locally = false
+gui_disable_input = true
+size = Vector2i(190, 72)
+render_target_update_mode = 4
+
+[node name="Camera2D" type="Camera2D" parent="PanelContainer/VBoxContainer/GearItem/SubViewport" unique_id=224124611]
+zoom = Vector2(0.58, 0.58)
+
+[node name="SampleGear" type="Node2D" parent="PanelContainer/VBoxContainer/GearItem/SubViewport" unique_id=224124612]
+script = ExtResource("8_geardraw")
+teeth = 22
+radius_per_tooth = 2.4
+tooth_texture = ExtResource("6_tooth")
 
 [node name="SpriteGearItem" type="TextureRect" parent="PanelContainer/VBoxContainer" unique_id=700074461]
 custom_minimum_size = Vector2(0, 64)
@@ -115,7 +130,6 @@ theme = SubResource("Theme_c5he3")
 [node name="SubViewportContainer" type="SubViewportContainer" parent="EditingGrid" unique_id=1536928218]
 layout_mode = 2
 stretch = true
-script = ExtResource("4_grid")
 
 [node name="SubViewport" type="SubViewport" parent="EditingGrid/SubViewportContainer" unique_id=134784671]
 handle_input_locally = false
@@ -137,6 +151,15 @@ data = ExtResource("3_sf88b")
 [node name="RevolutionCore2" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=762140172 instance=ExtResource("2_rtmrw")]
 position = Vector2(556, 114)
 data = ExtResource("3_sf88b")
+
+[node name="DropTarget" type="Control" parent="EditingGrid" unique_id=1121654903]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("4_grid")
+
+[connection signal="toggled" from="PanelContainer/VBoxContainer/WallButton" to="." method="_on_wall_button_toggled"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/ClearWalls" to="." method="_on_clear_walls_pressed"]
+
 
 [node name="Launch" type="Button" parent="." unique_id=812370798]
 layout_mode = 0
