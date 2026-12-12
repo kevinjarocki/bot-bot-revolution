@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bgdd545qy3ual"]
+
+[ext_resource type="PackedScene" uid="uid://d0i3a0wjkau2k" path="res://mechanicalParts/40toothGear.tscn" id="1_p4uur"]
+
+[sub_resource type="Gradient" id="Gradient_tjrlb"]
+offsets = PackedFloat32Array(0, 0.4511628)
+colors = PackedColorArray(0.8557075, 0.9575537, 1, 1, 0.037804425, 0.5392803, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_4tboo"]
+frequency = 0.0476
+fractal_gain = 1.215
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4tboo"]
+noise = SubResource("FastNoiseLite_4tboo")
+color_ramp = SubResource("Gradient_tjrlb")
+
+[sub_resource type="Gradient" id="Gradient_nqm85"]
+offsets = PackedFloat32Array(0.3627907, 0.80465114)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vb0hl"]
+gradient = SubResource("Gradient_nqm85")
+width = 50
+height = 50
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.35, 0.35)
+
+[node name="Blueprint" type="Node2D" unique_id=1702808960]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=400309393]
+layer = -1
+
+[node name="Background" type="TextureRect" parent="CanvasLayer" unique_id=5110818]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+mouse_filter = 2
+texture = SubResource("NoiseTexture2D_4tboo")
+
+[node name="Dots" type="TextureRect" parent="CanvasLayer" unique_id=1439692795]
+texture_filter = 2
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_enabled = true
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_vb0hl")
+stretch_mode = 1
+
+[node name="40ToothGear" parent="." unique_id=579158803 instance=ExtResource("1_p4uur")]
+position = Vector2(408, 418)

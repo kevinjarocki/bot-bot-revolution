@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://d0i3a0wjkau2k"]
+
+[ext_resource type="Script" uid="uid://urem4gpk2swq" path="res://mechanicalParts/gearScript.gd" id="1_8bg7y"]
+[ext_resource type="Texture2D" uid="uid://5hh1m7a1ijnw" path="res://playerBot/Blueprint/dot.png" id="1_8ma7j"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8ma7j"]
+radius = 111.01801
+
+[node name="40ToothGear" type="Node2D" unique_id=579158803]
+script = ExtResource("1_8bg7y")
+
+[node name="gearArt" type="Sprite2D" parent="." unique_id=1117607928]
+modulate = Color(0.5, 0.4225, 0.19, 1)
+scale = Vector2(5, 4.348)
+texture = ExtResource("1_8ma7j")
+
+[node name="gearArea" type="Area2D" parent="." unique_id=1142921721]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="gearArea" unique_id=1977651252]
+shape = SubResource("CircleShape2D_8ma7j")
+
+[connection signal="input_event" from="gearArea" to="." method="_on_gear_area_input_event"]
