@@ -1,0 +1,53 @@
+name: "Build & Deploy Bot-Bot Revolution (Windows)"
+
+on: 
+  push:
+    branches: [ main ]
+  workflow_dispatch: # Allows manual trigger from the GitHub Actions UI
+
+env:
+  GODOT_VERSION: 4.8
+  EXPORT_NAME: bot-bot-revolution
+  ITCH_USERNAME: kevinjarocki
+  ITCH_GAME_ID: bot-bot-revolution
+
+jobs:
+  export-windows:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Setup Godot
+        uses: solarlabyrinth/action-setup-godot@v2
+        with:
+          version: ${{ env.GODOT_VERSION }}-stable
+
+      - name: Build Windows
+        run: |
+          mkdir -p build/windows
+          # Note: The preset name "Windows" must match the name in your Export dialog
+          godot --headless --export-release "Windows" build/windows/${{ env.EXPORT_NAME }}.exe
+
+      - name: Setup Butler (Itch.io)
+        uses: remarkablegames/setup-butler@v2
+
+      - name: Deploy to Itch.io
+        run: |
+          butler push build/windows ${{ env.ITCH_USERNAME }}/${{ env.ITCH_GAME_ID }}:windows
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+
+  print-link:
+    name: Display Project Link for Daniel
+    needs: export-windows # This ensures the link prints only after a successful deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Display Project Link for Daniel
+        run: |
+          echo "## Build Successful! 🚀" >> $GITHUB_STEP_SUMMARY
+          echo "Project URL: https://${{ env.ITCH_USERNAME }}.itch.io/${{ env.ITCH_GAME_ID }}" >> $GITHUB_STEP_SUMMARY
+          echo "::notice::View build at https://${{ env.ITCH_USERNAME }}.itch.io/${{ env.ITCH_GAME_ID }}"
