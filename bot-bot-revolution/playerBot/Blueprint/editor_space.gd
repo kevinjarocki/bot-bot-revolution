@@ -2,6 +2,7 @@ extends Control
 
 var wallToggle = false
 var line2Dnode: Line2D
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	line2Dnode = Line2D.new()
@@ -31,4 +32,9 @@ func _on_wall_button_toggled(toggled_on: bool) -> void:
 
 func _on_clear_walls_pressed() -> void:
 	line2Dnode.clear_points()
+	pass # Replace with function body.
+
+
+func _on_launch_pressed() -> void:
+	get_tree().change_scene_to_file("res://levels/sandbox.tscn")
 	pass # Replace with function body.
