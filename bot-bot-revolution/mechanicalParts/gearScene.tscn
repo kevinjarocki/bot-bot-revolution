@@ -8,10 +8,11 @@
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_d5up0"]
 resource_local_to_scene = true
-radius = 110.125
+radius = 22.125
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8ma7j"]
 resource_local_to_scene = true
+radius = 15.375
 
 [node name="Gear" type="Node2D" unique_id=579158803]
 script = ExtResource("1_8bg7y")
@@ -19,11 +20,13 @@ data = ExtResource("2_onl06")
 
 [node name="gearDrawing" type="Node2D" parent="." unique_id=8637574]
 script = ExtResource("3_balqg")
-teeth = 40
+teeth = 22
+radius_per_tooth = 2.4
 tooth_texture = ExtResource("4_d5up0")
 
 [node name="meshArea" type="Area2D" parent="." unique_id=1918827377]
 collision_layer = 2
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="meshArea" unique_id=1964742267]
 shape = SubResource("CircleShape2D_d5up0")
@@ -40,4 +43,6 @@ modulate = Color(0.21133202, 0.2117647, 0.036273487, 1)
 position = Vector2(50, 0)
 texture = ExtResource("1_8ma7j")
 
+[connection signal="area_entered" from="meshArea" to="." method="_on_mesh_area_area_entered"]
+[connection signal="area_exited" from="meshArea" to="." method="_on_mesh_area_area_exited"]
 [connection signal="input_event" from="bodyArea" to="." method="_on_gear_area_input_event"]

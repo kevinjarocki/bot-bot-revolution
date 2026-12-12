@@ -8,6 +8,7 @@ radius = 111.01801
 
 [node name="40ToothGear" type="Node2D" unique_id=579158803]
 script = ExtResource("1_8bg7y")
+meshModifier = 0
 
 [node name="gearArt" type="Sprite2D" parent="." unique_id=1117607928]
 modulate = Color(0.5, 0.4225, 0.19, 1)
