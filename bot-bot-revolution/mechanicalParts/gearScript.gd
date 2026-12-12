@@ -3,7 +3,11 @@ extends Node2D
 
 @export var data: gearData:
 	set(value):
+		if data and data.changed.is_connected(apply_data):
+			data.changed.disconnect(apply_data)
 		data = value
+		if data:
+			data.changed.connect(apply_data)
 		if is_node_ready():
 			apply_data()
 
@@ -15,13 +19,8 @@ var dragging = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
-	
-	
-	if data.hasCrank:
-		$crankArt.visible = true
-	else:
-		$crankArt.visible = false
+	apply_data()
+
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

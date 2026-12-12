@@ -60,6 +60,7 @@ stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="EditingGrid/SubViewportContainer" unique_id=134784671]
 handle_input_locally = false
+physics_object_picking = true
 size = Vector2i(875, 320)
 render_target_update_mode = 4
 

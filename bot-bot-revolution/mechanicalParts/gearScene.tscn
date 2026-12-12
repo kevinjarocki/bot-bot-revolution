@@ -16,6 +16,8 @@ data = ExtResource("2_onl06")
 
 [node name="gearDrawing" type="Node2D" parent="." unique_id=8637574]
 script = ExtResource("3_balqg")
+teeth = 21
+radius_per_tooth = 9.0
 tooth_texture = ExtResource("4_d5up0")
 
 [node name="gearArea" type="Area2D" parent="." unique_id=1142921721]
