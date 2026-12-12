@@ -39,7 +39,10 @@ func _physics_process(delta: float) -> void:
 	if dragging:
 		global_position = get_global_mouse_position().snapped(Vector2(12,12))
 	#moving according to toothRate always. toothRate is a resultant. We set toothrate either by motors or by 
-	rotate(toothRate/data.teeth*TAU*delta)
+	if stalledFrame >= Engine.get_physics_frames() -1:
+		print("joseph stalin")
+	else:
+		rotate(toothRate/data.teeth*TAU*delta)
 	#start of the chain, motors drive themselves
 	if data.isMotorized:
 		driveGear(data.teeth*data.motorSpeed/60, null)
@@ -75,8 +78,10 @@ func stallGear():
 
 func driveGear(rate: float, driver: Gear):
 	var frame = Engine.get_physics_frames()
+	if stalledFrame == frame:
+		print("no drivin we stall")
 	#if someone else is trying to power me but im already powered
-	if data.isMotorized and driver != null:
+	elif data.isMotorized and driver != null:
 		if is_equal_approx(data.teeth*data.motorSpeed/60, rate):
 			print("Add torque")
 		else:
