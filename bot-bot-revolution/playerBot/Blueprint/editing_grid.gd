@@ -2,9 +2,19 @@ extends Control
 
 const SNAP_SIZE := Vector2(24, 24)
 const DraggableSprite := preload("res://playerBot/Blueprint/draggable_sprite.gd")
+const PLACEMENT_SOUNDS := [
+	preload("res://audio/sounds/mine1.wav"),
+	preload("res://audio/sounds/mine2.wav"),
+	#preload("res://audio/sounds/mine3.wav"),
+	#preload("res://audio/sounds/mine4.wav"),
+	preload("res://audio/sounds/hitMetal1.wav"),
+	preload("res://audio/sounds/hitMetal2.wav"),
+	preload("res://audio/sounds/hitMetal3.wav"),
+]
 
 @onready var viewport: SubViewport = $"../SubViewportContainer/SubViewport"
 @onready var blueprint: Node2D = $"../SubViewportContainer/SubViewport/Blueprint"
+@onready var placement_sound: AudioStreamPlayer = $PlacementSound
 
 
 func _notification(what: int) -> void:
@@ -57,3 +67,5 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
 	if part:
 		part.position = drop_pos
 		blueprint.add_child(part)
+		placement_sound.stream = PLACEMENT_SOUNDS.pick_random()
+		placement_sound.play()
