@@ -6,7 +6,10 @@ var meshList: Array[Gear] = []
 var toothRate := 0.0:
 	set(value):
 		toothRate = value
-var previousToothRate := 0.0
+
+var drivenFrame := -1
+#i dont THINK i need this since two guys both stalling the same geasr isnt really a problem its still stalled. but keeping just to avoid weird behavior from 2 commands at the same time
+var stalledFrame := -1
 @export_range(2.1,10) var meshModifier: int = 4
 @export var data: gearData:
 	set(value):
@@ -37,33 +40,13 @@ func _physics_process(delta: float) -> void:
 		global_position = get_global_mouse_position().snapped(Vector2(12,12))
 	#moving according to toothRate always. toothRate is a resultant. We set toothrate either by motors or by 
 	rotate(toothRate/data.teeth*TAU*delta)
-	
+	#start of the chain, motors drive themselves
 	if data.isMotorized:
-		if meshList.size() == 0:
-			toothRate = data.teeth*data.motorSpeed/60
-		else:
-			previousToothRate = -meshList[0].toothRate
-			for gearIndex in meshList:
-				#are they motorized? Actually i dont care, motorized or not i need to mesh
-				if is_equal_approx(toothRate, -gearIndex.toothRate):
-					print("Add torque later")
-				else:
-					print("stall")
-					toothRate = 0
-	#if im not motorized, check if i can inherit
-	else:
-		if meshList.size()>0:
-			previousToothRate = -meshList[0].toothRate
-			for gearIndex in meshList:
-				if is_equal_approx(-gearIndex.toothRate,previousToothRate):
-					toothRate = previousToothRate
-					print("sync'd gears")
-				else:
-					toothRate = 0
-					print("Stalled 2")
-				
-		else:
-			toothRate = 0
+		driveGear(data.teeth*data.motorSpeed/60, null)
+	#if noone pushed me this frame or last frame i do nothing im unpowered
+	if drivenFrame < Engine.get_physics_frames() - 1:
+		toothRate = 0
+
 
 				
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -75,6 +58,41 @@ func _input(event: InputEvent) -> void:
 		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed() == false:
 			dragging = false
 			dropped.emit()
+			
+
+func stallGear():
+	var frame = Engine.get_physics_frames()
+	if stalledFrame == frame:
+		#already stalled do nothing
+		pass
+	else:
+		toothRate = 0
+		for otherGear in meshList:
+			otherGear.stallGear()
+		
+
+func driveGear(rate: float, driver: Gear):
+	var frame = Engine.get_physics_frames()
+	#if someone else is trying to power me but im already powered
+	if data.isMotorized and driver != null:
+		if is_equal_approx(data.teeth*data.motorSpeed/60, rate):
+			print("Add torque")
+		else:
+			stallGear()
+	#if someone else tried to drive the gear this frame
+	elif drivenFrame == frame:
+		#check if they are syncd
+		if is_equal_approx(rate,toothRate):
+			print("Add torque")
+		else:
+			stallGear()
+	else:
+		toothRate = rate
+		drivenFrame = frame
+		#once ive recieved power, propopagate it out to everyone im touching (except the guy who gave ME the power)
+		for otherGears in meshList:
+			if otherGears != driver:
+				otherGears.driveGear(-rate,self)
 			
 func apply_data():
 	if data == null:
