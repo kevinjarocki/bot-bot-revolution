@@ -74,7 +74,6 @@ script = ExtResource("3_osowc")
 [node name="btnQuit" type="Button" parent="VBoxContainer" unique_id=458539703]
 layout_mode = 2
 text = "Quit"
-script = ExtResource("3_osowc")
 
 [node name="InfoPanel" type="Label" parent="." unique_id=1559138192]
 layout_mode = 0
@@ -86,3 +85,4 @@ Add various mechanical parts (mainly gears) to a motor to convert the motor's co
 
 [connection signal="pressed" from="VBoxContainer/btnPlay" to="." method="_on_btn_play_pressed"]
 [connection signal="pressed" from="VBoxContainer/btnInfo" to="." method="_on_btn_info_pressed"]
+[connection signal="pressed" from="VBoxContainer/btnQuit" to="." method="_on_btn_quit_pressed"]

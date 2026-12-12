@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://o228yc6qxquy"]
 
 [ext_resource type="PackedScene" uid="uid://bgdd545qy3ual" path="res://playerBot/Blueprint/Background/backgroundGrid.tscn" id="1_c5he3"]
+[ext_resource type="PackedScene" uid="uid://d0i3a0wjkau2k" path="res://mechanicalParts/gearScene.tscn" id="2_rtmrw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ljcrk"]
 bg_color = Color(0.24819998, 0.48106986, 0.73, 1)
@@ -17,6 +18,7 @@ corner_radius_bottom_left = 9
 [sub_resource type="Theme" id="Theme_c5he3"]
 
 [node name="EditorSpace" type="Control" unique_id=1505347396]
+z_index = -1
 layout_mode = 3
 anchors_preset = 0
 
@@ -58,7 +60,10 @@ stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="EditingGrid/SubViewportContainer" unique_id=134784671]
 handle_input_locally = false
+physics_object_picking = true
 size = Vector2i(875, 320)
 render_target_update_mode = 4
 
 [node name="Blueprint" parent="EditingGrid/SubViewportContainer/SubViewport" unique_id=1702808960 instance=ExtResource("1_c5he3")]
+
+[node name="40ToothGear" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=579158803 instance=ExtResource("2_rtmrw")]

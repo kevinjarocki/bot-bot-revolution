@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://d0i3a0wjkau2k"]
+[gd_scene format=3 uid="uid://wc6hrvsbsash"]
 
 [ext_resource type="Script" uid="uid://urem4gpk2swq" path="res://mechanicalParts/gearScript.gd" id="1_8bg7y"]
 [ext_resource type="Texture2D" uid="uid://5hh1m7a1ijnw" path="res://playerBot/Blueprint/dot.png" id="1_8ma7j"]

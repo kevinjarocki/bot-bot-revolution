@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dn6uudvtq4arn"]
+
+[ext_resource type="AudioStream" uid="uid://bjgcgyjp4ujl4" path="res://audio/music/audioknap-robot-436700.mp3" id="1_music"]
+[ext_resource type="Script" uid="uid://dd7yge8ljrn7t" path="res://mainMenu/background_music.gd" id="2_music"]
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" unique_id=764882926]
+stream = ExtResource("1_music")
+volume_db = -36.107
+autoplay = true
+script = ExtResource("2_music")
