@@ -19,7 +19,7 @@ func _process(delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	if dragging:
-		if event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed() == false:
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed() == false:
 			dragging = false
 			dropped.emit()
 
