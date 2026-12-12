@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://d0pb0xogu8pn0"]
+
+[ext_resource type="Script" uid="uid://ch83f76yrh0rj" path="res://levels/basic_line.gd" id="1_whpuv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7he1i"]
+size = Vector2(100, 6)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_t1whe"]
+
+[node name="Sandbox" type="Node2D" unique_id=907282274]
+
+[node name="basicLine" type="StaticBody2D" parent="." unique_id=1229313390]
+script = ExtResource("1_whpuv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="basicLine" unique_id=539321254]
+position = Vector2(50, 0)
+shape = SubResource("RectangleShape2D_7he1i")
+
+[node name="Line2D" type="Line2D" parent="basicLine" unique_id=107853736]
+material = SubResource("ShaderMaterial_t1whe")
+position = Vector2(23, -4)
+scale = Vector2(2.580357, 6.75)
+points = PackedVector2Array(-0.7750864, 0, 100, 0)
+width = 6.0

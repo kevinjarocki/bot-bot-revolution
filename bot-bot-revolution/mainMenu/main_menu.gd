@@ -15,3 +15,8 @@ func _process(delta: float) -> void:
 func _on_btn_info_pressed() -> void:
 	$InfoPanel.visible = !$InfoPanel.visible
 	pass # Replace with function body.
+
+
+func _on_btn_play_pressed() -> void:
+	get_tree().change_scene_to_file("res://playerBot/Blueprint/EditorSpace.tscn")
+	pass # Replace with function body.
