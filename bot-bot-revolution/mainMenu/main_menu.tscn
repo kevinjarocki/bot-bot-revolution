@@ -3,10 +3,23 @@
 [ext_resource type="Theme" uid="uid://na71u2kdmo3b" path="res://main_theme.tres" id="1_27owx"]
 [ext_resource type="Script" uid="uid://cy0u1n2wta4r" path="res://mainMenu/main_menu.gd" id="2_phg2d"]
 [ext_resource type="Script" uid="uid://dp5ou1vqohs1e" path="res://mainMenu/btnSound.gd" id="3_osowc"]
-[ext_resource type="PackedScene" uid="uid://ba4nk752qdayf" path="res://mainMenu/buttonClickAudio.tscn" id="4_ha25l"]
+
+[sub_resource type="Gradient" id="Gradient_tjrlb"]
+offsets = PackedFloat32Array(0, 0.4511628)
+colors = PackedColorArray(0.8557075, 0.9575537, 1, 1, 0.037804425, 0.5392803, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_4tboo"]
+frequency = 0.0476
+fractal_gain = 1.215
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_osowc"]
+noise = SubResource("FastNoiseLite_4tboo")
+color_ramp = SubResource("Gradient_tjrlb")
 
 [sub_resource type="LabelSettings" id="LabelSettings_470mv"]
 font_size = 32
+outline_size = 11
+outline_color = Color(0, 0, 0, 1)
 
 [node name="MainMenu" type="Control" unique_id=1994138077]
 layout_mode = 3
@@ -17,6 +30,18 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_27owx")
 script = ExtResource("2_phg2d")
+
+[node name="Background" type="TextureRect" parent="." unique_id=717396146]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+mouse_filter = 2
+texture = SubResource("NoiseTexture2D_osowc")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1963050449]
 layout_mode = 1
@@ -40,7 +65,6 @@ label_settings = SubResource("LabelSettings_470mv")
 [node name="btnPlay" type="Button" parent="VBoxContainer" unique_id=1571090938]
 layout_mode = 2
 text = "Play"
-script = ExtResource("3_osowc")
 
 [node name="btnInfo" type="Button" parent="VBoxContainer" unique_id=1229398656]
 layout_mode = 2
@@ -60,6 +84,5 @@ text = "Welcome to our game!
 In here you design a bot to traverse various obstacles and fight other bots
 Add various mechanical parts (mainly gears) to a motor to convert the motor's constant revolutions into desirable movements."
 
-[node name="ButtonSound" parent="." unique_id=678818904 instance=ExtResource("4_ha25l")]
-
+[connection signal="pressed" from="VBoxContainer/btnPlay" to="." method="_on_btn_play_pressed"]
 [connection signal="pressed" from="VBoxContainer/btnInfo" to="." method="_on_btn_info_pressed"]

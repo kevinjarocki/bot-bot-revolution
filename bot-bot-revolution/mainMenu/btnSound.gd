@@ -1,5 +1,6 @@
 extends Button
 
+var sound_scene = preload("res://mainMenu/buttonClickAudio.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -12,5 +13,7 @@ func _process(delta: float) -> void:
 	pass
 
 func _on_pressed():
-	var x = get_tree().current_scene.find_child("ButtonSound")
-	x.play()
+	var sound = sound_scene.instantiate()
+	get_tree().current_scene.add_child(sound)
+	sound.play()
+	
