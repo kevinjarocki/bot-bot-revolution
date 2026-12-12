@@ -46,9 +46,6 @@ layout_mode = 2
 [node name="Label3" type="Label" parent="PanelContainer/VBoxContainer" unique_id=700074461]
 layout_mode = 2
 
-[node name="40ToothGear" parent="PanelContainer/VBoxContainer" unique_id=579158803 instance=ExtResource("2_rtmrw")]
-position = Vector2(403, 413)
-
 [node name="EditingGrid" type="PanelContainer" parent="." unique_id=379249141]
 layout_mode = 0
 offset_left = 241.0
@@ -63,7 +60,10 @@ stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="EditingGrid/SubViewportContainer" unique_id=134784671]
 handle_input_locally = false
+physics_object_picking = true
 size = Vector2i(875, 320)
 render_target_update_mode = 4
 
 [node name="Blueprint" parent="EditingGrid/SubViewportContainer/SubViewport" unique_id=1702808960 instance=ExtResource("1_c5he3")]
+
+[node name="40ToothGear" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=579158803 instance=ExtResource("2_rtmrw")]

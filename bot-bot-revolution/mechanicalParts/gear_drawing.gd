@@ -1,5 +1,8 @@
 @tool
 extends Node2D
+var radius: float:
+	get:
+		return teeth * radius_per_tooth
 
 @export var teeth := 10:
 	set(value):
@@ -22,7 +25,6 @@ extends Node2D
 func _ready() -> void:
 	pass # Replace with function body.
 func _draw():
-	var radius = teeth * radius_per_tooth
 	draw_arc(Vector2.ZERO, radius, 0, TAU, 64, Color.WHITE, 2.0, true)
 	for i in teeth:
 		var angle = TAU * i/teeth
