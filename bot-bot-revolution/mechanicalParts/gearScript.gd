@@ -67,8 +67,10 @@ func stallGear():
 		pass
 	else:
 		toothRate = 0
+		stalledFrame = frame
 		for otherGear in meshList:
 			otherGear.stallGear()
+		
 		
 
 func driveGear(rate: float, driver: Gear):

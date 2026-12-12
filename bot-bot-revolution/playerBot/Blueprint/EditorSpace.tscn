@@ -2,9 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://bgdd545qy3ual" path="res://playerBot/Blueprint/Background/backgroundGrid.tscn" id="1_c5he3"]
 [ext_resource type="PackedScene" uid="uid://d0i3a0wjkau2k" path="res://mechanicalParts/gearScene.tscn" id="2_rtmrw"]
+[ext_resource type="Script" uid="uid://cyrbgchpma8w5" path="res://playerBot/Blueprint/menu_part_item.gd" id="3_item"]
 [ext_resource type="Resource" uid="uid://b1kfov0ssuote" path="res://mechanicalParts/revolutionCore.tres" id="3_sf88b"]
-[ext_resource type="Script" path="res://playerBot/Blueprint/menu_part_item.gd" id="3_item"]
-[ext_resource type="Script" path="res://playerBot/Blueprint/editing_grid.gd" id="4_grid"]
+[ext_resource type="Script" uid="uid://cdjkqonyo2box" path="res://playerBot/Blueprint/editing_grid.gd" id="4_grid"]
 [ext_resource type="PackedScene" uid="uid://wc6hrvsbsash" path="res://mechanicalParts/40toothGear.tscn" id="5_sgear"]
 [ext_resource type="Texture2D" uid="uid://cy5elq78facft" path="res://mechanicalParts/tooth.png" id="6_tooth"]
 [ext_resource type="Texture2D" uid="uid://5hh1m7a1ijnw" path="res://playerBot/Blueprint/dot.png" id="7_dot"]
