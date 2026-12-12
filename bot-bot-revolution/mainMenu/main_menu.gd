@@ -1,7 +1,7 @@
 extends Control
 
 var sound_scene = preload("res://mainMenu/buttonClickAudio.tscn")
-var hover_sound_scene = preload("res://mainMenu/buttonHoverAudio.tscn")
+var hover_sound = preload("res://audio/sounds/uiHover2.wav")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -18,8 +18,10 @@ func _process(delta: float) -> void:
 
 
 func _on_ui_button_mouse_entered() -> void:
-	var sound = hover_sound_scene.instantiate()
+	var sound = AudioStreamPlayer.new()
+	sound.stream = hover_sound
 	get_tree().root.add_child(sound)
+	sound.finished.connect(sound.queue_free)
 	sound.play()
 
 
