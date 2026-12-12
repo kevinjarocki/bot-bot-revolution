@@ -8,11 +8,11 @@ var radius: float:
 	set(value):
 		teeth = value
 		queue_redraw()
-@export var radius_per_tooth := 1.2:
+@export var radius_per_tooth := 3.6:
 	set(value):
 		radius_per_tooth = value
 		queue_redraw()
-@export var tooth_size := Vector2(15, 13.5):
+@export var tooth_size := Vector2(36, 30):
 	set(value):
 		tooth_size = value
 		queue_redraw()
