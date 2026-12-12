@@ -53,9 +53,9 @@ func _unhandled_input(event: InputEvent) -> void:
 				pin2Node.motor_target_velocity = -wheelForce
 				wheel2State += 1
 				$RightWheel/Arrow.visible = true
-				$LeftWheel/Arrow.scale.x = $LeftWheel/Arrow.scale.x * -1
+				$RightWheel/Arrow.scale.x = $RightWheel/Arrow.scale.x * -1
 			elif wheel2State == 3:
-				$LeftWheel/Arrow.scale.x = $LeftWheel/Arrow.scale.x * -1
+				$RightWheel/Arrow.scale.x = $RightWheel/Arrow.scale.x * -1
 				pin2Node.motor_enabled = false
 				wheel2State = 0
 				$RightWheel/Arrow.visible = false
