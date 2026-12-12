@@ -2,6 +2,8 @@
 
 [ext_resource type="Theme" uid="uid://na71u2kdmo3b" path="res://main_theme.tres" id="1_27owx"]
 [ext_resource type="Script" uid="uid://cy0u1n2wta4r" path="res://mainMenu/main_menu.gd" id="2_phg2d"]
+[ext_resource type="Script" uid="uid://dp5ou1vqohs1e" path="res://mainMenu/btnSound.gd" id="3_osowc"]
+[ext_resource type="PackedScene" uid="uid://ba4nk752qdayf" path="res://mainMenu/buttonClickAudio.tscn" id="4_ha25l"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_470mv"]
 font_size = 32
@@ -38,14 +40,17 @@ label_settings = SubResource("LabelSettings_470mv")
 [node name="btnPlay" type="Button" parent="VBoxContainer" unique_id=1571090938]
 layout_mode = 2
 text = "Play"
+script = ExtResource("3_osowc")
 
 [node name="btnInfo" type="Button" parent="VBoxContainer" unique_id=1229398656]
 layout_mode = 2
 text = "Info"
+script = ExtResource("3_osowc")
 
 [node name="btnQuit" type="Button" parent="VBoxContainer" unique_id=458539703]
 layout_mode = 2
 text = "Quit"
+script = ExtResource("3_osowc")
 
 [node name="InfoPanel" type="Label" parent="." unique_id=1559138192]
 layout_mode = 0
@@ -54,5 +59,7 @@ offset_bottom = 16.0
 text = "Welcome to our game!
 In here you design a bot to traverse various obstacles and fight other bots
 Add various mechanical parts (mainly gears) to a motor to convert the motor's constant revolutions into desirable movements."
+
+[node name="ButtonSound" parent="." unique_id=678818904 instance=ExtResource("4_ha25l")]
 
 [connection signal="pressed" from="VBoxContainer/btnInfo" to="." method="_on_btn_info_pressed"]
