@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://na71u2kdmo3b"]
+
+[ext_resource type="FontFile" uid="uid://dtg0727s5ixgw" path="res://styles/Lekton-Regular.ttf" id="1_470mv"]
+
+[resource]
+Button/fonts/font = ExtResource("1_470mv")
+Label/fonts/font = ExtResource("1_470mv")
