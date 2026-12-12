@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://82rkjof05meq" path="res://playerBot/Blueprint/editor_space.gd" id="2_2px8g"]
 [ext_resource type="PackedScene" uid="uid://d0i3a0wjkau2k" path="res://mechanicalParts/gearScene.tscn" id="2_rtmrw"]
 [ext_resource type="Script" uid="uid://cyrbgchpma8w5" path="res://playerBot/Blueprint/menu_part_item.gd" id="3_item"]
+[ext_resource type="Resource" uid="uid://b1kfov0ssuote" path="res://mechanicalParts/revolutionCore.tres" id="3_sf88b"]
 [ext_resource type="Script" uid="uid://cdjkqonyo2box" path="res://playerBot/Blueprint/editing_grid.gd" id="4_grid"]
 [ext_resource type="PackedScene" uid="uid://wc6hrvsbsash" path="res://mechanicalParts/40toothGear.tscn" id="5_sgear"]
 [ext_resource type="Texture2D" uid="uid://cy5elq78facft" path="res://mechanicalParts/tooth.png" id="6_tooth"]
@@ -129,3 +130,12 @@ position = Vector2(365, 155)
 
 [connection signal="toggled" from="PanelContainer/VBoxContainer/WallButton" to="." method="_on_wall_button_toggled"]
 [connection signal="pressed" from="PanelContainer/VBoxContainer/ClearWalls" to="." method="_on_clear_walls_pressed"]
+[node name="RevolutionCore" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=290595803 instance=ExtResource("2_rtmrw")]
+position = Vector2(122, 191)
+data = ExtResource("3_sf88b")
+
+[node name="Gear" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=201398341 instance=ExtResource("2_rtmrw")]
+
+[node name="RevolutionCore2" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=762140172 instance=ExtResource("2_rtmrw")]
+position = Vector2(556, 114)
+data = ExtResource("3_sf88b")
