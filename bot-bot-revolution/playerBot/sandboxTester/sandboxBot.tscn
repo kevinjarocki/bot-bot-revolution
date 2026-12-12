@@ -59,6 +59,11 @@ offset_right = 7.0
 offset_bottom = 10.0
 text = "A"
 
+[node name="Arrow" type="Line2D" parent="LeftWheel" unique_id=171551363]
+visible = false
+points = PackedVector2Array(-19, -10, -14, -16, -8, -20, -1, -21, 5, -21, 11, -18, 17, -13, 12, -13, 17, -19, 17, -13)
+width = 2.0
+
 [node name="RightWheelPin" type="PinJoint2D" parent="." unique_id=1963097063]
 position = Vector2(-61, -1)
 node_a = NodePath("..")
@@ -90,3 +95,8 @@ offset_top = -12.0
 offset_right = 6.0
 offset_bottom = 11.0
 text = "D"
+
+[node name="Arrow" type="Line2D" parent="RightWheel" unique_id=398772740]
+visible = false
+points = PackedVector2Array(-19, -10, -14, -16, -8, -20, -1, -21, 5, -21, 11, -18, 17, -13, 12, -13, 17, -19, 17, -13)
+width = 2.0

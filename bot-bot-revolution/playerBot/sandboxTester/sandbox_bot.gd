@@ -20,41 +20,45 @@ func _unhandled_input(event: InputEvent) -> void:
 			if wheel1State == 0:
 				$LeftWheelPin.motor_enabled = true
 				$LeftWheelPin.motor_target_velocity = wheelForce
-				print ("spinning CW")
+				$LeftWheel/Arrow.visible = true
 				wheel1State += 1
 			elif wheel1State == 1:
 				$LeftWheelPin.motor_enabled = false
 				wheel1State += 1
-				print ("off")
+				$LeftWheel/Arrow.visible = false
 			elif wheel1State == 2:
 				$LeftWheelPin.motor_enabled = true
 				$LeftWheelPin.motor_target_velocity = -wheelForce
-				print ("spinning CCW")
 				wheel1State += 1
+				$LeftWheel/Arrow.visible = true
+				$LeftWheel/Arrow.scale.x = $LeftWheel/Arrow.scale.x * -1
 			elif wheel1State == 3:
+				$LeftWheel/Arrow.scale.x = $LeftWheel/Arrow.scale.x * -1
 				$LeftWheelPin.motor_enabled = false
 				wheel1State = 0
-				print ("off")
+				$LeftWheel/Arrow.visible = false
 		
 		if event.keycode == KEY_D:
 			if wheel2State == 0:
 				pin2Node.motor_enabled = true
 				pin2Node.motor_target_velocity = wheelForce
-				print ("spinning CW")
 				wheel2State += 1
+				$RightWheel/Arrow.visible = true
 			elif wheel2State == 1:
 				pin2Node.motor_enabled = false
 				wheel2State += 1
-				print ("off")
+				$RightWheel/Arrow.visible = false
 			elif wheel2State == 2:
 				pin2Node.motor_enabled = true
 				pin2Node.motor_target_velocity = -wheelForce
-				print ("spinning CCW")
 				wheel2State += 1
+				$RightWheel/Arrow.visible = true
+				$LeftWheel/Arrow.scale.x = $LeftWheel/Arrow.scale.x * -1
 			elif wheel2State == 3:
+				$LeftWheel/Arrow.scale.x = $LeftWheel/Arrow.scale.x * -1
 				pin2Node.motor_enabled = false
 				wheel2State = 0
-				print ("off")
+				$RightWheel/Arrow.visible = false
 		
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
