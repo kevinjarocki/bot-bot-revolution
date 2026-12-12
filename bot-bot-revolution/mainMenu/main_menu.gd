@@ -1,5 +1,6 @@
 extends Control
 
+var sound_scene = preload("res://mainMenu/buttonClickAudio.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -18,5 +19,7 @@ func _on_btn_info_pressed() -> void:
 
 
 func _on_btn_play_pressed() -> void:
+	var sound = sound_scene.instantiate()
+	get_tree().root.add_child(sound)
+	sound.play()
 	get_tree().change_scene_to_file("res://playerBot/Blueprint/EditorSpace.tscn")
-	pass # Replace with function body.
