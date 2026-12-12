@@ -22,17 +22,9 @@ func _ready() -> void:
 		pos + (height/2 * -direction.orthogonal() + (length*direction)),
 		pos + (height/2 * -direction.orthogonal()),
 	])
-	
-	print(pos)
-	print(length)
-	print(direction)
-	print(height)
-	print(colNode.polygon)
-
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	
 	pass

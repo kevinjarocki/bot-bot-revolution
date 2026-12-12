@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ch83f76yrh0rj" path="res://levels/basic_line.gd" id="1_whpuv"]
 [ext_resource type="Script" uid="uid://vgx53pon3w8g" path="res://levels/line_2d.gd" id="2_whpuv"]
+[ext_resource type="PackedScene" uid="uid://cxh8s2sj4acsj" path="res://playerBot/sandboxTester/sandboxBot.tscn" id="3_85hcc"]
 
 [node name="Sandbox" type="Node2D" unique_id=907282274]
 
@@ -69,3 +70,19 @@ jitterStrength = 1
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine8" unique_id=313944145]
 polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="basicLine9" type="StaticBody2D" parent="." unique_id=1209261144]
+position = Vector2(425, 128)
+script = ExtResource("1_whpuv")
+
+[node name="Line2D" type="Line2D" parent="basicLine9" unique_id=2115197219]
+points = PackedVector2Array(-488, -51, 88, -1)
+width = 8.0
+script = ExtResource("2_whpuv")
+jitterStrength = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine9" unique_id=337747111]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="SandboxBot" parent="." unique_id=1194291812 instance=ExtResource("3_85hcc")]
+position = Vector2(87, 2)
