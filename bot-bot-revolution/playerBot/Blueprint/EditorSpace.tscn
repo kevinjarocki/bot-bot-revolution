@@ -90,6 +90,7 @@ zoom = Vector2(0.58, 0.58)
 script = ExtResource("8_geardraw")
 teeth = 22
 radius_per_tooth = 2.4
+tooth_size = Vector2(15, 13.5)
 tooth_texture = ExtResource("6_tooth")
 
 [node name="SpriteGearItem" type="TextureRect" parent="PanelContainer/VBoxContainer" unique_id=700074461]
