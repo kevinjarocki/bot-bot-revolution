@@ -1,0 +1,54 @@
+name: "Build & Deploy Bot-Bot Revolution (Web)"
+
+on: 
+  push:
+    branches: [ main ]
+  workflow_dispatch: 
+
+env:
+  GODOT_VERSION: 4.8
+  EXPORT_NAME: index  # Recommended to use 'index' for web builds
+  ITCH_USERNAME: kevinjarocki
+  ITCH_GAME_ID: bot-bot-revolution
+
+jobs:
+  export-web:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Setup Godot
+        uses: solarlabyrinth/action-setup-godot@v2
+        with:
+          version: ${{ env.GODOT_VERSION }}-stable
+
+      - name: Build Web
+        run: |
+          mkdir -p build/web
+          # IMPORTANT: The preset name "Web" must exist in your Godot Export presets
+          godot --headless --export-release "Web" build/web/${{ env.EXPORT_NAME }}.html
+
+      - name: Setup Butler (Itch.io)
+        uses: remarkablegames/setup-butler@v2
+
+      - name: Deploy to Itch.io
+        run: |
+          # Pushing to the :web channel tells Itch to use the browser player
+          butler push build/web ${{ env.ITCH_USERNAME }}/${{ env.ITCH_GAME_ID }}:web
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+
+  print-link:
+    needs: export-web # This ensures the link prints only after a successful deploy
+    name: Display Project Link for Daniel
+    runs-on: ubuntu-latest
+    steps:
+      - name: Display Project Link for Daniel
+        run: |
+          echo "## Build Successful! 🚀" >> $GITHUB_STEP_SUMMARY
+          echo "Project URL: https://${{ env.ITCH_USERNAME }}.itch.io/${{ env.ITCH_GAME_ID }}" >> $GITHUB_STEP_SUMMARY
+          echo "::notice::View build at https://${{ env.ITCH_USERNAME }}.itch.io/${{ env.ITCH_GAME_ID }}"
