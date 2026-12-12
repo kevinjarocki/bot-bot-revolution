@@ -159,3 +159,16 @@ script = ExtResource("4_grid")
 
 [connection signal="toggled" from="PanelContainer/VBoxContainer/WallButton" to="." method="_on_wall_button_toggled"]
 [connection signal="pressed" from="PanelContainer/VBoxContainer/ClearWalls" to="." method="_on_clear_walls_pressed"]
+
+
+[node name="Launch" type="Button" parent="." unique_id=812370798]
+layout_mode = 0
+offset_left = 1043.0
+offset_top = 5.0
+offset_right = 1151.0
+offset_bottom = 63.0
+text = "Send it"
+
+[connection signal="toggled" from="PanelContainer/VBoxContainer/WallButton" to="." method="_on_wall_button_toggled"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/ClearWalls" to="." method="_on_clear_walls_pressed"]
+[connection signal="pressed" from="Launch" to="." method="_on_launch_pressed"]
