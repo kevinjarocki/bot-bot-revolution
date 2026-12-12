@@ -1,7 +1,11 @@
+@tool
 class_name gearData
 extends Resource
 
-@export var teeth := 10
+@export var teeth := 10:
+	set(value):
+		teeth = value
+		emit_changed()
 
 @export_group("Motor")
 @export var isMotorized := false
