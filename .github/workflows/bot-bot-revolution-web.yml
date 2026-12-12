@@ -27,6 +27,7 @@ jobs:
           version: ${{ env.GODOT_VERSION }}-stable
 
       - name: Build Web
+        working-directory: bot-bot-revolution
         run: |
           mkdir -p build/web
           # IMPORTANT: The preset name "Web" must exist in your Godot Export presets
@@ -36,6 +37,7 @@ jobs:
         uses: remarkablegames/setup-butler@v2
 
       - name: Deploy to Itch.io
+        working-directory: bot-bot-revolution
         run: |
           # Pushing to the :web channel tells Itch to use the browser player
           butler push build/web ${{ env.ITCH_USERNAME }}/${{ env.ITCH_GAME_ID }}:web
