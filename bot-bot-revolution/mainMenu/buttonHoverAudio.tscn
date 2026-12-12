@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="AudioStream" path="res://audio/sounds/uiHover2.wav" id="1_hover"]
+[ext_resource type="Script" path="res://mainMenu/button_hover_audio.gd" id="2_hover"]
+
+[node name="ButtonHoverAudio" type="AudioStreamPlayer"]
+stream = ExtResource("1_hover")
+script = ExtResource("2_hover")
