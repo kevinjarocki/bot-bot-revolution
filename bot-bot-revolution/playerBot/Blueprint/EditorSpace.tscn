@@ -67,3 +67,4 @@ render_target_update_mode = 4
 [node name="Blueprint" parent="EditingGrid/SubViewportContainer/SubViewport" unique_id=1702808960 instance=ExtResource("1_c5he3")]
 
 [node name="40ToothGear" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=579158803 instance=ExtResource("2_rtmrw")]
+position = Vector2(365, 155)

@@ -8,11 +8,11 @@ var radius: float:
 	set(value):
 		teeth = value
 		queue_redraw()
-@export var radius_per_tooth := 10.0:
+@export var radius_per_tooth := 2.4:
 	set(value):
 		radius_per_tooth = value
 		queue_redraw()
-@export var tooth_size := Vector2(30, 27):
+@export var tooth_size := Vector2(15, 13.5):
 	set(value):
 		tooth_size = value
 		queue_redraw()
@@ -29,7 +29,7 @@ func _draw():
 	for i in teeth:
 		var angle = TAU * i/teeth
 		var dir = Vector2.from_angle(angle)
-		draw_set_transform(dir*radius, angle + TAU /4 )
+		draw_set_transform(dir*(radius + tooth_size.y/2), angle + TAU /4 )
 		draw_texture_rect(tooth_texture, Rect2(Vector2(-tooth_size.x/2,-tooth_size.y/2),tooth_size),false)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
