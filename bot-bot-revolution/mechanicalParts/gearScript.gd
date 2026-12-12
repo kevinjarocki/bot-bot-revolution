@@ -37,7 +37,11 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint(): return
 	if dragging:
-		global_position = get_global_mouse_position().snapped(Vector2(12,12))
+		var targetSpot = get_global_mouse_position().snapped(Vector2(12, 12))
+		if spotIsFree(targetSpot):
+			global_position = targetSpot
+		else:
+			pass  # blocked, gear stays on its last good dot
 	#moving according to toothRate always. toothRate is a resultant. We set toothrate either by motors or by 
 	if stalledFrame >= Engine.get_physics_frames() -1:
 		print("joseph stalin")
@@ -101,6 +105,23 @@ func driveGear(rate: float, driver: Gear):
 			if otherGears != driver:
 				otherGears.driveGear(-rate,self)
 			
+func spotIsFree(targetSpot: Vector2) -> bool:
+	var spaceState = get_world_2d().direct_space_state
+
+	var query = PhysicsShapeQueryParameters2D.new()
+	query.shape = $bodyArea/CollisionShape2D.shape
+	query.transform = Transform2D(0, targetSpot)
+	query.collision_mask = 2            # layer 2 = gearMesh
+	query.collide_with_areas = true     # teeth are Areas, off by default
+	query.collide_with_bodies = false   # we only care about teeth
+	query.exclude = [$meshArea.get_rid()]  # don't hit my own teeth
+
+	var hits = spaceState.intersect_shape(query)
+	if hits.is_empty():
+		return true
+	else:
+		return false
+
 func apply_data():
 	if data == null:
 		return

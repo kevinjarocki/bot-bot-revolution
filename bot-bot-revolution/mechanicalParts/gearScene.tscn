@@ -26,12 +26,13 @@ tooth_texture = ExtResource("4_d5up0")
 
 [node name="meshArea" type="Area2D" parent="." unique_id=1918827377]
 collision_layer = 2
-collision_mask = 2
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="meshArea" unique_id=1964742267]
 shape = SubResource("CircleShape2D_d5up0")
 
 [node name="bodyArea" type="Area2D" parent="." unique_id=1142921721]
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="bodyArea" unique_id=1977651252]
 shape = SubResource("CircleShape2D_8ma7j")
