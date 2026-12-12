@@ -33,3 +33,12 @@ func _on_btn_play_pressed() -> void:
 	get_tree().root.add_child(sound)
 	sound.play()
 	get_tree().change_scene_to_file("res://playerBot/Blueprint/EditorSpace.tscn")
+
+
+func _on_btn_quit_pressed() -> void:
+	var sound = sound_scene.instantiate()
+	get_tree().root.add_child(sound)
+	sound.finished.connect(func() -> void:
+		get_tree().quit()
+	)
+	sound.play()
