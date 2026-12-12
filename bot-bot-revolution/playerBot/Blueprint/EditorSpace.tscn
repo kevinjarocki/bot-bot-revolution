@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://o228yc6qxquy"]
+
+[ext_resource type="PackedScene" uid="uid://bgdd545qy3ual" path="res://playerBot/Blueprint/Background/backgroundGrid.tscn" id="1_c5he3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ljcrk"]
+bg_color = Color(0.24819998, 0.48106986, 0.73, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.265625, 0.265625, 0.265625, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="Theme" id="Theme_c5he3"]
+
+[node name="EditorSpace" type="Control" unique_id=1505347396]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1310302408]
+layout_mode = 0
+offset_right = 1158.0
+offset_bottom = 648.0
+color = Color(0.1794, 0.21298333, 0.26, 1)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=493976056]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 650.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ljcrk")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=200549706]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1579702082]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="PanelContainer/VBoxContainer" unique_id=224124609]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="PanelContainer/VBoxContainer" unique_id=700074461]
+layout_mode = 2
+
+[node name="EditingGrid" type="PanelContainer" parent="." unique_id=379249141]
+layout_mode = 0
+offset_left = 241.0
+offset_top = 291.0
+offset_right = 1116.0
+offset_bottom = 611.0
+theme = SubResource("Theme_c5he3")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="EditingGrid" unique_id=1536928218]
+layout_mode = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="EditingGrid/SubViewportContainer" unique_id=134784671]
+handle_input_locally = false
+size = Vector2i(875, 320)
+render_target_update_mode = 4
+
+[node name="Blueprint" parent="EditingGrid/SubViewportContainer/SubViewport" unique_id=1702808960 instance=ExtResource("1_c5he3")]
