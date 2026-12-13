@@ -1,16 +1,6 @@
 [gd_scene format=3 uid="uid://bgdd545qy3ual"]
 
-[sub_resource type="Gradient" id="Gradient_tjrlb"]
-offsets = PackedFloat32Array(0, 0.4511628)
-colors = PackedColorArray(0.8557075, 0.9575537, 1, 1, 0.037804425, 0.5392803, 1, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_4tboo"]
-frequency = 0.0476
-fractal_gain = 1.215
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4tboo"]
-noise = SubResource("FastNoiseLite_4tboo")
-color_ramp = SubResource("Gradient_tjrlb")
+[ext_resource type="Texture2D" uid="uid://c35hiqvenlx0d" path="res://levels/BlueprintNoiseTexture.tres" id="1_p4uur"]
 
 [sub_resource type="Gradient" id="Gradient_nqm85"]
 offsets = PackedFloat32Array(0.3627907, 0.80465114)
@@ -38,7 +28,7 @@ grow_vertical = 2
 size_flags_horizontal = 17
 size_flags_vertical = 17
 mouse_filter = 2
-texture = SubResource("NoiseTexture2D_4tboo")
+texture = ExtResource("1_p4uur")
 
 [node name="Dots" type="TextureRect" parent="CanvasLayer" unique_id=1439692795]
 texture_filter = 2

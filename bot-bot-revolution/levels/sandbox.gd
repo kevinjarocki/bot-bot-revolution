@@ -15,7 +15,8 @@ func _ready() -> void:
 					child.isLive = true
 	#BotHolder.playerBot.position = position
 	add_child(playerBotInst)
-	print(playerBotInst.get_children())
+	$Editor.scale = $Editor.scale*3
+	$Editor.reparent(playerBotInst)
 
 	pass # Replace with function body.
 
