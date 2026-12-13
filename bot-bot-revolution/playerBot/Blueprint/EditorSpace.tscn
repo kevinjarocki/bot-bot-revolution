@@ -8,11 +8,12 @@
 [ext_resource type="Resource" uid="uid://b1kfov0ssuote" path="res://mechanicalParts/revolutionCore.tres" id="3_sf88b"]
 [ext_resource type="Script" uid="uid://cdjkqonyo2box" path="res://playerBot/Blueprint/editing_grid.gd" id="4_grid"]
 [ext_resource type="Resource" uid="uid://dlrhrf7v1vq8i" path="res://mechanicalParts/40tooth.tres" id="5_64ljf"]
-[ext_resource type="PackedScene" uid="uid://wc6hrvsbsash" path="res://mechanicalParts/40toothGear.tscn" id="5_sgear"]
 [ext_resource type="Texture2D" uid="uid://cy5elq78facft" path="res://mechanicalParts/tooth.png" id="6_tooth"]
 [ext_resource type="Texture2D" uid="uid://5hh1m7a1ijnw" path="res://playerBot/Blueprint/dot.png" id="7_dot"]
 [ext_resource type="Script" uid="uid://dnwfipxv568ri" path="res://mechanicalParts/gear_drawing.gd" id="8_geardraw"]
 [ext_resource type="Script" uid="uid://ctut8vrg77jp7" path="res://playerBot/Blueprint/blueprint_delete_overlay.gd" id="9_delete"]
+[ext_resource type="PackedScene" uid="uid://dx7ttsbf88ies" path="res://mechanicalParts/wheel.tscn" id="10_ryris"]
+[ext_resource type="AudioStream" uid="uid://4aiswoqi3dx" path="res://audio/sounds/purchaseFail.wav" id="14_vhdxi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ljcrk"]
 bg_color = Color(0.24819998, 0.48106986, 0.73, 1)
@@ -90,31 +91,21 @@ size = Vector2i(190, 72)
 render_target_update_mode = 4
 
 [node name="Camera2D" type="Camera2D" parent="PanelContainer/VBoxContainer/GearItem/SubViewport" unique_id=224124611]
+anchor_mode = 0
 zoom = Vector2(0.58, 0.58)
 
 [node name="SampleGear" type="Node2D" parent="PanelContainer/VBoxContainer/GearItem/SubViewport" unique_id=224124612]
 script = ExtResource("8_geardraw")
-teeth = 22
-radius_per_tooth = 2.4
-tooth_size = Vector2(15, 13.5)
 tooth_texture = ExtResource("6_tooth")
 
-[node name="SpriteGearItem" type="TextureRect" parent="PanelContainer/VBoxContainer" unique_id=700074461]
+[node name="WheelItem" type="TextureRect" parent="PanelContainer/VBoxContainer" unique_id=926310826]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 texture = ExtResource("7_dot")
 expand_mode = 1
 stretch_mode = 5
 script = ExtResource("3_item")
-part_scene = ExtResource("5_sgear")
-
-[node name="ToothSpriteItem" type="TextureRect" parent="PanelContainer/VBoxContainer" unique_id=700074462]
-custom_minimum_size = Vector2(0, 64)
-layout_mode = 2
-texture = ExtResource("6_tooth")
-expand_mode = 1
-stretch_mode = 5
-script = ExtResource("3_item")
+part_scene = ExtResource("10_ryris")
 
 [node name="WallButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1843222686]
 layout_mode = 2
@@ -203,6 +194,8 @@ stretch = true
 [node name="SubViewport" type="SubViewport" parent="EditingGrid/SubViewportContainer" unique_id=134784671]
 handle_input_locally = false
 physics_object_picking = true
+physics_object_picking_sort = true
+physics_object_picking_first_only = true
 size = Vector2i(875, 320)
 render_target_update_mode = 4
 
@@ -227,6 +220,9 @@ mouse_filter = 2
 script = ExtResource("4_grid")
 
 [node name="PlacementSound" type="AudioStreamPlayer" parent="EditingGrid/DropTarget" unique_id=434663966]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="EditingGrid/DropTarget" unique_id=62398703]
+stream = ExtResource("14_vhdxi")
 
 [node name="DeleteOverlay" type="Control" parent="." unique_id=1919840500]
 visible = false
@@ -262,7 +258,8 @@ offset_top = 216.0
 offset_right = 689.0
 offset_bottom = 236.0
 text = "Click on dots in the blueprint to place walls.
-Anything enclosed by the wall space will be part of the bot"
+Anything enclosed by the wall space will be part of the bot
+Please place at least three points to make a 2D enclosed shape"
 label_settings = SubResource("LabelSettings_b280r")
 
 [connection signal="value_changed" from="PanelContainer/VBoxContainer/TeethSlider" to="." method="_on_teeth_slider_value_changed"]

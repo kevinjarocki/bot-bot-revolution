@@ -1,6 +1,6 @@
 extends Control
 
-var wallToggle = false
+@onready var wallToggleBtn = $PanelContainer/VBoxContainer/WallButton
 var firstWall = true
 var first2DNode: Line2D
 var line2Dnode: Line2D
@@ -25,7 +25,7 @@ func _ready() -> void:
 		#Reparent all the parts of the bot to the blueprint
 		for x in BotHolder.playerBot.get_children():
 			
-			if x is CollisionPolygon2D:
+			if x is CollisionPolygon2D or x is Camera2D:
 				continue
 			
 			if x is Line2D:
@@ -40,12 +40,17 @@ func _ready() -> void:
 				
 			x.reparent(blueprintNode)
 			x.position += Vector2(365, 155)
+			if x is Gear:
+				for child in x.get_children():
+					if child is Wheel:
+						child.isLive = false
 	
 	else:
 		line2Dnode = Line2D.new()
 		blueprintNode.add_child(line2Dnode)
 
 	_on_teeth_slider_value_changed($PanelContainer/VBoxContainer/TeethSlider.value)
+	line2Dnode.width = Settings.SNAP_SIZE.y/2
 	pass # Replace with function body.
 
 
@@ -61,24 +66,58 @@ func _input(event):
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
 		
 		#Wall placement logic
-		if wallToggle:
+		if wallToggleBtn.button_pressed:
 			
 			if $EditingGrid.get_global_rect().has_point(get_global_mouse_position()):
 				
-				#This "firstwall" is just to place a temporary visual at the location. This gets deleted after the second click is located and therefore a real wall is drawn
-				if firstWall:
-					first2DNode = Line2D.new()
-					first2DNode.add_point(blueprintNode.get_global_mouse_position().snapped(Vector2(12,12)) - Vector2(6,0) + $EditingGrid.position) 
-					first2DNode.add_point(blueprintNode.get_global_mouse_position().snapped(Vector2(12,12)) + Vector2(6,0)+ $EditingGrid.position) 
-					add_child(first2DNode)
+				var tempPos: Vector2 = blueprintNode.get_global_mouse_position().snapped(Settings.SNAP_SIZE)
+				_make_chasis_line(tempPos)
 					
-				elif first2DNode:
-					first2DNode.queue_free()
-					
-				firstWall = false
-				line2Dnode.add_point(blueprintNode.get_global_mouse_position().snapped(Vector2(12,12)))
+			#If you press the button
+			elif wallToggleBtn.get_global_rect().has_point(get_global_mouse_position()):
+				pass
 				
-			pass
+			#If clicked outside of area, therefore, exit wall build mode
+			else:
+				wallToggleBtn.press()
+
+func _make_chasis_line(tempPos):
+	
+	#This "firstwall" is just to place a temporary visual at the location. This gets deleted after the second click is located and therefore a real wall is drawn
+	if firstWall:
+		first2DNode = Line2D.new()
+		first2DNode.add_point(tempPos - Vector2(Settings.SNAP_SIZE.x/4,0) + $EditingGrid.position) 
+		first2DNode.add_point(tempPos + Vector2(Settings.SNAP_SIZE.x/4,0)+ $EditingGrid.position) 
+		first2DNode.width = Settings.SNAP_SIZE.y/2
+		add_child(first2DNode)
+		
+	elif first2DNode:
+		first2DNode.queue_free()
+		
+	firstWall = false
+	
+	#If second segment is the same point as first segment; ignore second click
+	if (line2Dnode.points.size() == 1) and (line2Dnode.points[0] == tempPos):
+		pass
+	
+	#If the new point will intersect, all previous segments (except for most recent segment)
+	elif line2Dnode.points.size() >= 2 and _intersection_checker(tempPos):
+		line2Dnode.clear_points()
+		firstWall = true
+	
+	#If you complete the enclosure. Toggle off build mode
+	elif (line2Dnode.points.size() >=2 ) and (line2Dnode.points[0] == tempPos):
+		line2Dnode.add_point(tempPos)
+		wallToggleBtn.press()
+	
+	#Check if you double back on your most recent line (ILLEGAL!)
+	elif ( line2Dnode.points.size() >= 2 and 
+	(line2Dnode.points[-1] - line2Dnode.points[-2]).normalized() ==  (tempPos - line2Dnode.points[-1]).normalized()*-1 ):
+		line2Dnode.remove_point(line2Dnode.points.size() - 1)
+	
+	#Catchall (Usually (hopefully only)) when placing second point
+	else:
+		line2Dnode.add_point(tempPos)
 
 #When you toggle the walls button
 func _on_wall_button_toggled(toggled_on: bool) -> void:
@@ -87,18 +126,28 @@ func _on_wall_button_toggled(toggled_on: bool) -> void:
 		firstWall = true
 		line2Dnode.clear_points()
 		$WallsTooltip.visible = true
-		$PanelContainer/VBoxContainer/WallButton.text = "Click nodes to place exterior walls for your bot"
+		wallToggleBtn.text = "Click nodes to place exterior walls for your bot"
 		
 	if !toggled_on:
-		$PanelContainer/VBoxContainer/WallButton.text = "Wall Piece"
+		wallToggleBtn.button_pressed = false
+		wallToggleBtn.text = "Wall Piece"
 		$WallsTooltip.visible = false
-		if line2Dnode.points.size() <= 1:
+		if line2Dnode.points.size() <= 2:
 			line2Dnode.clear_points()
-		elif line2Dnode.points[0] != line2Dnode.points[-1]:
-			line2Dnode.add_point(line2Dnode.points[0])
+		elif line2Dnode.points[0] != line2Dnode.points[-1] and !_intersection_checker(line2Dnode.points[0]):
+			_make_chasis_line(line2Dnode.points[0])
 	
-	wallToggle = toggled_on
 	pass # Replace with function body.
+
+#Checks intersections but ignores the most recent line
+func _intersection_checker(tempPos):
+	
+	for x in range(line2Dnode.points.size() - 1):
+		var checker = Geometry2D.segment_intersects_segment(line2Dnode.points[0+x], line2Dnode.points[1+x], line2Dnode.points[-1], tempPos)
+		if (checker != null) and (checker != line2Dnode.points[-1]) and (line2Dnode.points[0] != checker):
+			return true
+			
+	return false
 
 func _on_delete_mode_button_toggled(toggled_on: bool) -> void:
 	if toggled_on:
@@ -128,7 +177,6 @@ func _on_launch_pressed() -> void:
 	line2D.points = centered_points
 	playerBotRigid.add_child(line2D)
 	
-	
 	##Determine what is inside the bot to determine what is being transfered over. Anything outside the bots enclosed area will not be moved
 	for x in blueprintNode.get_children():
 		#We skip CanvasLayer
@@ -139,35 +187,28 @@ func _on_launch_pressed() -> void:
 			pass
 		
 		#This is the check for if it is in the collision polygon
-		
 		elif Geometry2D.is_point_in_polygon(x.position - offset, CollisionPolygon.polygon):
-
-			#If wheel: we want to do the pin
-			if x is Wheel:
-				if x.type == "wheel":
-					for i in x.get_children():
-						if i is PinJoint2D:
-							i.node_a = i.get_path_to(playerBotRigid)
-							
-			if "data.teeth" in x:
-				if x.data.teeth == 9:
-					var wheel = WHEEL_SCENE.instantiate()
-					wheel.gravity_scale = 0
-					wheel.position = x.position - offset
-					playerBotRigid.add_child(wheel)
-					
-					var pin = PinJoint2D.new()
-					playerBotRigid.add_child(pin)
-					pin.position = wheel.position
-					pin.node_a = pin.get_path_to(playerBotRigid)
-					pin.node_b = pin.get_path_to(wheel)
-					pin.motor_enabled = true
-					pin.motor_target_velocity = 25
 				
 			x.position -= offset
 			x.reparent(playerBotRigid)
+			#physics_material_override
+			
+			if x is Gear:
+				for child in x.get_children():
+					if child is Wheel:
+						var wheelPin = child.get_node("PinJoint2D")
+						wheelPin.node_a = wheelPin.get_path_to(playerBotRigid)
 			
 			
+	##Change up the physics material of the mainChasis
+	var physicsMat = PhysicsMaterial.new()
+	physicsMat.friction = 0.5
+	playerBotRigid.physics_material_override = physicsMat
+	
+	var cameraNode = Camera2D.new()
+	playerBotRigid.add_child(cameraNode)
+	cameraNode.zoom -= Vector2(.5, .5)
+	
 	BotHolder.playerBot = playerBotRigid
 	get_tree().change_scene_to_file("res://levels/sandbox.tscn")
 	pass # Replace with function body.
@@ -178,9 +219,6 @@ func _on_teeth_slider_value_changed(value: float) -> void:
 	$PanelContainer/VBoxContainer/TeethLabel.text = "Teeth: %d" % teeth
 	$PanelContainer/VBoxContainer/GearItem/SubViewport/SampleGear.teeth = teeth
 	
-	# just adding for a test
-	$PanelContainer/VBoxContainer/GearItem/SubViewport/SampleGear.tooth_size.x = teeth
-	$PanelContainer/VBoxContainer/GearItem/SubViewport/SampleGear.tooth_size.y = teeth
 # this function updates the label and sample gear when slider changes
 
 # Function to handle Base Main Gear RPM slider value change
