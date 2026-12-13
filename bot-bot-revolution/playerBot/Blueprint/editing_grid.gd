@@ -25,6 +25,8 @@ func _notification(what: int) -> void:
 
 
 func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
+	if blueprint.get_meta("delete_mode", false):
+		return false
 	return data is Dictionary and (
 		data.get("scene") is PackedScene
 		or data.get("texture") is Texture2D
@@ -32,6 +34,8 @@ func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
 
 
 func _drop_data(at_position: Vector2, data: Variant) -> void:
+	if blueprint.get_meta("delete_mode", false):
+		return
 	var drop_pos := at_position
 	drop_pos *= Vector2(viewport.size) / size
 	drop_pos = drop_pos.snapped(SNAP_SIZE)
