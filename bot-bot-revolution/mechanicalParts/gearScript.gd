@@ -37,7 +37,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint(): return
 	if dragging:
-		var targetSpot = get_global_mouse_position().snapped(Vector2(12, 12))
+		var targetSpot = get_global_mouse_position().snapped(Settings.SNAP_SIZE)
 		if spotIsFree(targetSpot):
 			global_position = targetSpot
 		else:

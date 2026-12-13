@@ -5,7 +5,7 @@ var dragging := false
 
 func _process(_delta: float) -> void:
 	if dragging:
-		global_position = get_global_mouse_position().snapped(Vector2(24, 24))
+		global_position = get_global_mouse_position().snapped(Settings.SNAP_SIZE)
 
 
 func _input(event: InputEvent) -> void:

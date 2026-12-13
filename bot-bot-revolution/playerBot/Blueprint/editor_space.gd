@@ -40,12 +40,17 @@ func _ready() -> void:
 				
 			x.reparent(blueprintNode)
 			x.position += Vector2(365, 155)
+			if x is Gear:
+				for child in x.get_children():
+					if child is Wheel:
+						child.isLive = false
 	
 	else:
 		line2Dnode = Line2D.new()
 		blueprintNode.add_child(line2Dnode)
 
 	_on_teeth_slider_value_changed($PanelContainer/VBoxContainer/TeethSlider.value)
+	line2Dnode.width = Settings.SNAP_SIZE.y/2
 	pass # Replace with function body.
 
 
@@ -65,13 +70,14 @@ func _input(event):
 			
 			if $EditingGrid.get_global_rect().has_point(get_global_mouse_position()):
 				
-				var tempPos: Vector2 = blueprintNode.get_global_mouse_position().snapped(Vector2(12,12))
+				var tempPos: Vector2 = blueprintNode.get_global_mouse_position().snapped(Settings.SNAP_SIZE)
 				
 				#This "firstwall" is just to place a temporary visual at the location. This gets deleted after the second click is located and therefore a real wall is drawn
 				if firstWall:
 					first2DNode = Line2D.new()
-					first2DNode.add_point(tempPos - Vector2(6,0) + $EditingGrid.position) 
-					first2DNode.add_point(tempPos + Vector2(6,0)+ $EditingGrid.position) 
+					first2DNode.add_point(tempPos - Vector2(Settings.SNAP_SIZE.x/2,0) + $EditingGrid.position) 
+					first2DNode.add_point(tempPos + Vector2(Settings.SNAP_SIZE.x/2,0)+ $EditingGrid.position) 
+					first2DNode.width = Settings.SNAP_SIZE.y/2
 					add_child(first2DNode)
 					
 				elif first2DNode:
@@ -184,8 +190,6 @@ func _on_launch_pressed() -> void:
 			if x is Gear:
 				for child in x.get_children():
 					if child is Wheel:
-						#we need to tell the wheels theyre alive and not in the blueprint
-						child.isLive = true
 						var wheelPin = child.get_node("PinJoint2D")
 						wheelPin.node_a = wheelPin.get_path_to(playerBotRigid)
 			

@@ -22,8 +22,8 @@ func _physics_process(delta: float) -> void:
 	if isLive:
 		driveFromGear()
 	elif dragging:
-		#should PROOOBABLY update the 12,12 to be like a global snap grid size singleton
-		global_position = get_global_mouse_position().snapped(Vector2(12,12))
+		#should PROOOBABLY update the 12,12 to be like a global snap grid size singleton - DONE
+		global_position = get_global_mouse_position().snapped(Settings.SNAP_SIZE)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
