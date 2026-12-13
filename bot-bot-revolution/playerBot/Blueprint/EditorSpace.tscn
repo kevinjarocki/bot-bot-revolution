@@ -195,15 +195,19 @@ render_target_update_mode = 4
 [node name="Blueprint" parent="EditingGrid/SubViewportContainer/SubViewport" unique_id=1702808960 instance=ExtResource("1_c5he3")]
 
 [node name="40ToothGear" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=579158803 instance=ExtResource("2_rtmrw")]
+process_physics_priority = -1
 position = Vector2(365, 155)
 
 [node name="RevolutionCore" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=290595803 instance=ExtResource("2_rtmrw")]
+process_physics_priority = -1
 position = Vector2(122, 191)
 data = ExtResource("3_sf88b")
 
 [node name="Gear" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=201398341 instance=ExtResource("2_rtmrw")]
+process_physics_priority = -1
 
 [node name="RevolutionCore2" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=762140172 instance=ExtResource("2_rtmrw")]
+process_physics_priority = -1
 position = Vector2(556, 114)
 data = ExtResource("3_sf88b")
 
@@ -284,3 +288,4 @@ text = "Level 4"
 [connection signal="pressed" from="Launch" to="." method="_on_launch_pressed"]
 [connection signal="pressed" from="HBoxContainer/Level1" to="." method="_on_level_1_pressed"]
 [connection signal="pressed" from="HBoxContainer/Level2" to="." method="_on_level_2_pressed"]
+[connection signal="pressed" from="HBoxContainer/Level3" to="." method="_on_level_3_pressed"]
