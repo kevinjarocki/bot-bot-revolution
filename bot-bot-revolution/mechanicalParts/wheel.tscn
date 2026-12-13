@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dx7ttsbf88ies"]
 
 [ext_resource type="Texture2D" uid="uid://5hh1m7a1ijnw" path="res://playerBot/Blueprint/dot.png" id="1_l5kno"]
+[ext_resource type="Script" uid="uid://cxk8lga2tpyad" path="res://mechanicalParts/wheel.gd" id="1_nfgq8"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_l5kno"]
 friction = 0.9
@@ -11,9 +12,7 @@ radius = 50.0
 
 [node name="Wheel" type="RigidBody2D" unique_id=1376154193]
 physics_material_override = SubResource("PhysicsMaterial_l5kno")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1161149915]
-shape = SubResource("CircleShape2D_mcbhc")
+script = ExtResource("1_nfgq8")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=615673714]
 modulate = Color(0.14375001, 0.14375001, 0.14375001, 1)
@@ -21,5 +20,5 @@ position = Vector2(-1.9999957, 3.0994415e-06)
 scale = Vector2(2.28, 2.3200002)
 texture = ExtResource("1_l5kno")
 
-[node name="PinJoint2D" type="PinJoint2D" parent="." unique_id=541343893]
-node_b = NodePath("..")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1161149915]
+shape = SubResource("CircleShape2D_mcbhc")
