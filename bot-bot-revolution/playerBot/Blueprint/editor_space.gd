@@ -26,6 +26,8 @@ func _ready() -> void:
 	else:
 		line2Dnode = Line2D.new()
 		blueprintNode.add_child(line2Dnode)
+
+	_on_teeth_slider_value_changed($PanelContainer/VBoxContainer/TeethSlider.value)
 	pass # Replace with function body.
 
 
@@ -94,3 +96,11 @@ func _on_launch_pressed() -> void:
 	BotHolder.playerBot = playerBotRigid
 	get_tree().change_scene_to_file("res://levels/sandbox.tscn")
 	pass # Replace with function body.
+
+
+func _on_teeth_slider_value_changed(value: float) -> void:
+	var teeth := int(value)
+	$PanelContainer/VBoxContainer/TeethLabel.text = "Teeth: %d" % teeth
+	$PanelContainer/VBoxContainer/GearItem/SubViewport/SampleGear.teeth = teeth
+
+// this function updates the label and sample gear when slider changes
