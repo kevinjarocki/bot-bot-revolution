@@ -1,6 +1,5 @@
 extends Control
 
-const SNAP_SIZE := Vector2(24, 24)
 const DraggableSprite := preload("res://playerBot/Blueprint/draggable_sprite.gd")
 const PLACEMENT_SOUNDS := [
 	preload("res://audio/sounds/mine1.wav"),
@@ -38,7 +37,7 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
 		return
 	var drop_pos := at_position
 	drop_pos *= Vector2(viewport.size) / size
-	drop_pos = drop_pos.snapped(SNAP_SIZE)
+	drop_pos = drop_pos.snapped(Settings.SNAP_SIZE)
 	var part: Node2D = null
 
 	if data.get("scene") is PackedScene:
