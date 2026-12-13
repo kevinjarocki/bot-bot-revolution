@@ -288,3 +288,4 @@ text = "Level 4"
 [connection signal="pressed" from="Launch" to="." method="_on_launch_pressed"]
 [connection signal="pressed" from="HBoxContainer/Level1" to="." method="_on_level_1_pressed"]
 [connection signal="pressed" from="HBoxContainer/Level2" to="." method="_on_level_2_pressed"]
+[connection signal="pressed" from="HBoxContainer/Level3" to="." method="_on_level_3_pressed"]

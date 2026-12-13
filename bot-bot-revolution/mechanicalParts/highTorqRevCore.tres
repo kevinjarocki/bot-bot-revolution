@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="gearData" format=3 uid="uid://ct02mfsnoy2us"]
+
+[ext_resource type="Script" uid="uid://b263y6gwqnv86" path="res://mechanicalParts/gearData.gd" id="1_hcx7t"]
+
+[resource]
+script = ExtResource("1_hcx7t")
+isMotorized = true
+motorSpeed = 20.0
+motorTorque = 100000.0
+metadata/_custom_type_script = "uid://b263y6gwqnv86"
