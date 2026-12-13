@@ -22,3 +22,6 @@ texture = ExtResource("1_l5kno")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1161149915]
 shape = SubResource("CircleShape2D_mcbhc")
+
+[node name="PinJoint2D" type="PinJoint2D" parent="." unique_id=935148112]
+node_b = NodePath("..")

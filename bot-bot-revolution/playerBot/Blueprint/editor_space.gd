@@ -113,28 +113,12 @@ func _on_launch_pressed() -> void:
 	line2D.points = centered_points
 	playerBotRigid.add_child(line2D)
 	
-	#var wheel = WHEEL_SCENE.instantiate()
-	#wheel.gravity_scale = 0
-	#wheel.position = Vector2(300, 155)
-	#playerBotRigid.add_child(wheel)
-	#
-	#var pin = PinJoint2D.new()
-	#playerBotRigid.add_child(pin)
-	#pin.position = wheel.position
-	#pin.node_a = pin.get_path_to(playerBotRigid)
-	#pin.node_b = pin.get_path_to(wheel)
-	#pin.motor_enabled = false
-	#pin.motor_target_velocity = 3
 	
 	##Determine what is inside the bot to determine what is being transfered over. Anything outside the bots enclosed area will not be moved
-	print(CollisionPolygon.polygon)
 	for x in blueprintNode.get_children():
-		print(x)
 		#We skip CanvasLayer
 		if x is CanvasLayer:
 			continue
-		print(x.position)
-		print (x.position - offset)
 		
 		if x is Line2D:
 			pass
@@ -142,12 +126,28 @@ func _on_launch_pressed() -> void:
 		#This is the check for if it is in the collision polygon
 		
 		elif Geometry2D.is_point_in_polygon(x.position - offset, CollisionPolygon.polygon):
+
 			#If wheel: we want to do the pin
-			#if "type" in x:
-			#	if x.type == "wheel":
-			#		for i in x.get_children():
-			#			if i is PinJoint2D:
-			#				i.node_a = playerBotRigid
+			if "type" in x:
+				if x.type == "wheel":
+					for i in x.get_children():
+						if i is PinJoint2D:
+							i.node_a = playerBotRigid
+			if x.data.teeth:
+				if x.data.teeth == 9:
+					var wheel = WHEEL_SCENE.instantiate()
+					wheel.gravity_scale = 0
+					wheel.position = x.position - offset
+					playerBotRigid.add_child(wheel)
+					
+					var pin = PinJoint2D.new()
+					playerBotRigid.add_child(pin)
+					pin.position = wheel.position
+					pin.node_a = pin.get_path_to(playerBotRigid)
+					pin.node_b = pin.get_path_to(wheel)
+					pin.motor_enabled = true
+					pin.motor_target_velocity = 10
+				
 			x.position -= offset
 			x.reparent(playerBotRigid)
 			
