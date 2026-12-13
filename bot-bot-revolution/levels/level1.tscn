@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://cgmnnuut68pcl"]
+
+[ext_resource type="PackedScene" uid="uid://csdy3pjmyu2qo" path="res://levels/BaseLevel.tscn" id="1_sjb42"]
+[ext_resource type="Script" uid="uid://ch83f76yrh0rj" path="res://levels/basic_line.gd" id="2_b3oru"]
+[ext_resource type="Script" uid="uid://vgx53pon3w8g" path="res://levels/line_2d.gd" id="3_ua5ty"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x6cm1"]
+size = Vector2(64, 64)
+
+[sub_resource type="Gradient" id="Gradient_vt8va"]
+offsets = PackedFloat32Array(0.27722773, 0.6188119, 1)
+colors = PackedColorArray(0, 0.96862745, 0, 1, 0.89411765, 0.99607843, 0.89411765, 0, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8hd6v"]
+gradient = SubResource("Gradient_vt8va")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Sandbox" unique_id=907282274 instance=ExtResource("1_sjb42")]
+
+[node name="Line2D" parent="basicLine4" parent_id_path=PackedInt32Array(699185854) index="0" unique_id=499386963]
+points = PackedVector2Array(1006, 134, -437, 270)
+
+[node name="basicLine5" type="StaticBody2D" parent="." index="3" unique_id=1286182686]
+position = Vector2(425, 128)
+script = ExtResource("2_b3oru")
+
+[node name="Line2D" type="Line2D" parent="basicLine5" index="0" unique_id=224563263]
+points = PackedVector2Array(1006, 134, 2101, 439)
+width = 8.0
+script = ExtResource("3_ua5ty")
+jitterStrength = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine5" index="1" unique_id=177727345]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="basicLine6" type="StaticBody2D" parent="." index="4" unique_id=82037738]
+position = Vector2(425, 128)
+script = ExtResource("2_b3oru")
+
+[node name="Line2D" type="Line2D" parent="basicLine6" index="0" unique_id=571195837]
+points = PackedVector2Array(-736, -886, -432, 268)
+width = 8.0
+script = ExtResource("3_ua5ty")
+jitterStrength = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine6" index="1" unique_id=783896851]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="SpawnPoint" parent="." index="5" unique_id=1546390933]
+position = Vector2(371, -210)
+
+[node name="Complete" parent="." index="6" unique_id=606329599]
+position = Vector2(2081, 292)
+
+[node name="CollisionShape2D" parent="Complete" index="0" unique_id=168572362]
+shape = SubResource("RectangleShape2D_x6cm1")
+
+[node name="TextureRect" parent="Complete" index="1" unique_id=477299275]
+texture = SubResource("GradientTexture2D_8hd6v")
+
+[node name="Complete2" type="Area2D" parent="." index="7" unique_id=1216435972]
+position = Vector2(910, 236)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Complete2" index="0" unique_id=669991885]
+position = Vector2(32, 32)
+shape = SubResource("RectangleShape2D_x6cm1")
+
+[node name="TextureRect" type="TextureRect" parent="Complete2" index="1" unique_id=86393561]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("GradientTexture2D_8hd6v")
+
+[connection signal="body_entered" from="Complete2" to="." method="_on_complete_body_entered"]
