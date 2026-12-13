@@ -82,7 +82,7 @@ func _input(event):
 				wallToggleBtn.press()
 
 func _make_chasis_line(tempPos):
-	
+	print("Looking to place: " + str(tempPos))
 	#This "firstwall" is just to place a temporary visual at the location. This gets deleted after the second click is located and therefore a real wall is drawn
 	if firstWall:
 		first2DNode = Line2D.new()
@@ -91,24 +91,23 @@ func _make_chasis_line(tempPos):
 		first2DNode.width = Settings.SNAP_SIZE.y/2
 		add_child(first2DNode)
 		
-	elif first2DNode:
+	elif first2DNode and line2Dnode.points.size() == 1:
 		first2DNode.queue_free()
 		
 	firstWall = false
 	
 	#If second segment is the same point as first segment; ignore second click
-	if (line2Dnode.points.size() == 1) and (line2Dnode.points[0] == tempPos):
+	if (line2Dnode.points.size() >= 1) and (line2Dnode.points[-1] == tempPos):
 		pass
 	
 	#If the new point will intersect, all previous segments (except for most recent segment)
-	elif line2Dnode.points.size() >= 2 and _intersection_checker(tempPos):
+	elif line2Dnode.points.size() >= 3 and _intersection_checker(tempPos):
 		line2Dnode.clear_points()
 		firstWall = true
 	
 	#If you complete the enclosure. Toggle off build mode
 	elif (line2Dnode.points.size() >=2 ) and (line2Dnode.points[0] == tempPos):
 		line2Dnode.add_point(tempPos)
-		wallToggleBtn.press()
 	
 	#Check if you double back on your most recent line (ILLEGAL!)
 	elif ( line2Dnode.points.size() >= 2 and 
@@ -129,22 +128,29 @@ func _on_wall_button_toggled(toggled_on: bool) -> void:
 		wallToggleBtn.text = "Click nodes to place exterior walls for your bot"
 		
 	if !toggled_on:
+		
+		if line2Dnode.points.size() <= 2:
+			line2Dnode.clear_points()
+		elif line2Dnode.points[0] != line2Dnode.points[-1]:
+			_make_chasis_line(line2Dnode.points[0])
+			
 		wallToggleBtn.button_pressed = false
 		wallToggleBtn.text = "Wall Piece"
 		$WallsTooltip.visible = false
-		if line2Dnode.points.size() <= 2:
-			line2Dnode.clear_points()
-		elif line2Dnode.points[0] != line2Dnode.points[-1] and !_intersection_checker(line2Dnode.points[0]):
-			_make_chasis_line(line2Dnode.points[0])
 	
 	pass # Replace with function body.
 
 #Checks intersections but ignores the most recent line
 func _intersection_checker(tempPos):
-	
-	for x in range(line2Dnode.points.size() - 1):
+	print("collision checking point: " + str(tempPos))
+	for x in range(line2Dnode.points.size() - 2):
 		var checker = Geometry2D.segment_intersects_segment(line2Dnode.points[0+x], line2Dnode.points[1+x], line2Dnode.points[-1], tempPos)
+		print(line2Dnode.points[0+x])
+		print(line2Dnode.points[1+x])
+		print(line2Dnode.points[-1])
+		print(tempPos)
 		if (checker != null) and (checker != line2Dnode.points[-1]) and (line2Dnode.points[0] != checker):
+			print("Collision at: " + str(checker))
 			return true
 			
 	return false
