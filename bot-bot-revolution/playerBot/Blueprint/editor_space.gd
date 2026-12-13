@@ -1,6 +1,8 @@
 extends Control
 
 var wallToggle = false
+var firstWall = true
+var first2DNode: Line2D
 var line2Dnode: Line2D
 
 @onready var blueprintNode: Node2D = $EditingGrid/SubViewportContainer/SubViewport/Blueprint
@@ -9,6 +11,7 @@ const WHEEL_SCENE: PackedScene = preload("res://mechanicalParts/wheel.tscn")
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
+	#If Bot already made
 	if BotHolder.playerBot != null:
 		
 		BotHolder.playerBot.position = Vector2.ZERO
@@ -50,47 +53,59 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-func _input(event):	
+func _input(event):
+	
 	if $DeleteOverlay.delete_mode:
 		return
+		
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
-		if $EditingGrid.get_global_rect().has_point(get_global_mouse_position()):
-			#if you pressed in the blueprint rectangle and the toggle for walls is on, it will draw a wall at the location
-			if wallToggle:
-				line2Dnode.add_point(blueprintNode.get_global_mouse_position().snapped(Vector2(24,24)))
+		
+		#Wall placement logic
+		if wallToggle:
+			
+			if $EditingGrid.get_global_rect().has_point(get_global_mouse_position()):
+				
+				#This "firstwall" is just to place a temporary visual at the location. This gets deleted after the second click is located and therefore a real wall is drawn
+				if firstWall:
+					first2DNode = Line2D.new()
+					first2DNode.add_point(blueprintNode.get_global_mouse_position().snapped(Vector2(12,12)) - Vector2(6,0) + $EditingGrid.position) 
+					first2DNode.add_point(blueprintNode.get_global_mouse_position().snapped(Vector2(12,12)) + Vector2(6,0)+ $EditingGrid.position) 
+					add_child(first2DNode)
+					
+				elif first2DNode:
+					first2DNode.queue_free()
+					
+				firstWall = false
+				line2Dnode.add_point(blueprintNode.get_global_mouse_position().snapped(Vector2(12,12)))
 				
 			pass
 
+#When you toggle the walls button
 func _on_wall_button_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		$DeleteModeButton.button_pressed = false
-	wallToggle = toggled_on
-	
+		firstWall = true
+		line2Dnode.clear_points()
+		$WallsTooltip.visible = true
+		$PanelContainer/VBoxContainer/WallButton.text = "Click nodes to place exterior walls for your bot"
+		
 	if !toggled_on:
 		$PanelContainer/VBoxContainer/WallButton.text = "Wall Piece"
+		$WallsTooltip.visible = false
 		if line2Dnode.points.size() <= 1:
 			line2Dnode.clear_points()
 		elif line2Dnode.points[0] != line2Dnode.points[-1]:
 			line2Dnode.add_point(line2Dnode.points[0])
-		pass
 	
-	else:
-		$PanelContainer/VBoxContainer/WallButton.text = "Click nodes to place exterior walls for your bot"
-	
+	wallToggle = toggled_on
 	pass # Replace with function body.
-
 
 func _on_delete_mode_button_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		$PanelContainer/VBoxContainer/WallButton.button_pressed = false
 	$DeleteOverlay.set_delete_mode(toggled_on)
 
-
-func _on_clear_walls_pressed() -> void:
-	line2Dnode.clear_points()
-	pass # Replace with function body.
-
-
+#You press top right button and now we create the bot and send it over to the next scene
 func _on_launch_pressed() -> void:
 	
 	var offset: Vector2
@@ -128,12 +143,13 @@ func _on_launch_pressed() -> void:
 		elif Geometry2D.is_point_in_polygon(x.position - offset, CollisionPolygon.polygon):
 
 			#If wheel: we want to do the pin
-			if "type" in x:
+			if x is Wheel:
 				if x.type == "wheel":
 					for i in x.get_children():
 						if i is PinJoint2D:
-							i.node_a = playerBotRigid
-			if x.data.teeth:
+							i.node_a = i.get_path_to(playerBotRigid)
+							
+			if "data.teeth" in x:
 				if x.data.teeth == 9:
 					var wheel = WHEEL_SCENE.instantiate()
 					wheel.gravity_scale = 0
@@ -146,7 +162,7 @@ func _on_launch_pressed() -> void:
 					pin.node_a = pin.get_path_to(playerBotRigid)
 					pin.node_b = pin.get_path_to(wheel)
 					pin.motor_enabled = true
-					pin.motor_target_velocity = 10
+					pin.motor_target_velocity = 25
 				
 			x.position -= offset
 			x.reparent(playerBotRigid)
