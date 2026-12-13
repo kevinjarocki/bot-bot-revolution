@@ -11,7 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://cy5elq78facft" path="res://mechanicalParts/tooth.png" id="6_tooth"]
 [ext_resource type="Texture2D" uid="uid://5hh1m7a1ijnw" path="res://playerBot/Blueprint/dot.png" id="7_dot"]
 [ext_resource type="Script" uid="uid://dnwfipxv568ri" path="res://mechanicalParts/gear_drawing.gd" id="8_geardraw"]
-[ext_resource type="Script" uid="uid://ctut8vrg77jp7" path="res://playerBot/Blueprint/blueprint_delete_overlay.gd" id="9_delete"]
+[ext_resource type="PackedScene" uid="uid://dx7ttsbf88ies" path="res://mechanicalParts/wheel.tscn" id="11_b280r"]
+[ext_resource type="Script" path="res://playerBot/Blueprint/blueprint_delete_overlay.gd" id="9_delete"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ljcrk"]
 bg_color = Color(0.24819998, 0.48106986, 0.73, 1)
@@ -165,6 +166,9 @@ data = ExtResource("3_sf88b")
 [node name="RevolutionCore2" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=762140172 instance=ExtResource("2_rtmrw")]
 position = Vector2(556, 114)
 data = ExtResource("3_sf88b")
+
+[node name="Wheel" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=1376154193 instance=ExtResource("11_b280r")]
+position = Vector2(365, 155)
 
 [node name="DropTarget" type="Control" parent="EditingGrid" unique_id=1121654903]
 layout_mode = 2

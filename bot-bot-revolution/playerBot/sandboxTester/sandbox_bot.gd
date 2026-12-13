@@ -17,6 +17,13 @@ func _ready() -> void:
 	BotHolder.playerBot.position = position
 	print(playerBotInst.get_children())
 	$CollisionPolygon2D.polygon = $Line2D.points
+	
+	for x in playerBotInst.get_children():
+		print(x)
+		if x is PinJoint2D:
+			print (x)
+			print(x.node_a)
+			print(x.node_b)
 	pass # Replace with function body.
 
 func _unhandled_input(event: InputEvent) -> void:
