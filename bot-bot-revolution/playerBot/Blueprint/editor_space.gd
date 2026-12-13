@@ -208,7 +208,7 @@ func _on_launch_pressed() -> void:
 			
 	##Change up the physics material of the mainChasis
 	var physicsMat = PhysicsMaterial.new()
-	physicsMat.friction = 0.5
+	physicsMat.friction = 0.1
 	playerBotRigid.physics_material_override = physicsMat
 	
 	var cameraNode = Camera2D.new()

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://igtmixsfrdl0" path="res://levels/sandbox.gd" id="1_0glgv"]
 [ext_resource type="Script" uid="uid://ch83f76yrh0rj" path="res://levels/basic_line.gd" id="1_whpuv"]
+[ext_resource type="Texture2D" uid="uid://c35hiqvenlx0d" path="res://levels/BlueprintNoiseTexture.tres" id="2_gck8l"]
 [ext_resource type="Script" uid="uid://vgx53pon3w8g" path="res://levels/line_2d.gd" id="2_whpuv"]
 [ext_resource type="Theme" uid="uid://na71u2kdmo3b" path="res://main_theme.tres" id="4_0glgv"]
 [ext_resource type="Script" uid="uid://b1wtxcdxdhdcv" path="res://levels/editor.gd" id="5_gck8l"]
@@ -9,12 +10,21 @@
 [node name="Sandbox" type="Node2D" unique_id=907282274]
 script = ExtResource("1_0glgv")
 
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=204471874]
+repeat_size = Vector2(512, 512)
+repeat_times = 10
+
+[node name="TextureRect" type="TextureRect" parent="Parallax2D" unique_id=940981046]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_gck8l")
+
 [node name="basicLine4" type="StaticBody2D" parent="." unique_id=699185854]
 position = Vector2(425, 128)
 script = ExtResource("1_whpuv")
 
 [node name="Line2D" type="Line2D" parent="basicLine4" unique_id=499386963]
-points = PackedVector2Array(-70, 505, -683, 410)
+points = PackedVector2Array(-340, 505, -1735, 88)
 width = 8.0
 script = ExtResource("2_whpuv")
 jitterStrength = 1
@@ -27,7 +37,7 @@ position = Vector2(425, 128)
 script = ExtResource("1_whpuv")
 
 [node name="Line2D" type="Line2D" parent="basicLine5" unique_id=1390273660]
-points = PackedVector2Array(96, 505, 408, 401)
+points = PackedVector2Array(114, 844, 1072, 802)
 width = 8.0
 script = ExtResource("2_whpuv")
 jitterStrength = 1
@@ -40,7 +50,7 @@ position = Vector2(425, 128)
 script = ExtResource("1_whpuv")
 
 [node name="Line2D" type="Line2D" parent="basicLine6" unique_id=1344727977]
-points = PackedVector2Array(725, 450, 461, 406)
+points = PackedVector2Array(2218, 660, 1274, 335)
 width = 8.0
 script = ExtResource("2_whpuv")
 jitterStrength = 1
@@ -53,7 +63,7 @@ position = Vector2(425, 128)
 script = ExtResource("1_whpuv")
 
 [node name="Line2D" type="Line2D" parent="basicLine7" unique_id=451786181]
-points = PackedVector2Array(832, 378, 482, 126)
+points = PackedVector2Array(1375, 219, 234, 417)
 width = 8.0
 script = ExtResource("2_whpuv")
 jitterStrength = 1
@@ -66,7 +76,7 @@ position = Vector2(425, 128)
 script = ExtResource("1_whpuv")
 
 [node name="Line2D" type="Line2D" parent="basicLine8" unique_id=968263773]
-points = PackedVector2Array(-382, 182, 397, 28)
+points = PackedVector2Array(-599, 140, 397, 28)
 width = 8.0
 script = ExtResource("2_whpuv")
 jitterStrength = 1
