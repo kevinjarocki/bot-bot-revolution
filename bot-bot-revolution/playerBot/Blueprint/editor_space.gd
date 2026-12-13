@@ -7,6 +7,8 @@ var line2Dnode: Line2D
 
 @onready var blueprintNode: Node2D = $EditingGrid/SubViewportContainer/SubViewport/Blueprint
 const WHEEL_SCENE: PackedScene = preload("res://mechanicalParts/wheel.tscn")
+var selected_motor: Gear
+var selected_motor_color: Color
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -51,12 +53,70 @@ func _ready() -> void:
 
 	_on_teeth_slider_value_changed($PanelContainer/VBoxContainer/TeethSlider.value)
 	line2Dnode.width = Settings.SNAP_SIZE.y/2
+	blueprintNode.child_entered_tree.connect(_on_blueprint_child_entered)
+	blueprintNode.child_exiting_tree.connect(_on_blueprint_child_exiting)
+	for child in blueprintNode.get_children():
+		_on_blueprint_child_entered(child)
+	_update_motor_direction_control()
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+func _on_blueprint_child_exiting(child: Node) -> void:
+	if child == selected_motor:
+		_select_motor(null)
+	if child is Gear:
+		var selection_handler := _on_gear_selected.bind(child)
+		if child.selected.is_connected(selection_handler):
+			child.selected.disconnect(selection_handler)
+
+func _on_blueprint_child_entered(child: Node) -> void:
+	if child is Gear:
+		var selection_handler := _on_gear_selected.bind(child)
+		if not child.selected.is_connected(selection_handler):
+			child.selected.connect(selection_handler)
+
+func _on_gear_selected(gear: Gear) -> void:
+	if wallToggleBtn.button_pressed or $DeleteOverlay.delete_mode:
+		return
+	if gear.data != null and gear.data.isMotorized:
+		_select_motor(gear)
+	else:
+		_select_motor(null)
+
+func _select_motor(motor: Gear) -> void:
+	if is_instance_valid(selected_motor):
+		selected_motor.get_node("gearDrawing").self_modulate = selected_motor_color
+	selected_motor = motor
+	if is_instance_valid(selected_motor):
+		var drawing: Node2D = selected_motor.get_node("gearDrawing")
+		selected_motor_color = drawing.self_modulate
+		drawing.self_modulate = Color(1.0, 0.8, 0.2)
+	_update_motor_direction_control()
+
+func _update_motor_direction_control() -> void:
+	var has_motor := is_instance_valid(selected_motor)
+	$ReverseMotorButton.disabled = not has_motor or is_zero_approx(selected_motor.data.motorSpeed)
+	if not has_motor:
+		$MotorDirectionLabel.text = "Click a motor to select it"
+	elif is_zero_approx(selected_motor.data.motorSpeed):
+		$MotorDirectionLabel.text = "Selected motor: Stopped"
+	elif selected_motor.data.motorSpeed > 0.0:
+		$MotorDirectionLabel.text = "Selected motor: Clockwise"
+	else:
+		$MotorDirectionLabel.text = "Selected motor: Counterclockwise"
+
+func _on_reverse_motor_button_pressed() -> void:
+	if not is_instance_valid(selected_motor) or selected_motor.get_parent() != blueprintNode or selected_motor.is_queued_for_deletion():
+		_select_motor(null)
+		return
+	var motor_data: gearData = selected_motor.data.duplicate()
+	motor_data.motorSpeed = -motor_data.motorSpeed
+	selected_motor.data = motor_data
+	_update_motor_direction_control()
 
 func _input(event):
 	
@@ -131,6 +191,7 @@ func _make_chasis_line(tempPos):
 #When you toggle the walls button
 func _on_wall_button_toggled(toggled_on: bool) -> void:
 	if toggled_on:
+		_select_motor(null)
 		$DeleteModeButton.button_pressed = false
 		firstWall = true
 		line2Dnode.clear_points()
@@ -162,10 +223,12 @@ func _intersection_checker(tempPos):
 
 func _on_delete_mode_button_toggled(toggled_on: bool) -> void:
 	if toggled_on:
+		_select_motor(null)
 		$PanelContainer/VBoxContainer/WallButton.button_pressed = false
 	$DeleteOverlay.set_delete_mode(toggled_on)
 
 func _pack_up_bot():
+	_select_motor(null)
 	
 	var offset: Vector2
 	for x in line2Dnode.points:

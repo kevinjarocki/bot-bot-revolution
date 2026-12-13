@@ -2,6 +2,7 @@ extends Control
 
 @export var part_scene: PackedScene
 @export var part_gear_data: gearData
+@export var use_sample_teeth := true
 
 
 func _get_drag_data(_at_position: Vector2) -> Variant:
@@ -55,6 +56,6 @@ func _get_gear_data() -> Variant:
 	if part_gear_data == null and drawing_data.is_empty():
 		return null
 	var data := part_gear_data.duplicate() if part_gear_data != null else gearData.new()
-	if drawing_data.has("teeth"):
+	if use_sample_teeth and drawing_data.has("teeth"):
 		data.teeth = drawing_data["teeth"]
 	return data

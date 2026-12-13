@@ -137,6 +137,7 @@ stretch = true
 script = ExtResource("3_item")
 part_scene = ExtResource("2_rtmrw")
 part_gear_data = ExtResource("3_sf88b")
+use_sample_teeth = false
 
 [node name="SubViewport" type="SubViewport" parent="PanelContainer/VBoxContainer/MotorizedGearEntry/MotorizedGearItem" unique_id=224124620]
 transparent_bg = true
@@ -153,7 +154,7 @@ zoom = Vector2(0.58, 0.58)
 [node name="SampleGear" type="Node2D" parent="PanelContainer/VBoxContainer/MotorizedGearEntry/MotorizedGearItem/SubViewport" unique_id=224124622]
 position = Vector2(78, 35)
 script = ExtResource("8_geardraw")
-teeth = 10
+teeth = 8
 tooth_texture = ExtResource("6_tooth")
 
 [node name="WheelItem" type="TextureRect" parent="PanelContainer/VBoxContainer" unique_id=926310826]
@@ -201,6 +202,7 @@ position = Vector2(365, 155)
 [node name="RevolutionCore" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=290595803 instance=ExtResource("2_rtmrw")]
 process_physics_priority = -1
 position = Vector2(122, 191)
+meshModifier = 6
 data = ExtResource("3_sf88b")
 
 [node name="Gear" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=201398341 instance=ExtResource("2_rtmrw")]
@@ -228,6 +230,24 @@ anchors_preset = 0
 script = ExtResource("9_delete")
 
 [node name="DeleteAudioSound" type="AudioStreamPlayer" parent="DeleteOverlay" unique_id=1027653344]
+
+[node name="MotorDirectionLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 241.0
+offset_top = 124.0
+offset_right = 600.0
+offset_bottom = 150.0
+text = "Click a motor to select it"
+
+[node name="ReverseMotorButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 241.0
+offset_top = 155.0
+offset_right = 480.0
+offset_bottom = 195.0
+tooltip_text = "Reverse the selected motor's spin direction."
+disabled = true
+text = "Reverse Motor Direction"
 
 [node name="DeleteModeButton" type="Button" parent="." unique_id=180483402]
 layout_mode = 0
@@ -284,6 +304,7 @@ text = "Level 4"
 
 [connection signal="value_changed" from="PanelContainer/VBoxContainer/TeethSlider" to="." method="_on_teeth_slider_value_changed"]
 [connection signal="toggled" from="PanelContainer/VBoxContainer/WallButton" to="." method="_on_wall_button_toggled"]
+[connection signal="pressed" from="ReverseMotorButton" to="." method="_on_reverse_motor_button_pressed"]
 [connection signal="toggled" from="DeleteModeButton" to="." method="_on_delete_mode_button_toggled"]
 [connection signal="pressed" from="Launch" to="." method="_on_launch_pressed"]
 [connection signal="pressed" from="HBoxContainer/Level1" to="." method="_on_level_1_pressed"]

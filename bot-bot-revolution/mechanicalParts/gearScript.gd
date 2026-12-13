@@ -30,6 +30,7 @@ var speedFactor := 1.0 #a "bog down" factor applied to the whole pool/chain of g
 			apply_data()
 
 signal dropped
+signal selected
 
 var dragging = false
 
@@ -154,6 +155,7 @@ func _on_gear_area_input_event(viewport: Node, event: InputEvent, shape_idx: int
 	if get_parent().get_meta("delete_mode", false):
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
+		selected.emit()
 		dragging = true
 	pass # Replace with function body.
 
