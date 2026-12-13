@@ -83,17 +83,6 @@ text = "Parts"
 label_settings = SubResource("LabelSettings_c762i")
 horizontal_alignment = 1
 
-[node name="TeethSlider" type="HSlider" parent="PanelContainer/VBoxContainer" unique_id=1286608618]
-custom_minimum_size = Vector2(0, 32)
-layout_mode = 2
-min_value = 4.0
-max_value = 60.0
-value = 22.0
-
-[node name="TeethLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1286608619]
-layout_mode = 2
-text = "Teeth: 22"
-
 [node name="GearEntry" type="VBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=224124615]
 layout_mode = 2
 theme_override_constants/separation = 4
@@ -126,7 +115,7 @@ zoom = Vector2(0.58, 0.58)
 [node name="SampleGear" type="Node2D" parent="PanelContainer/VBoxContainer/GearEntry/GearItem/SubViewport" unique_id=224124612]
 position = Vector2(78, 35)
 script = ExtResource("8_geardraw")
-teeth = 19
+teeth = 5
 tooth_texture = ExtResource("6_tooth")
 
 [node name="MotorizedGearEntry" type="VBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=224124617]
@@ -161,7 +150,7 @@ zoom = Vector2(0.58, 0.58)
 [node name="SampleGear" type="Node2D" parent="PanelContainer/VBoxContainer/MotorizedGearEntry/MotorizedGearItem/SubViewport" unique_id=224124622]
 position = Vector2(78, 35)
 script = ExtResource("8_geardraw")
-teeth = 10
+teeth = 7
 tooth_texture = ExtResource("6_tooth")
 
 [node name="WheelItem" type="TextureRect" parent="PanelContainer/VBoxContainer" unique_id=926310826]
@@ -222,6 +211,7 @@ position = Vector2(365, 155)
 [node name="RevolutionCore" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=290595803 instance=ExtResource("2_rtmrw")]
 process_physics_priority = -1
 position = Vector2(122, 191)
+meshModifier = 6
 data = ExtResource("3_sf88b")
 
 [node name="Gear" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=201398341 instance=ExtResource("2_rtmrw")]
@@ -249,6 +239,65 @@ anchors_preset = 0
 script = ExtResource("9_delete")
 
 [node name="DeleteAudioSound" type="AudioStreamPlayer" parent="DeleteOverlay" unique_id=1027653344]
+
+[node name="PartControlsWindow" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 620.0
+offset_top = 66.0
+offset_right = 1137.0
+offset_bottom = 184.0
+theme = ExtResource("1_n367u")
+
+[node name="MarginContainer" type="MarginContainer" parent="PartControlsWindow"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PartControlsWindow/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="TitleBar" type="HBoxContainer" parent="PartControlsWindow/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="PartControlsWindow/MarginContainer/VBoxContainer/TitleBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Gear"
+
+[node name="CloseButton" type="Button" parent="PartControlsWindow/MarginContainer/VBoxContainer/TitleBar"]
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+tooltip_text = "Close part controls."
+text = "X"
+
+[node name="TeethLabel" type="Label" parent="PartControlsWindow/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Teeth: 5"
+
+[node name="TeethSlider" type="HSlider" parent="PartControlsWindow/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+min_value = 4.0
+max_value = 60.0
+value = 5.0
+
+[node name="MotorControls" type="HBoxContainer" parent="PartControlsWindow/MarginContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+
+[node name="MotorDirectionLabel" type="Label" parent="PartControlsWindow/MarginContainer/VBoxContainer/MotorControls"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Direction: Clockwise"
+
+[node name="ReverseMotorButton" type="Button" parent="PartControlsWindow/MarginContainer/VBoxContainer/MotorControls"]
+layout_mode = 2
+tooltip_text = "Reverse the selected motor's spin direction."
+text = "Reverse Direction"
 
 [node name="DeleteModeButton" type="Button" parent="." unique_id=180483402]
 layout_mode = 0
@@ -320,6 +369,9 @@ text = "Select a level"
 
 [connection signal="value_changed" from="PanelContainer/VBoxContainer/TeethSlider" to="." method="_on_teeth_slider_value_changed"]
 [connection signal="toggled" from="PanelContainer/VBoxContainer/WallButton" to="." method="_on_wall_button_toggled"]
+[connection signal="pressed" from="PartControlsWindow/MarginContainer/VBoxContainer/TitleBar/CloseButton" to="." method="_on_part_controls_close_pressed"]
+[connection signal="value_changed" from="PartControlsWindow/MarginContainer/VBoxContainer/TeethSlider" to="." method="_on_part_teeth_slider_value_changed"]
+[connection signal="pressed" from="PartControlsWindow/MarginContainer/VBoxContainer/MotorControls/ReverseMotorButton" to="." method="_on_reverse_motor_button_pressed"]
 [connection signal="toggled" from="DeleteModeButton" to="." method="_on_delete_mode_button_toggled"]
 [connection signal="pressed" from="Launch" to="." method="_on_launch_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Level1" to="." method="_on_level_1_pressed"]

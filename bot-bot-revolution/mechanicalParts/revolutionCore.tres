@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_658kj")
-teeth = 5
+teeth = 7
 isMotorized = true
 motorSpeed = 200.0
 motorTorque = 10000000000.0

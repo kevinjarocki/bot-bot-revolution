@@ -5,6 +5,7 @@ class_name Wheel
 @export var isLive := false #a bool to test if real world of blueprint mode
 @export var torqueGain := 200.0
 var dragging := false
+signal selected
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -47,6 +48,7 @@ func driveFromGear() -> void:
 		
 func onWheelClicked(viewport,event,shapeIdx) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
+		selected.emit()
 		dragging = true
 	
 func _input(event: InputEvent) -> void:

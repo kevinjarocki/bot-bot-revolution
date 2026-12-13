@@ -4,6 +4,18 @@ extends Control
 @export var part_gear_data: gearData
 
 
+func _ready() -> void:
+	_update_sample_from_gear_data()
+
+
+func _update_sample_from_gear_data() -> void:
+	if part_gear_data == null:
+		return
+	var sample := get_node_or_null("SubViewport/SampleGear")
+	if sample != null:
+		sample.teeth = part_gear_data.teeth
+
+
 func _get_drag_data(_at_position: Vector2) -> Variant:
 	var preview_tex := _get_preview_texture()
 	if part_scene == null and preview_tex == null:
@@ -51,10 +63,6 @@ func _get_gear_drawing_data() -> Dictionary:
 
 
 func _get_gear_data() -> Variant:
-	var drawing_data := _get_gear_drawing_data()
-	if part_gear_data == null and drawing_data.is_empty():
+	if part_gear_data == null:
 		return null
-	var data := part_gear_data.duplicate() if part_gear_data != null else gearData.new()
-	if drawing_data.has("teeth"):
-		data.teeth = drawing_data["teeth"]
-	return data
+	return part_gear_data.duplicate()

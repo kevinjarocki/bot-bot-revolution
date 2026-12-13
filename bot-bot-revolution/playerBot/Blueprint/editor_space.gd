@@ -6,6 +6,15 @@ var first2DNode: Line2D
 var line2Dnode: Line2D
 
 @onready var blueprintNode: Node2D = $EditingGrid/SubViewportContainer/SubViewport/Blueprint
+@onready var part_controls_window: PanelContainer = $PartControlsWindow
+@onready var part_controls_title: Label = $PartControlsWindow/MarginContainer/VBoxContainer/TitleBar/TitleLabel
+@onready var teeth_label: Label = $PartControlsWindow/MarginContainer/VBoxContainer/TeethLabel
+@onready var teeth_slider: HSlider = $PartControlsWindow/MarginContainer/VBoxContainer/TeethSlider
+@onready var motor_controls: HBoxContainer = $PartControlsWindow/MarginContainer/VBoxContainer/MotorControls
+@onready var motor_direction_label: Label = $PartControlsWindow/MarginContainer/VBoxContainer/MotorControls/MotorDirectionLabel
+@onready var reverse_motor_button: Button = $PartControlsWindow/MarginContainer/VBoxContainer/MotorControls/ReverseMotorButton
+var selected_gear: Gear
+var selected_gear_color: Color
 
 @onready var levelNodes = [$VBoxContainer/HBoxContainer/Level1, $VBoxContainer/HBoxContainer/Level2, $VBoxContainer/HBoxContainer/Level3, $VBoxContainer/HBoxContainer/Level4, $VBoxContainer/HBoxContainer/Level5, $VBoxContainer/HBoxContainer/Level6]
 
@@ -55,14 +64,110 @@ func _ready() -> void:
 		line2Dnode = Line2D.new()
 		blueprintNode.add_child(line2Dnode)
 
-	_on_teeth_slider_value_changed($PanelContainer/VBoxContainer/TeethSlider.value)
 	line2Dnode.width = Settings.SNAP_SIZE.y/2
+	blueprintNode.child_entered_tree.connect(_on_blueprint_child_entered)
+	blueprintNode.child_exiting_tree.connect(_on_blueprint_child_exiting)
+	for child in blueprintNode.get_children():
+		_on_blueprint_child_entered(child)
+	_update_part_controls()
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+func _on_blueprint_child_exiting(child: Node) -> void:
+	if child == selected_gear:
+		_select_gear(null)
+	if child is Gear:
+		var selection_handler := _on_gear_selected.bind(child)
+		if child.selected.is_connected(selection_handler):
+			child.selected.disconnect(selection_handler)
+	elif child is Wheel:
+		if child.selected.is_connected(_on_non_gear_selected):
+			child.selected.disconnect(_on_non_gear_selected)
+
+func _on_blueprint_child_entered(child: Node) -> void:
+	if child is Gear:
+		var selection_handler := _on_gear_selected.bind(child)
+		if not child.selected.is_connected(selection_handler):
+			child.selected.connect(selection_handler)
+	elif child is Wheel and not child.selected.is_connected(_on_non_gear_selected):
+		child.selected.connect(_on_non_gear_selected)
+
+func _on_gear_selected(gear: Gear) -> void:
+	if wallToggleBtn.button_pressed or $DeleteOverlay.delete_mode:
+		return
+	_select_gear(gear)
+
+func _on_non_gear_selected() -> void:
+	if not wallToggleBtn.button_pressed and not $DeleteOverlay.delete_mode:
+		_select_gear(null)
+
+func _select_gear(gear: Gear) -> void:
+	if is_instance_valid(selected_gear):
+		selected_gear.get_node("gearDrawing").self_modulate = selected_gear_color
+	selected_gear = gear
+	if is_instance_valid(selected_gear):
+		var drawing: Node2D = selected_gear.get_node("gearDrawing")
+		selected_gear_color = drawing.self_modulate
+		drawing.self_modulate = Color(1.0, 0.8, 0.2)
+	_update_part_controls()
+
+func _update_part_controls() -> void:
+	var has_gear := is_instance_valid(selected_gear) and selected_gear.data != null
+	if part_controls_window == null:
+		push_error("PartControlsWindow is missing from EditorSpace.tscn.")
+		return
+	part_controls_window.visible = has_gear
+	if not has_gear:
+		return
+
+	part_controls_title.text = (
+		"Motorized Gear" if selected_gear.data.isMotorized else "Gear"
+	)
+	teeth_label.text = (
+		"Teeth: %d" % selected_gear.data.teeth
+	)
+	teeth_slider.set_value_no_signal(selected_gear.data.teeth)
+
+	motor_controls.visible = selected_gear.data.isMotorized
+	reverse_motor_button.disabled = (
+		not selected_gear.data.isMotorized
+		or is_zero_approx(selected_gear.data.motorSpeed)
+	)
+	_update_motor_direction_label()
+
+func _update_motor_direction_label() -> void:
+	if not is_instance_valid(selected_gear) or selected_gear.data == null or not selected_gear.data.isMotorized:
+		return
+	if is_zero_approx(selected_gear.data.motorSpeed):
+		motor_direction_label.text = "Direction: Stopped"
+	elif selected_gear.data.motorSpeed > 0.0:
+		motor_direction_label.text = "Direction: Clockwise"
+	else:
+		motor_direction_label.text = "Direction: Counterclockwise"
+
+func _on_reverse_motor_button_pressed() -> void:
+	if not is_instance_valid(selected_gear) or selected_gear.data == null or selected_gear.get_parent() != blueprintNode or selected_gear.is_queued_for_deletion():
+		_select_gear(null)
+		return
+	var motor_data: gearData = selected_gear.data.duplicate()
+	motor_data.motorSpeed = -motor_data.motorSpeed
+	selected_gear.data = motor_data
+	_update_part_controls()
+
+func _on_part_teeth_slider_value_changed(value: float) -> void:
+	if not is_instance_valid(selected_gear) or selected_gear.data == null:
+		return
+	var updated_data: gearData = selected_gear.data.duplicate()
+	updated_data.teeth = int(value)
+	selected_gear.data = updated_data
+	_update_part_controls()
+
+func _on_part_controls_close_pressed() -> void:
+	_select_gear(null)
 
 func _input(event):
 	
@@ -137,6 +242,7 @@ func _make_chasis_line(tempPos):
 #When you toggle the walls button
 func _on_wall_button_toggled(toggled_on: bool) -> void:
 	if toggled_on:
+		_select_gear(null)
 		$DeleteModeButton.button_pressed = false
 		firstWall = true
 		line2Dnode.clear_points()
@@ -168,10 +274,12 @@ func _intersection_checker(tempPos):
 
 func _on_delete_mode_button_toggled(toggled_on: bool) -> void:
 	if toggled_on:
+		_select_gear(null)
 		$PanelContainer/VBoxContainer/WallButton.button_pressed = false
 	$DeleteOverlay.set_delete_mode(toggled_on)
 
 func _pack_up_bot():
+	_select_gear(null)
 	
 	var offset: Vector2
 	for x in line2Dnode.points:
@@ -233,15 +341,6 @@ func _on_launch_pressed() -> void:
 	_pack_up_bot()
 	get_tree().change_scene_to_file("res://levels/sandbox.tscn")
 	pass # Replace with function body.
-
-
-
-func _on_teeth_slider_value_changed(value: float) -> void:
-	var teeth := int(value)
-	$PanelContainer/VBoxContainer/TeethLabel.text = "Teeth: %d" % teeth
-	$PanelContainer/VBoxContainer/GearEntry/GearItem/SubViewport/SampleGear.teeth = teeth
-	
-# this function updates the label and sample gear when slider changes
 
 func _on_level_1_pressed() -> void:
 	_pack_up_bot()
