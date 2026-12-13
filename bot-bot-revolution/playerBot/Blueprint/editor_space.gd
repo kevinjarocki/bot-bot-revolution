@@ -16,11 +16,16 @@ var line2Dnode: Line2D
 var selected_gear: Gear
 var selected_gear_color: Color
 
-@onready var levelNodes = [$HBoxContainer/Level1, $HBoxContainer/Level2, $HBoxContainer/Level3, $HBoxContainer/Level4]
+@onready var levelNodes = [$VBoxContainer/HBoxContainer/Level1, $VBoxContainer/HBoxContainer/Level2, $VBoxContainer/HBoxContainer/Level3, $VBoxContainer/HBoxContainer/Level4, $VBoxContainer/HBoxContainer/Level5, $VBoxContainer/HBoxContainer/Level6]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
+	#Level selection stuff
 	BotHolder.currentLevel = null
+	for x in BotHolder.completedLevels:
+		levelNodes[x-1].modulate = Color.PALE_GREEN
+	
 	#If Bot already made
 	if BotHolder.playerBot != null:
 		

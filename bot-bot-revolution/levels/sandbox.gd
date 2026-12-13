@@ -21,8 +21,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-
 func _on_complete_body_entered(body: Node2D) -> void:
 	print(body)
+	if not BotHolder.completedLevels.has(BotHolder.currentLevel):
+		BotHolder.completedLevels.append(BotHolder.currentLevel)
+		
 	get_tree().change_scene_to_file("res://playerBot/Blueprint/EditorSpace.tscn")
 	pass # Replace with function body.
