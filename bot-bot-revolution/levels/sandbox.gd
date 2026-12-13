@@ -12,7 +12,6 @@ func _ready() -> void:
 	playerBotInst.position = Vector2(300,-50)
 	pass # Replace with function body.
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
