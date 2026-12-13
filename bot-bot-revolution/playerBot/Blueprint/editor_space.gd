@@ -70,6 +70,11 @@ func _input(event):
 			
 			if $EditingGrid.get_global_rect().has_point(get_global_mouse_position()):
 				
+				if line2Dnode.points.size() >= 3:
+					if line2Dnode.points[0] == line2Dnode.points[-1]:
+						wallToggleBtn.press()
+						return
+				
 				var tempPos: Vector2 = blueprintNode.get_global_mouse_position().snapped(Settings.SNAP_SIZE)
 				_make_chasis_line(tempPos)
 					
@@ -112,7 +117,7 @@ func _make_chasis_line(tempPos):
 	#If you complete the enclosure. Toggle off build mode
 	elif (line2Dnode.points.size() >=2 ) and (line2Dnode.points[0] == tempPos):
 		line2Dnode.add_point(tempPos)
-
+		#wallToggleBtn.press()
 	
 	#Catchall (Usually (hopefully only)) when placing second point
 	else:
@@ -132,6 +137,7 @@ func _on_wall_button_toggled(toggled_on: bool) -> void:
 		if line2Dnode.points.size() <= 2:
 			line2Dnode.clear_points()
 		elif line2Dnode.points[0] != line2Dnode.points[-1]:
+			print("here")
 			_make_chasis_line(line2Dnode.points[0])
 			
 		wallToggleBtn.button_pressed = false
