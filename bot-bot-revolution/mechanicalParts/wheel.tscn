@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://5hh1m7a1ijnw" path="res://playerBot/Blueprint/dot.png" id="1_l5kno"]
 [ext_resource type="Script" uid="uid://cxk8lga2tpyad" path="res://mechanicalParts/wheel.gd" id="1_nfgq8"]
+[ext_resource type="Script" uid="uid://bkhxmnlrn5ghb" path="res://mechanicalParts/axle_pin.gd" id="3_trgod"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_l5kno"]
 bounce = 0.1
@@ -20,7 +21,7 @@ maxTorque = 50000.0
 torqueGain = 20000.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=615673714]
-modulate = Color(0.14375001, 0.14375001, 0.14375001, 1)
+modulate = Color(0.1971544, 0.1971544, 0.1971544, 0.7254902)
 position = Vector2(-1.9999957, 3.0994415e-06)
 scale = Vector2(2.28, 2.3200002)
 texture = ExtResource("1_l5kno")
@@ -36,5 +37,8 @@ collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="gearFinder" unique_id=421069995]
 shape = SubResource("CircleShape2D_nfgq8")
+
+[node name="AxlePin" type="Node2D" parent="." unique_id=928337215]
+script = ExtResource("3_trgod")
 
 [connection signal="input_event" from="." to="." method="onWheelClicked"]
