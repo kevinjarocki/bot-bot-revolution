@@ -1,6 +1,6 @@
 extends RigidBody2D
 
-var type = "wheel"
+class_name Wheel
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
