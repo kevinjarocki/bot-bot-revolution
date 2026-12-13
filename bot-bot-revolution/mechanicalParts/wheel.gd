@@ -3,7 +3,6 @@ extends RigidBody2D
 class_name Wheel
 
 @export var isLive := false #a bool to test if real world of blueprint mode
-@export var maxTorque := 5000.0
 @export var torqueGain := 200.0
 var dragging := false
 
@@ -29,12 +28,23 @@ func _process(delta: float) -> void:
 	pass
 func driveFromGear() -> void:
 	var gear = get_parent()
-	if gear is Gear:
-		var targetSpeed = gear.toothRate/gear.data.teeth * TAU
+	if gear is Gear and gear.drivenFrame == Engine.get_physics_frames():
+		var lead = gear.motorGear
+		var targetSpeed = gear.toothRate / gear.data.teeth * TAU
 		var speedError = targetSpeed - angular_velocity
-		apply_torque(clamp(speedError*torqueGain, -maxTorque, maxTorque))
+		var wantedTorque = speedError * torqueGain #trying to close the gap with the power we have available
+		#report the load in the direction im meant to spin
+		var forward = sign(gear.toothRate) * sign(lead.speedFactor)
+		lead.totalLoad += wantedTorque * forward/ gear.data.teeth
+		#if all wheels wanted more than the available torque divide it up
+		var share = 1.0
+		if lead.lastTotalLoad > lead.forcePool:
+			share = lead.forcePool / lead.lastTotalLoad
+		var poolMaxTorque = lead.forcePool * gear.data.teeth
+		apply_torque(clamp(wantedTorque * share, -poolMaxTorque, poolMaxTorque))
 	else:
-		pass
+		pass #just free wheeling
+		
 func onWheelClicked(viewport,event,shapeIdx) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
 		dragging = true

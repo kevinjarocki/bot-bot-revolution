@@ -6,4 +6,5 @@
 script = ExtResource("1_658kj")
 isMotorized = true
 motorSpeed = 20.0
+motorTorque = 100000.0
 metadata/_custom_type_script = "uid://b263y6gwqnv86"

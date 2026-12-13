@@ -10,6 +10,14 @@ var toothRate := 0.0:
 var drivenFrame := -1
 #i dont THINK i need this since two guys both stalling the same geasr isnt really a problem its still stalled. but keeping just to avoid weird behavior from 2 commands at the same time
 var stalledFrame := -1
+var motorGear : Gear = null #the daddy gear
+
+#stuff for when im the daddy motor
+var forcePool := 0.0 #how much torque the chain has to offer
+var totalLoad := 0.0 #how much torque is being asked
+var lastTotalLoad := 0.0 #last frames load for the iterative calculations
+var speedFactor := 1.0 #a "bog down" factor applied to the whole pool/chain of gears
+
 @export_range(2.1,10) var meshModifier: int = 4
 @export var data: gearData:
 	set(value):
@@ -21,18 +29,15 @@ var stalledFrame := -1
 		if is_node_ready():
 			apply_data()
 
-
-
 signal dropped
-
 
 var dragging = false
 
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	#this makes gears physics happen first so wheels can always read from gears
+	process_physics_priority = -1
 	apply_data()
-
 
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint(): return
@@ -49,7 +54,15 @@ func _physics_process(delta: float) -> void:
 		rotate(toothRate/data.teeth*TAU*delta)
 	#start of the chain, motors drive themselves
 	if data.isMotorized:
-		driveGear(data.teeth*data.motorSpeed/60, null)
+		if drivenFrame == Engine.get_physics_frames():
+			pass #someone else took lead already as defined by drivenFrame
+		else:
+			#i got first dibs on driving the chain
+			updateSpeedFactor()
+			lastTotalLoad = totalLoad
+			totalLoad = 0.0
+			forcePool = 0.0
+			driveGear(data.teeth * data.motorSpeed / 60 * speedFactor , null, self)
 	#if noone pushed me this frame or last frame i do nothing im unpowered
 	if drivenFrame < Engine.get_physics_frames() - 1:
 		toothRate = 0
@@ -79,31 +92,37 @@ func stallGear():
 			otherGear.stallGear()
 		
 		
+func updateSpeedFactor():
+	var strain = 0.0
+	if forcePool > 0:
+		strain = totalLoad / forcePool #basically determing if we have enough power to fit the needs
+	var targetFactor = clamp(1.0 -strain, -1.0, 1.0)
+	speedFactor = lerp(speedFactor, targetFactor, 0.2) #just to prevent jitter from the quick iterative loops always moving the goalposts
 
-func driveGear(rate: float, driver: Gear):
+func driveGear(rate: float, driver: Gear, lead:Gear):
 	var frame = Engine.get_physics_frames()
 	if stalledFrame == frame:
 		print("no drivin we stall")
-	#if someone else is trying to power me but im already powered
-	elif data.isMotorized and driver != null:
-		if is_equal_approx(data.teeth*data.motorSpeed/60, rate):
-			print("Add torque")
-		else:
-			stallGear()
-	#if someone else tried to drive the gear this frame
+	#if someone else is trying to power me but im already powered. Check if we agree
 	elif drivenFrame == frame:
-		#check if they are syncd
-		if is_equal_approx(rate,toothRate):
-			print("Add torque")
+		if is_equal_approx(toothRate, rate):
+			pass
 		else:
 			stallGear()
+	#if someone else tried to drive the gear this frame and our speed doesnt match
+	elif data.isMotorized and !is_equal_approx(data.teeth * data.motorSpeed / 60 * lead.speedFactor, rate):
+		stallGear()
 	else:
+		if data.isMotorized:
+			#if we have power, and we are in sync, then add our torque / by our teeth to the pool (more teeth faster but less torque. Real world physics)
+			lead.forcePool += data.motorTorque / data.teeth
 		toothRate = rate
 		drivenFrame = frame
-		#once ive recieved power, propopagate it out to everyone im touching (except the guy who gave ME the power)
+		motorGear = lead
+		#pass pwer to neighbors
 		for otherGears in meshList:
-			if otherGears != driver:
-				otherGears.driveGear(-rate,self)
+			if otherGears != driver: #dont pass power tot he guy that passes pwoer to you. Recursion
+				otherGears.driveGear(-rate,self,lead)
 			
 func spotIsFree(targetSpot: Vector2) -> bool:
 	var spaceState = get_world_2d().direct_space_state
