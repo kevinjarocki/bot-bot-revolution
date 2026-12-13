@@ -6,13 +6,14 @@ var first2DNode: Line2D
 var line2Dnode: Line2D
 
 @onready var blueprintNode: Node2D = $EditingGrid/SubViewportContainer/SubViewport/Blueprint
-const WHEEL_SCENE: PackedScene = preload("res://mechanicalParts/wheel.tscn")
 var selected_motor: Gear
 var selected_motor_color: Color
 
+@onready var levelNodes = [$HBoxContainer/Level1, $HBoxContainer/Level2, $HBoxContainer/Level3, $HBoxContainer/Level4]
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	
+	BotHolder.currentLevel = null
 	#If Bot already made
 	if BotHolder.playerBot != null:
 		
@@ -35,13 +36,13 @@ func _ready() -> void:
 				line2Dnode.position = Vector2.ZERO
 				var shifted := PackedVector2Array()
 				for pt in line2Dnode.points:
-					shifted.append(pt + Vector2(365, 155))
+					shifted.append(pt + ($EditingGrid.size / 2))
 					line2Dnode.points = shifted
 				x.reparent(blueprintNode)
 				continue
 				
 			x.reparent(blueprintNode)
-			x.position += Vector2(365, 155)
+			x.position += $EditingGrid.size / 2
 			if x is Gear:
 				for child in x.get_children():
 					if child is Wheel:
@@ -300,19 +301,19 @@ func _on_teeth_slider_value_changed(value: float) -> void:
 	
 # this function updates the label and sample gear when slider changes
 
-
 func _on_level_1_pressed() -> void:
 	_pack_up_bot()
+	BotHolder.currentLevel = 1
 	get_tree().change_scene_to_file("res://levels/level1.tscn")
 	pass # Replace with function body.
 
-
 func _on_level_2_pressed() -> void:
 	_pack_up_bot()
+	BotHolder.currentLevel = 2
 	get_tree().change_scene_to_file("res://levels/level2.tscn")
 	pass # Replace with function body.
 
-
 func _on_level_3_pressed() -> void:
 	_pack_up_bot()
+	BotHolder.currentLevel = 3
 	get_tree().change_scene_to_file("res://levels/Level3Hill.tscn")
