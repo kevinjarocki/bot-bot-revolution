@@ -34,6 +34,8 @@ func _process(delta: float) -> void:
 	pass
 
 func _input(event):	
+	if $DeleteOverlay.delete_mode:
+		return
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
 		if $EditingGrid.get_global_rect().has_point(get_global_mouse_position()):
 			#if you pressed in the blueprint rectangle and the toggle for walls is on, it will draw a wall at the location
@@ -43,6 +45,8 @@ func _input(event):
 			pass
 
 func _on_wall_button_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		$DeleteModeButton.button_pressed = false
 	wallToggle = toggled_on
 	
 	if !toggled_on:
@@ -59,12 +63,19 @@ func _on_wall_button_toggled(toggled_on: bool) -> void:
 	pass # Replace with function body.
 
 
+func _on_delete_mode_button_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		$PanelContainer/VBoxContainer/WallButton.button_pressed = false
+	$DeleteOverlay.set_delete_mode(toggled_on)
+
+
 func _on_clear_walls_pressed() -> void:
 	line2Dnode.clear_points()
 	pass # Replace with function body.
 
 
 func _on_launch_pressed() -> void:
+	$DeleteModeButton.button_pressed = false
 	var playerBotRigid = RigidBody2D.new()
 	var CollisionPolygon = CollisionPolygon2D.new()
 	CollisionPolygon.polygon = line2Dnode.points

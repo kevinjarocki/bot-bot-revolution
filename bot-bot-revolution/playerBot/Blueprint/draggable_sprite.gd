@@ -9,6 +9,9 @@ func _process(_delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if get_parent().get_meta("delete_mode", false):
+		dragging = false
+		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed and _is_mouse_over():
 			dragging = true
