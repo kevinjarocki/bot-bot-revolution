@@ -1,7 +1,5 @@
 extends Line2D
 
-@onready var shapeNode = $"../CollisionShape2D"
-
 @export var jitterSpeed: float = 0.2
 @export var jitterStrength = 5
 var timer: float = 0
