@@ -16,6 +16,8 @@ radius = 20.0
 input_pickable = true
 physics_material_override = SubResource("PhysicsMaterial_l5kno")
 script = ExtResource("1_nfgq8")
+maxTorque = 50000.0
+torqueGain = 20000.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=615673714]
 modulate = Color(0.14375001, 0.14375001, 0.14375001, 1)
