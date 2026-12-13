@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="gearData" format=3 uid="uid://dvildteko4dua"]
+
+[ext_resource type="Script" uid="uid://b263y6gwqnv86" path="res://mechanicalParts/gearData.gd" id="1_sxmua"]
+
+[resource]
+script = ExtResource("1_sxmua")
+metadata/_custom_type_script = "uid://b263y6gwqnv86"
