@@ -223,6 +223,6 @@ func _on_launch_pressed() -> void:
 func _on_teeth_slider_value_changed(value: float) -> void:
 	var teeth := int(value)
 	$PanelContainer/VBoxContainer/TeethLabel.text = "Teeth: %d" % teeth
-	$PanelContainer/VBoxContainer/GearItem/SubViewport/SampleGear.teeth = teeth
+	$PanelContainer/VBoxContainer/GearEntry/GearItem/SubViewport/SampleGear.teeth = teeth
 	
 # this function updates the label and sample gear when slider changes
