@@ -3,6 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://5hh1m7a1ijnw" path="res://playerBot/Blueprint/dot.png" id="1_l5kno"]
 [ext_resource type="Script" uid="uid://cxk8lga2tpyad" path="res://mechanicalParts/wheel.gd" id="1_nfgq8"]
 [ext_resource type="Script" uid="uid://bkhxmnlrn5ghb" path="res://mechanicalParts/axle_pin.gd" id="3_trgod"]
+[ext_resource type="AudioStream" uid="uid://dn64dlt2tbxo2" path="res://audio/sounds/hitMetal1.wav" id="4_0v62j"]
+[ext_resource type="AudioStream" uid="uid://cdr2ycvm8yrp0" path="res://audio/sounds/hitMetal2.wav" id="5_w1hhp"]
+[ext_resource type="AudioStream" uid="uid://obpjlutmy87t" path="res://audio/sounds/hitMetal3.wav" id="6_e003h"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_l5kno"]
 bounce = 0.1
@@ -12,6 +15,12 @@ radius = 50.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nfgq8"]
 radius = 20.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_trgod"]
+streams_count = 3
+stream_0/stream = ExtResource("4_0v62j")
+stream_1/stream = ExtResource("5_w1hhp")
+stream_2/stream = ExtResource("6_e003h")
 
 [node name="Wheel" type="RigidBody2D" unique_id=1376154193]
 input_pickable = true
@@ -40,5 +49,11 @@ shape = SubResource("CircleShape2D_nfgq8")
 
 [node name="AxlePin" type="Node2D" parent="." unique_id=928337215]
 script = ExtResource("3_trgod")
+
+[node name="Audio" type="Node" parent="." unique_id=341650045]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="Audio" unique_id=1039007881]
+stream = SubResource("AudioStreamRandomizer_trgod")
+volume_db = 5.0
 
 [connection signal="input_event" from="." to="." method="onWheelClicked"]
