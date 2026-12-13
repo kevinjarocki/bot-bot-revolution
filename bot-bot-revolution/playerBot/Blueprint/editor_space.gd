@@ -71,41 +71,8 @@ func _input(event):
 			if $EditingGrid.get_global_rect().has_point(get_global_mouse_position()):
 				
 				var tempPos: Vector2 = blueprintNode.get_global_mouse_position().snapped(Settings.SNAP_SIZE)
-				
-				#This "firstwall" is just to place a temporary visual at the location. This gets deleted after the second click is located and therefore a real wall is drawn
-				if firstWall:
-					first2DNode = Line2D.new()
-					first2DNode.add_point(tempPos - Vector2(Settings.SNAP_SIZE.x/2,0) + $EditingGrid.position) 
-					first2DNode.add_point(tempPos + Vector2(Settings.SNAP_SIZE.x/2,0)+ $EditingGrid.position) 
-					first2DNode.width = Settings.SNAP_SIZE.y/2
-					add_child(first2DNode)
+				_make_chasis_line(tempPos)
 					
-				elif first2DNode:
-					first2DNode.queue_free()
-					
-				firstWall = false
-				
-				#If second segment is the same point as first segment; ignore second click
-				if (line2Dnode.points.size() == 1) and (line2Dnode.points[0] == tempPos):
-					print("You clicked the same spot")
-					pass
-				
-				#If you complete the enclosure. Toggle off build mode
-				######
-				##Might Remove (So you can have like a double triangle shape)
-				#####
-				elif (line2Dnode.points.size() >=2 ) and (line2Dnode.points[0] == tempPos):
-					line2Dnode.add_point(tempPos)
-					wallToggleBtn.press()
-				
-				#If the new point will intersect (but touch is okay), all previous segments
-				elif line2Dnode.points.size() >= 2:
-					print("Checking")
-					#line2Dnode.clear_points()
-					_intersection_checker(tempPos)
-					line2Dnode.add_point(tempPos)
-				else:
-					line2Dnode.add_point(tempPos)
 			#If you press the button
 			elif wallToggleBtn.get_global_rect().has_point(get_global_mouse_position()):
 				pass
@@ -113,8 +80,44 @@ func _input(event):
 			#If clicked outside of area, therefore, exit wall build mode
 			else:
 				wallToggleBtn.press()
-				
-			pass
+
+func _make_chasis_line(tempPos):
+	
+	#This "firstwall" is just to place a temporary visual at the location. This gets deleted after the second click is located and therefore a real wall is drawn
+	if firstWall:
+		first2DNode = Line2D.new()
+		first2DNode.add_point(tempPos - Vector2(Settings.SNAP_SIZE.x/4,0) + $EditingGrid.position) 
+		first2DNode.add_point(tempPos + Vector2(Settings.SNAP_SIZE.x/4,0)+ $EditingGrid.position) 
+		first2DNode.width = Settings.SNAP_SIZE.y/2
+		add_child(first2DNode)
+		
+	elif first2DNode:
+		first2DNode.queue_free()
+		
+	firstWall = false
+	
+	#If second segment is the same point as first segment; ignore second click
+	if (line2Dnode.points.size() == 1) and (line2Dnode.points[0] == tempPos):
+		pass
+	
+	#If the new point will intersect, all previous segments (except for most recent segment)
+	elif line2Dnode.points.size() >= 2 and _intersection_checker(tempPos):
+		line2Dnode.clear_points()
+		firstWall = true
+	
+	#If you complete the enclosure. Toggle off build mode
+	elif (line2Dnode.points.size() >=2 ) and (line2Dnode.points[0] == tempPos):
+		line2Dnode.add_point(tempPos)
+		wallToggleBtn.press()
+	
+	#Check if you double back on your most recent line (ILLEGAL!)
+	elif ( line2Dnode.points.size() >= 2 and 
+	(line2Dnode.points[-1] - line2Dnode.points[-2]).normalized() ==  (tempPos - line2Dnode.points[-1]).normalized()*-1 ):
+		line2Dnode.remove_point(line2Dnode.points.size() - 1)
+	
+	#Catchall (Usually (hopefully only)) when placing second point
+	else:
+		line2Dnode.add_point(tempPos)
 
 #When you toggle the walls button
 func _on_wall_button_toggled(toggled_on: bool) -> void:
@@ -131,17 +134,20 @@ func _on_wall_button_toggled(toggled_on: bool) -> void:
 		$WallsTooltip.visible = false
 		if line2Dnode.points.size() <= 2:
 			line2Dnode.clear_points()
-		elif line2Dnode.points[0] != line2Dnode.points[-1]:
-			line2Dnode.add_point(line2Dnode.points[0])
+		elif line2Dnode.points[0] != line2Dnode.points[-1] and !_intersection_checker(line2Dnode.points[0]):
+			_make_chasis_line(line2Dnode.points[0])
 	
 	pass # Replace with function body.
 
+#Checks intersections but ignores the most recent line
 func _intersection_checker(tempPos):
+	
 	for x in range(line2Dnode.points.size() - 1):
-		
-		pass
-		#Geometry2D.segment_intersects_segment()
-	return 
+		var checker = Geometry2D.segment_intersects_segment(line2Dnode.points[0+x], line2Dnode.points[1+x], line2Dnode.points[-1], tempPos)
+		if (checker != null) and (checker != line2Dnode.points[-1]) and (line2Dnode.points[0] != checker):
+			return true
+			
+	return false
 
 func _on_delete_mode_button_toggled(toggled_on: bool) -> void:
 	if toggled_on:
