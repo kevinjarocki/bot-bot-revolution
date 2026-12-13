@@ -98,7 +98,8 @@ func _input(event):
 					#line2Dnode.clear_points()
 					_intersection_checker(tempPos)
 					line2Dnode.add_point(tempPos)
-				
+				else:
+					line2Dnode.add_point(tempPos)
 			#If you press the button
 			elif wallToggleBtn.get_global_rect().has_point(get_global_mouse_position()):
 				pass
