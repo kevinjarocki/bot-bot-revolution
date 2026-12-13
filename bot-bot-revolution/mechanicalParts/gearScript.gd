@@ -132,6 +132,8 @@ func apply_data():
 	$crankArt.position = Vector2(data.crankDistance, 0)
 
 func _on_gear_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if get_parent().get_meta("delete_mode", false):
+		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
 		dragging = true
 	pass # Replace with function body.
