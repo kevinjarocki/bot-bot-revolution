@@ -15,11 +15,14 @@ func _ready() -> void:
 					child.isLive = true
 	#BotHolder.playerBot.position = position
 	add_child(playerBotInst)
-	$Editor.scale = $Editor.scale*3
-	$Editor.reparent(playerBotInst)
-
 	pass # Replace with function body.
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+
+func _on_complete_body_entered(body: Node2D) -> void:
+	print(body)
+	get_tree().change_scene_to_file("res://playerBot/Blueprint/EditorSpace.tscn")
+	pass # Replace with function body.

@@ -10,6 +10,17 @@
 [node name="Sandbox" type="Node2D" unique_id=907282274]
 script = ExtResource("1_0glgv")
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1086882352]
+
+[node name="Editor" type="Button" parent="CanvasLayer" unique_id=372877819]
+offset_left = 973.0
+offset_top = 4.0
+offset_right = 1146.0
+offset_bottom = 65.0
+theme = ExtResource("4_0glgv")
+text = "Return to Editor"
+script = ExtResource("5_gck8l")
+
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=204471874]
 repeat_size = Vector2(512, 512)
 repeat_times = 10
@@ -84,14 +95,5 @@ jitterStrength = 1
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine8" unique_id=313944145]
 polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
 
-[node name="Editor" type="Button" parent="." unique_id=372877819]
-offset_left = 973.0
-offset_top = 4.0
-offset_right = 1146.0
-offset_bottom = 65.0
-theme = ExtResource("4_0glgv")
-text = "Return to Editor"
-script = ExtResource("5_gck8l")
-
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=1546390933]
-position = Vector2(319, 98)
+position = Vector2(231, -119)
