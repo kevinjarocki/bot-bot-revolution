@@ -50,17 +50,6 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
 		part = instance
 		if data.get("gear_data") is gearData and "data" in part:
 			part.data = data["gear_data"].duplicate()
-		var gear_drawing := part.get_node_or_null("gearDrawing")
-		var drawing_data: Variant = data.get("gear_drawing")
-		if gear_drawing != null and drawing_data is Dictionary:
-			if drawing_data.get("teeth") != null:
-				gear_drawing.teeth = drawing_data["teeth"]
-			if drawing_data.get("radius_per_tooth") != null:
-				gear_drawing.radius_per_tooth = drawing_data["radius_per_tooth"]
-			if drawing_data.get("tooth_size") != null:
-				gear_drawing.tooth_size = drawing_data["tooth_size"]
-			if drawing_data.get("tooth_texture") is Texture2D:
-				gear_drawing.tooth_texture = drawing_data["tooth_texture"]
 	elif data.get("texture") is Texture2D:
 		part = DraggableSprite.new()
 		var sprite := Sprite2D.new()
