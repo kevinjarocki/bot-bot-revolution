@@ -82,7 +82,6 @@ func _input(event):
 				wallToggleBtn.press()
 
 func _make_chasis_line(tempPos):
-	print("Looking to place: " + str(tempPos))
 	#This "firstwall" is just to place a temporary visual at the location. This gets deleted after the second click is located and therefore a real wall is drawn
 	if firstWall:
 		first2DNode = Line2D.new()
@@ -100,6 +99,11 @@ func _make_chasis_line(tempPos):
 	if (line2Dnode.points.size() >= 1) and (line2Dnode.points[-1] == tempPos):
 		pass
 	
+	#Check if you double back on your most recent line (ILLEGAL!)
+	elif ( line2Dnode.points.size() >= 2 and 
+	(line2Dnode.points[-1] - line2Dnode.points[-2]).normalized() ==  (tempPos - line2Dnode.points[-1]).normalized()*-1 ):
+		line2Dnode.remove_point(line2Dnode.points.size() - 1)
+	
 	#If the new point will intersect, all previous segments (except for most recent segment)
 	elif line2Dnode.points.size() >= 3 and _intersection_checker(tempPos):
 		line2Dnode.clear_points()
@@ -108,11 +112,7 @@ func _make_chasis_line(tempPos):
 	#If you complete the enclosure. Toggle off build mode
 	elif (line2Dnode.points.size() >=2 ) and (line2Dnode.points[0] == tempPos):
 		line2Dnode.add_point(tempPos)
-	
-	#Check if you double back on your most recent line (ILLEGAL!)
-	elif ( line2Dnode.points.size() >= 2 and 
-	(line2Dnode.points[-1] - line2Dnode.points[-2]).normalized() ==  (tempPos - line2Dnode.points[-1]).normalized()*-1 ):
-		line2Dnode.remove_point(line2Dnode.points.size() - 1)
+
 	
 	#Catchall (Usually (hopefully only)) when placing second point
 	else:
@@ -142,15 +142,9 @@ func _on_wall_button_toggled(toggled_on: bool) -> void:
 
 #Checks intersections but ignores the most recent line
 func _intersection_checker(tempPos):
-	print("collision checking point: " + str(tempPos))
 	for x in range(line2Dnode.points.size() - 2):
 		var checker = Geometry2D.segment_intersects_segment(line2Dnode.points[0+x], line2Dnode.points[1+x], line2Dnode.points[-1], tempPos)
-		print(line2Dnode.points[0+x])
-		print(line2Dnode.points[1+x])
-		print(line2Dnode.points[-1])
-		print(tempPos)
 		if (checker != null) and (checker != line2Dnode.points[-1]) and (line2Dnode.points[0] != checker):
-			print("Collision at: " + str(checker))
 			return true
 			
 	return false
