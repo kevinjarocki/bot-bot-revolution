@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://csdy3pjmyu2qo"]
+[gd_scene format=3 uid="uid://dctlge0vtiurt"]
 
 [ext_resource type="Script" uid="uid://igtmixsfrdl0" path="res://levels/sandbox.gd" id="1_x6cm1"]
 [ext_resource type="Theme" uid="uid://na71u2kdmo3b" path="res://main_theme.tres" id="2_vt8va"]

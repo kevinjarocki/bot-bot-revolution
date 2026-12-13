@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://cgmnnuut68pcl"]
+[gd_scene format=3 uid="uid://ct6mgbvk2as34"]
 
-[ext_resource type="PackedScene" uid="uid://csdy3pjmyu2qo" path="res://levels/BaseLevel.tscn" id="1_sjb42"]
+[ext_resource type="PackedScene" uid="uid://dctlge0vtiurt" path="res://levels/BaseLevel.tscn" id="1_sjb42"]
 [ext_resource type="Script" uid="uid://ch83f76yrh0rj" path="res://levels/basic_line.gd" id="2_b3oru"]
 [ext_resource type="Script" uid="uid://vgx53pon3w8g" path="res://levels/line_2d.gd" id="3_ua5ty"]
 
@@ -52,12 +52,6 @@ position = Vector2(371, -210)
 
 [node name="Complete" parent="." index="6" unique_id=606329599]
 position = Vector2(2081, 292)
-
-[node name="CollisionShape2D" parent="Complete" index="0" unique_id=168572362]
-shape = SubResource("RectangleShape2D_x6cm1")
-
-[node name="TextureRect" parent="Complete" index="1" unique_id=477299275]
-texture = SubResource("GradientTexture2D_8hd6v")
 
 [node name="Complete2" type="Area2D" parent="." index="7" unique_id=1216435972]
 position = Vector2(910, 236)

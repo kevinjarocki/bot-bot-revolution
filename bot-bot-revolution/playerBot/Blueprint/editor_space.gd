@@ -165,8 +165,7 @@ func _on_delete_mode_button_toggled(toggled_on: bool) -> void:
 		$PanelContainer/VBoxContainer/WallButton.button_pressed = false
 	$DeleteOverlay.set_delete_mode(toggled_on)
 
-#You press top right button and now we create the bot and send it over to the next scene
-func _on_launch_pressed() -> void:
+func _pack_up_bot():
 	
 	var offset: Vector2
 	for x in line2Dnode.points:
@@ -221,8 +220,14 @@ func _on_launch_pressed() -> void:
 	cameraNode.zoom -= Vector2(.5, .5)
 	
 	BotHolder.playerBot = playerBotRigid
+	pass
+
+#You press top right button and now we create the bot and send it over to the next scene
+func _on_launch_pressed() -> void:
+	_pack_up_bot()
 	get_tree().change_scene_to_file("res://levels/sandbox.tscn")
 	pass # Replace with function body.
+
 
 
 func _on_teeth_slider_value_changed(value: float) -> void:
@@ -231,3 +236,15 @@ func _on_teeth_slider_value_changed(value: float) -> void:
 	$PanelContainer/VBoxContainer/GearEntry/GearItem/SubViewport/SampleGear.teeth = teeth
 	
 # this function updates the label and sample gear when slider changes
+
+
+func _on_level_1_pressed() -> void:
+	_pack_up_bot()
+	get_tree().change_scene_to_file("res://levels/level1.tscn")
+	pass # Replace with function body.
+
+
+func _on_level_2_pressed() -> void:
+	_pack_up_bot()
+	get_tree().change_scene_to_file("res://levels/level2.tscn")
+	pass # Replace with function body.
