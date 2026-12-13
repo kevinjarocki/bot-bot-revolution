@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://p7tt32yqc0tn" path="res://playerBot/sandboxTester/sandbox_bot.gd" id="1_71ych"]
 [ext_resource type="PackedScene" uid="uid://dx7ttsbf88ies" path="res://mechanicalParts/wheel.tscn" id="2_ynaye"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_64ljf"]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_ynaye"]
 radius = 14.0
 
@@ -16,6 +18,7 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 
 [node name="SandboxBot" type="RigidBody2D" unique_id=391299488]
+physics_material_override = SubResource("PhysicsMaterial_64ljf")
 script = ExtResource("1_71ych")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=580482388]
@@ -68,7 +71,7 @@ width = 2.0
 [node name="Wheel" parent="." unique_id=1376154193 instance=ExtResource("2_ynaye")]
 position = Vector2(58, 4)
 
-[node name="PinJoint2D" parent="Wheel" index="2" unique_id=541343893]
+[node name="PinJoint2D" parent="Wheel" index="2" unique_id=935148112]
 node_a = NodePath("../..")
 
 [editable path="Wheel"]

@@ -14,7 +14,7 @@ position = Vector2(425, 128)
 script = ExtResource("1_whpuv")
 
 [node name="Line2D" type="Line2D" parent="basicLine4" unique_id=499386963]
-points = PackedVector2Array(82, 511, -683, 410)
+points = PackedVector2Array(-70, 505, -683, 410)
 width = 8.0
 script = ExtResource("2_whpuv")
 jitterStrength = 1
@@ -27,7 +27,7 @@ position = Vector2(425, 128)
 script = ExtResource("1_whpuv")
 
 [node name="Line2D" type="Line2D" parent="basicLine5" unique_id=1390273660]
-points = PackedVector2Array(81, 511, 408, 401)
+points = PackedVector2Array(96, 505, 408, 401)
 width = 8.0
 script = ExtResource("2_whpuv")
 jitterStrength = 1
@@ -53,7 +53,7 @@ position = Vector2(425, 128)
 script = ExtResource("1_whpuv")
 
 [node name="Line2D" type="Line2D" parent="basicLine7" unique_id=451786181]
-points = PackedVector2Array(725, 522, 730, -124)
+points = PackedVector2Array(832, 378, 482, 126)
 width = 8.0
 script = ExtResource("2_whpuv")
 jitterStrength = 1
@@ -66,7 +66,7 @@ position = Vector2(425, 128)
 script = ExtResource("1_whpuv")
 
 [node name="Line2D" type="Line2D" parent="basicLine8" unique_id=968263773]
-points = PackedVector2Array(-341, 324, 372, -58)
+points = PackedVector2Array(-382, 182, 397, 28)
 width = 8.0
 script = ExtResource("2_whpuv")
 jitterStrength = 1
