@@ -11,6 +11,11 @@ var wheelForce = 10
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	#BotHolder.playerBot.queue_free()
+	var playerBotInst = BotHolder.playerBot.duplicate()
+	add_child(playerBotInst)
+	BotHolder.playerBot.position = position
+	print(playerBotInst.get_children())
 	$CollisionPolygon2D.polygon = $Line2D.points
 	pass # Replace with function body.
 

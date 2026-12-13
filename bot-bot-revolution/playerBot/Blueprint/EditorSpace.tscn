@@ -115,6 +115,7 @@ layout_mode = 2
 toggle_mode = true
 text = "Wall Piece"
 icon = SubResource("GradientTexture2D_pgmyc")
+autowrap_mode = 3
 
 [node name="ClearWalls" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1552542008]
 layout_mode = 2
