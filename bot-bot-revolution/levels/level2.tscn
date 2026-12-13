@@ -1,13 +1,13 @@
-[gd_scene format=3 uid="uid://d04wp31kgyq4h"]
+[gd_scene format=3 uid="uid://bif3fp4sjm6dj"]
 
 [ext_resource type="PackedScene" uid="uid://dctlge0vtiurt" path="res://levels/BaseLevel.tscn" id="1_qyb5k"]
 [ext_resource type="Script" uid="uid://ch83f76yrh0rj" path="res://levels/basic_line.gd" id="2_py88r"]
 [ext_resource type="Script" uid="uid://vgx53pon3w8g" path="res://levels/line_2d.gd" id="3_g1dg4"]
 
-[node name="Sandbox" unique_id=907282274 instance=ExtResource("1_qyb5k")]
+[node name="Sandbox2" unique_id=907282274 instance=ExtResource("1_qyb5k")]
 
 [node name="Line2D" parent="basicLine4" parent_id_path=PackedInt32Array(699185854) index="0" unique_id=499386963]
-points = PackedVector2Array(1047, 104, -587, 225)
+points = PackedVector2Array(1032, 149, -587, 225)
 
 [node name="basicLine5" type="StaticBody2D" parent="." index="3" unique_id=460857564]
 position = Vector2(425, 128)
@@ -27,7 +27,7 @@ position = Vector2(425, 128)
 script = ExtResource("2_py88r")
 
 [node name="Line2D" type="Line2D" parent="basicLine6" index="0" unique_id=494895023]
-points = PackedVector2Array(2555, 568, 1030, 104)
+points = PackedVector2Array(2555, 568, 1028, 149)
 width = 8.0
 script = ExtResource("3_g1dg4")
 jitterStrength = 1

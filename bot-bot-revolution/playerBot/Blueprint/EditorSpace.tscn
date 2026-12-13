@@ -41,6 +41,14 @@ gradient = SubResource("Gradient_daeuk")
 fill_from = Vector2(0.5, 1)
 fill_to = Vector2(0.5, 0)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vhdxi"]
+bg_color = Color(1, 1, 1, 0.8235294)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 5
+
 [sub_resource type="Theme" id="Theme_c5he3"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_b280r"]
@@ -165,6 +173,10 @@ stretch_mode = 5
 script = ExtResource("3_item")
 part_scene = ExtResource("10_ryris")
 
+[node name="Control" type="Control" parent="PanelContainer/VBoxContainer" unique_id=1303148721]
+layout_mode = 2
+size_flags_vertical = 3
+
 [node name="WallButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1843222686]
 layout_mode = 2
 toggle_mode = true
@@ -172,12 +184,21 @@ text = "Wall Piece"
 icon = SubResource("GradientTexture2D_pgmyc")
 autowrap_mode = 3
 
+[node name="Panel" type="Panel" parent="." unique_id=563215369]
+layout_mode = 0
+offset_left = 212.0
+offset_top = 194.0
+offset_right = 1142.0
+offset_bottom = 634.0
+theme = ExtResource("1_n367u")
+theme_override_styles/panel = SubResource("StyleBoxFlat_vhdxi")
+
 [node name="EditingGrid" type="PanelContainer" parent="." unique_id=379249141]
 layout_mode = 0
-offset_left = 241.0
-offset_top = 291.0
-offset_right = 1116.0
-offset_bottom = 611.0
+offset_left = 217.0
+offset_top = 199.0
+offset_right = 1137.0
+offset_bottom = 629.0
 theme = SubResource("Theme_c5he3")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="EditingGrid" unique_id=1536928218]
@@ -189,7 +210,7 @@ handle_input_locally = false
 physics_object_picking = true
 physics_object_picking_sort = true
 physics_object_picking_first_only = true
-size = Vector2i(875, 320)
+size = Vector2i(920, 430)
 render_target_update_mode = 4
 
 [node name="Blueprint" parent="EditingGrid/SubViewportContainer/SubViewport" unique_id=1702808960 instance=ExtResource("1_c5he3")]
@@ -250,10 +271,10 @@ text = "Send it"
 [node name="WallsTooltip" type="Label" parent="." unique_id=528221465]
 visible = false
 layout_mode = 0
-offset_left = 239.0
-offset_top = 216.0
-offset_right = 689.0
-offset_bottom = 236.0
+offset_left = 209.0
+offset_top = 62.0
+offset_right = 829.0
+offset_bottom = 128.0
 text = "Click on dots in the blueprint to place walls.
 Anything enclosed by the wall space will be part of the bot
 Please place at least three points to make a 2D enclosed shape"
@@ -261,10 +282,10 @@ label_settings = SubResource("LabelSettings_b280r")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=594313522]
 layout_mode = 0
-offset_left = 878.0
-offset_top = 70.0
-offset_right = 1146.0
-offset_bottom = 110.0
+offset_left = 205.0
+offset_top = 8.0
+offset_right = 609.0
+offset_bottom = 48.0
 
 [node name="Level1" type="Button" parent="HBoxContainer" unique_id=66002417]
 layout_mode = 2
@@ -281,6 +302,14 @@ text = "Level 3"
 [node name="Level4" type="Button" parent="HBoxContainer" unique_id=1781040289]
 layout_mode = 2
 text = "Level 4"
+
+[node name="Level5" type="Button" parent="HBoxContainer" unique_id=1537968092]
+layout_mode = 2
+text = "Level 5"
+
+[node name="Level6" type="Button" parent="HBoxContainer" unique_id=672349671]
+layout_mode = 2
+text = "Level 6"
 
 [connection signal="value_changed" from="PanelContainer/VBoxContainer/TeethSlider" to="." method="_on_teeth_slider_value_changed"]
 [connection signal="toggled" from="PanelContainer/VBoxContainer/WallButton" to="." method="_on_wall_button_toggled"]
