@@ -182,3 +182,23 @@ func _on_teeth_slider_value_changed(value: float) -> void:
 	$PanelContainer/VBoxContainer/GearItem/SubViewport/SampleGear.tooth_size.x = teeth
 	$PanelContainer/VBoxContainer/GearItem/SubViewport/SampleGear.tooth_size.y = teeth
 # this function updates the label and sample gear when slider changes
+
+# Function to handle Base Main Gear RPM slider value change
+func _on_base_main_gear_rpm_slider_value_changed(value: float) -> void:
+	var rpm := int(value)
+	$CentralMainGearTuning/BaseMainGearRPMLabel.text = "Base Main Gear RPM: %d" % rpm
+	
+	# Update the blueprint node's base main gear RPM property
+	if blueprintNode.has_method("set_base_main_gear_rpm"):
+		var method = blueprintNode.get_method("set_base_main_gear_rpm")
+		method.call(rpm)
+
+# Function to handle Gear Ratio slider value change
+func _on_gear_ratio_slider_value_changed(value: float) -> void:
+	var ratio := round(value * 100.0) / 100.0
+	$CentralMainGearTuning/GearRatioLabel.text = "Gear Ratio: %.2fx (Speed vs Torque)" % ratio
+	
+	# Update the blueprint node's gear ratio property
+	if blueprintNode.has_method("set_gear_ratio"):
+		var method = blueprintNode.get_method("set_gear_ratio")
+		method.call(ratio)

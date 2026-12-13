@@ -74,17 +74,6 @@ text = "Parts"
 label_settings = SubResource("LabelSettings_c762i")
 horizontal_alignment = 1
 
-[node name="TeethSlider" type="HSlider" parent="PanelContainer/VBoxContainer" unique_id=1286608618]
-custom_minimum_size = Vector2(0, 32)
-layout_mode = 2
-min_value = 4.0
-max_value = 60.0
-value = 22.0
-
-[node name="TeethLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1286608619]
-layout_mode = 2
-text = "Teeth: 22"
-
 [node name="GearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer" unique_id=224124609]
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
@@ -133,6 +122,71 @@ toggle_mode = true
 text = "Wall Piece"
 icon = SubResource("GradientTexture2D_pgmyc")
 autowrap_mode = 3
+
+[node name="CentralMainGearTuning" type="VBoxContainer" parent="." unique_id=1654879408]
+layout_mode = 2
+theme_override_constants/separation = 12
+offset_right = 1050.0
+offset_bottom = 650.0
+
+[node name="Label" type="Label" parent="CentralMainGearTuning" unique_id=1734982734]
+layout_mode = 2
+text = "Central Main Gear Tuning"
+label_settings = SubResource("LabelSettings_c762i")
+horizontal_alignment = 1
+
+[node name="BaseMainGearRPMSlider" type="HSlider" parent="CentralMainGearTuning" unique_id=1489503396]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+min_value = 0.0
+max_value = 180.0
+value = 90.0
+
+[node name="BaseMainGearRPMLabel" type="Label" parent="CentralMainGearTuning" unique_id=1489503397]
+layout_mode = 2
+text = "Base Main Gear RPM: 90"
+label_settings = SubResource("LabelSettings_b280r")
+
+[node name="GearRatioSlider" type="HSlider" parent="CentralMainGearTuning" unique_id=1654879409]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+min_value = 0.0
+max_value = 2.0
+value = 1.0
+
+[node name="GearRatioLabel" type="Label" parent="CentralMainGearTuning" unique_id=1654879410]
+layout_mode = 2
+text = "Gear Ratio: 1.00x (Speed vs Torque)"
+label_settings = SubResource("LabelSettings_b280r")
+
+[node name="SlotInformation" type="Label" parent="CentralMainGearTuning" unique_id=1734982735]
+layout_mode = 2
+text = "Slot Information:"
+label_settings = SubResource("LabelSettings_b280r")
+
+[node name="RotateButton" type="Button" parent="CentralMainGearTuning" unique_id=1654879411]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 30.0
+offset_bottom = 10.0
+text = "Rotate"
+
+[node name="FlipButton" type="Button" parent="CentralMainGearTuning" unique_id=1654879412]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 10.0
+offset_right = 30.0
+offset_bottom = 10.0
+text = "Flip"
+
+[node name="RemoveButton" type="Button" parent="CentralMainGearTuning" unique_id=1654879413]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 10.0
+offset_right = 30.0
+offset_bottom = 10.0
+text = "Remove"
 
 [node name="EditingGrid" type="PanelContainer" parent="." unique_id=379249141]
 layout_mode = 0
@@ -215,3 +269,5 @@ label_settings = SubResource("LabelSettings_b280r")
 [connection signal="toggled" from="PanelContainer/VBoxContainer/WallButton" to="." method="_on_wall_button_toggled"]
 [connection signal="toggled" from="DeleteModeButton" to="." method="_on_delete_mode_button_toggled"]
 [connection signal="pressed" from="Launch" to="." method="_on_launch_pressed"]
+[connection signal="value_changed" from="CentralMainGearTuning/BaseMainGearRPMSlider" to="." method="_on_base_main_gear_rpm_slider_value_changed"]
+[connection signal="value_changed" from="CentralMainGearTuning/GearRatioSlider" to="." method="_on_gear_ratio_slider_value_changed"]
