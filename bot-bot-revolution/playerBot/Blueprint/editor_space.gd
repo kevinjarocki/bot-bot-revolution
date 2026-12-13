@@ -175,32 +175,19 @@ func _on_launch_pressed() -> void:
 		
 		#This is the check for if it is in the collision polygon
 		elif Geometry2D.is_point_in_polygon(x.position - offset, CollisionPolygon.polygon):
-
-			#If wheel: we want to do the pin
-			if x is Wheel:
-				if x.type == "wheel":
-					for i in x.get_children():
-						if i is PinJoint2D:
-							i.node_a = i.get_path_to(playerBotRigid)
-							
-			if "data" in x:
-				if x.data.teeth == 9:
-					var wheel = WHEEL_SCENE.instantiate()
-					wheel.gravity_scale = 0
-					wheel.position = x.position - offset
-					playerBotRigid.add_child(wheel)
-					
-					var pin = PinJoint2D.new()
-					playerBotRigid.add_child(pin)
-					pin.position = wheel.position
-					pin.node_a = pin.get_path_to(playerBotRigid)
-					pin.node_b = pin.get_path_to(wheel)
-					pin.motor_enabled = true
-					pin.motor_target_velocity = 25
 				
 			x.position -= offset
 			x.reparent(playerBotRigid)
 			#physics_material_override
+			
+			if x is Gear:
+				for child in x.get_children():
+					if child is Wheel:
+						#we need to tell the wheels theyre alive and not in the blueprint
+						child.isLive = true
+						var wheelPin = child.get_node("PinJoint2D")
+						wheelPin.node_a = wheelPin.get_path_to(playerBotRigid)
+			
 			
 	##Change up the physics material of the mainChasis
 	var physicsMat = PhysicsMaterial.new()

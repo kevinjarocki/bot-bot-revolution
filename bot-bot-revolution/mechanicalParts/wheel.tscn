@@ -4,13 +4,16 @@
 [ext_resource type="Script" uid="uid://cxk8lga2tpyad" path="res://mechanicalParts/wheel.gd" id="1_nfgq8"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_l5kno"]
-friction = 0.9
 bounce = 0.1
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mcbhc"]
 radius = 50.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_nfgq8"]
+radius = 20.0
+
 [node name="Wheel" type="RigidBody2D" unique_id=1376154193]
+input_pickable = true
 physics_material_override = SubResource("PhysicsMaterial_l5kno")
 script = ExtResource("1_nfgq8")
 
@@ -25,3 +28,11 @@ shape = SubResource("CircleShape2D_mcbhc")
 
 [node name="PinJoint2D" type="PinJoint2D" parent="." unique_id=935148112]
 node_b = NodePath("..")
+
+[node name="gearFinder" type="Area2D" parent="." unique_id=1511969447]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="gearFinder" unique_id=421069995]
+shape = SubResource("CircleShape2D_nfgq8")
+
+[connection signal="input_event" from="." to="." method="onWheelClicked"]
