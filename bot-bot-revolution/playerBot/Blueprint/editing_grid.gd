@@ -60,5 +60,14 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
 	if part:
 		part.position = drop_pos
 		blueprint.add_child(part)
-		placement_sound.stream = PLACEMENT_SOUNDS.pick_random()
-		placement_sound.play()
+		if part is Gear:
+			if part.spotIsFree(part.global_position):
+				placement_sound.play()
+				placement_sound.stream = PLACEMENT_SOUNDS.pick_random()
+			else:
+				$AudioStreamPlayer2D.play()
+				part.queue_free()
+		elif part is Wheel:
+			part.boltAfterSpawn()
+		
+		

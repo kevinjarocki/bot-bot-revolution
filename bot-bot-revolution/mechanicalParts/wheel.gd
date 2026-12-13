@@ -55,8 +55,14 @@ func boltToGearUnderMe():
 		#make me a child of gearfound
 		reparent(gearFound)
 		position = Vector2.ZERO
+		$Audio/AudioStreamPlayer2D.play()
 		#if there was no gear found, and if my parent is a gear. We want from i was already parented to a gear, abut now ive just been moved off one, so we should break the parent child relationship
 	elif get_parent() is Gear:
 		reparent(get_parent().get_parent())
 	else:
 		pass
+func boltAfterSpawn():
+	#janky 2 frame wait to fix ordering bug
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	boltToGearUnderMe()
