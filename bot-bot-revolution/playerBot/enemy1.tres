@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="BotData" format=3 uid="uid://bx6dny5tn50uo"]
+
+[ext_resource type="Script" uid="uid://b7eph1y8cr3gr" path="res://playerBot/bot_data.gd" id="1_l86qx"]
+
+[resource]
+script = ExtResource("1_l86qx")
+metadata/_custom_type_script = "uid://b7eph1y8cr3gr"

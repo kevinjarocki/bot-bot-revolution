@@ -11,7 +11,9 @@ var default_width = width
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	default_width = width
 	height = width
+	width = default_width -2
 	var delta = points[1] - points[0]
 	length = delta.length()
 	direction = delta.normalized()
@@ -21,7 +23,6 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	width = default_width -2
 	timer += delta
 	
 	if timer >= jitterSpeed:

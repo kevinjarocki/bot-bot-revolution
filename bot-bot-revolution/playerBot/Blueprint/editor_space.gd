@@ -13,8 +13,13 @@ var line2Dnode: Line2D
 @onready var motor_controls: HBoxContainer = $PartControlsWindow/MarginContainer/VBoxContainer/MotorControls
 @onready var motor_direction_label: Label = $PartControlsWindow/MarginContainer/VBoxContainer/MotorControls/MotorDirectionLabel
 @onready var reverse_motor_button: Button = $PartControlsWindow/MarginContainer/VBoxContainer/MotorControls/ReverseMotorButton
+@onready var wheel_controls: VBoxContainer = $PartControlsWindow/MarginContainer/VBoxContainer/WheelControls
+@onready var wheel_radius_label: Label = $PartControlsWindow/MarginContainer/VBoxContainer/WheelControls/RadiusLabel
+@onready var wheel_radius_slider: HSlider = $PartControlsWindow/MarginContainer/VBoxContainer/WheelControls/RadiusSlider
 var selected_gear: Gear
 var selected_gear_color: Color
+var selected_wheel: Wheel
+var selected_wheel_color: Color
 
 @onready var levelNodes = [$VBoxContainer/HBoxContainer/Level1, $VBoxContainer/HBoxContainer/Level2, $VBoxContainer/HBoxContainer/Level3, $VBoxContainer/HBoxContainer/Level4, $VBoxContainer/HBoxContainer/Level5, $VBoxContainer/HBoxContainer/Level6]
 
@@ -80,32 +85,37 @@ func _process(delta: float) -> void:
 func _on_blueprint_child_exiting(child: Node) -> void:
 	if child == selected_gear:
 		_select_gear(null)
+	elif child == selected_wheel:
+		_select_wheel(null)
 	if child is Gear:
 		var selection_handler := _on_gear_selected.bind(child)
 		if child.selected.is_connected(selection_handler):
 			child.selected.disconnect(selection_handler)
-	elif child is Wheel:
-		if child.selected.is_connected(_on_non_gear_selected):
-			child.selected.disconnect(_on_non_gear_selected)
 
 func _on_blueprint_child_entered(child: Node) -> void:
 	if child is Gear:
 		var selection_handler := _on_gear_selected.bind(child)
 		if not child.selected.is_connected(selection_handler):
 			child.selected.connect(selection_handler)
-	elif child is Wheel and not child.selected.is_connected(_on_non_gear_selected):
-		child.selected.connect(_on_non_gear_selected)
+	elif child is Wheel:
+		var selection_handler := _on_wheel_selected.bind(child)
+		if not child.selected.is_connected(selection_handler):
+			child.selected.connect(selection_handler)
+	for descendant in child.get_children():
+		_on_blueprint_child_entered(descendant)
 
 func _on_gear_selected(gear: Gear) -> void:
 	if wallToggleBtn.button_pressed or $DeleteOverlay.delete_mode:
 		return
 	_select_gear(gear)
 
-func _on_non_gear_selected() -> void:
-	if not wallToggleBtn.button_pressed and not $DeleteOverlay.delete_mode:
-		_select_gear(null)
+func _on_wheel_selected(wheel: Wheel) -> void:
+	if wallToggleBtn.button_pressed or $DeleteOverlay.delete_mode:
+		return
+	_select_wheel(wheel)
 
 func _select_gear(gear: Gear) -> void:
+	_select_wheel(null)
 	if is_instance_valid(selected_gear):
 		selected_gear.get_node("gearDrawing").self_modulate = selected_gear_color
 	selected_gear = gear
@@ -115,12 +125,38 @@ func _select_gear(gear: Gear) -> void:
 		drawing.self_modulate = Color(1.0, 0.8, 0.2)
 	_update_part_controls()
 
+func _select_wheel(wheel: Wheel) -> void:
+	_clear_selected_gear()
+	if is_instance_valid(selected_wheel):
+		selected_wheel.get_node("Sprite2D").self_modulate = selected_wheel_color
+	selected_wheel = wheel
+	if is_instance_valid(selected_wheel):
+		var sprite: Sprite2D = selected_wheel.get_node("Sprite2D")
+		selected_wheel_color = sprite.self_modulate
+		sprite.self_modulate = Color(1.0, 0.8, 0.2)
+	_update_part_controls()
+
+func _clear_selected_gear() -> void:
+	if is_instance_valid(selected_gear):
+		selected_gear.get_node("gearDrawing").self_modulate = selected_gear_color
+	selected_gear = null
+
 func _update_part_controls() -> void:
 	var has_gear := is_instance_valid(selected_gear) and selected_gear.data != null
+	var has_wheel := is_instance_valid(selected_wheel)
 	if part_controls_window == null:
 		push_error("PartControlsWindow is missing from EditorSpace.tscn.")
 		return
-	part_controls_window.visible = has_gear
+	part_controls_window.visible = has_gear or has_wheel
+	teeth_label.visible = has_gear
+	teeth_slider.visible = has_gear
+	motor_controls.visible = has_gear and selected_gear.data.isMotorized
+	wheel_controls.visible = has_wheel
+	if has_wheel:
+		part_controls_title.text = "Wheel"
+		wheel_radius_label.text = "Radius: %d px" % int(selected_wheel.radius)
+		wheel_radius_slider.set_value_no_signal(selected_wheel.radius)
+		return
 	if not has_gear:
 		return
 
@@ -132,7 +168,6 @@ func _update_part_controls() -> void:
 	)
 	teeth_slider.set_value_no_signal(selected_gear.data.teeth)
 
-	motor_controls.visible = selected_gear.data.isMotorized
 	reverse_motor_button.disabled = (
 		not selected_gear.data.isMotorized
 		or is_zero_approx(selected_gear.data.motorSpeed)
@@ -168,6 +203,13 @@ func _on_part_teeth_slider_value_changed(value: float) -> void:
 
 func _on_part_controls_close_pressed() -> void:
 	_select_gear(null)
+	_select_wheel(null)
+
+func _on_wheel_radius_slider_value_changed(value: float) -> void:
+	if not is_instance_valid(selected_wheel):
+		return
+	selected_wheel.radius = value
+	_update_part_controls()
 
 func _input(event):
 	
@@ -243,6 +285,7 @@ func _make_chasis_line(tempPos):
 func _on_wall_button_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		_select_gear(null)
+		_select_wheel(null)
 		$DeleteModeButton.button_pressed = false
 		firstWall = true
 		line2Dnode.clear_points()
@@ -275,11 +318,13 @@ func _intersection_checker(tempPos):
 func _on_delete_mode_button_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		_select_gear(null)
+		_select_wheel(null)
 		$PanelContainer/VBoxContainer/WallButton.button_pressed = false
 	$DeleteOverlay.set_delete_mode(toggled_on)
 
 func _pack_up_bot():
 	_select_gear(null)
+	_select_wheel(null)
 	
 	var offset: Vector2
 	for x in line2Dnode.points:
@@ -358,3 +403,9 @@ func _on_level_3_pressed() -> void:
 	_pack_up_bot()
 	BotHolder.currentLevel = 3
 	get_tree().change_scene_to_file("res://levels/Level3Hill.tscn")
+
+func _on_level_4_pressed() -> void:
+	_pack_up_bot()
+	BotHolder.currentLevel = 4
+	get_tree().change_scene_to_file("res://levels/level4Attack.tscn")
+	pass # Replace with function body.

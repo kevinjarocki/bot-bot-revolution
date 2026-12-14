@@ -1,5 +1,4 @@
 extends Node2D
-
 var playerBotInst
 
 # Called when the node enters the scene tree for the first time.
@@ -7,6 +6,7 @@ func _ready() -> void:
 	
 	playerBotInst = BotHolder.playerBot.duplicate()
 	playerBotInst.position = $SpawnPoint.position
+	
 	
 	for part in playerBotInst.get_children():
 		if part is Gear:

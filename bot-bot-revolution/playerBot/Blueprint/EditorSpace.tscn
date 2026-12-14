@@ -205,20 +205,17 @@ render_target_update_mode = 4
 
 [node name="40ToothGear" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=579158803 instance=ExtResource("2_rtmrw")]
 process_physics_priority = -1
-position = Vector2(365, 155)
+position = Vector2(369, 264)
 
 [node name="RevolutionCore" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=290595803 instance=ExtResource("2_rtmrw")]
 process_physics_priority = -1
-position = Vector2(122, 191)
+position = Vector2(318, 201)
 meshModifier = 6
 data = ExtResource("3_sf88b")
 
-[node name="Gear" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=201398341 instance=ExtResource("2_rtmrw")]
-process_physics_priority = -1
-
 [node name="RevolutionCore2" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=762140172 instance=ExtResource("2_rtmrw")]
 process_physics_priority = -1
-position = Vector2(556, 114)
+position = Vector2(585, 247)
 data = ExtResource("3_sf88b")
 
 [node name="DropTarget" type="Control" parent="EditingGrid" unique_id=1121654903]
@@ -239,7 +236,7 @@ script = ExtResource("9_delete")
 
 [node name="DeleteAudioSound" type="AudioStreamPlayer" parent="DeleteOverlay" unique_id=1027653344]
 
-[node name="PartControlsWindow" type="PanelContainer" parent="." unique_id=1994252908]
+[node name="PartControlsWindow" type="PanelContainer" parent="." unique_id=280833893]
 visible = false
 layout_mode = 0
 offset_left = 620.0
@@ -248,55 +245,70 @@ offset_right = 1137.0
 offset_bottom = 184.0
 theme = ExtResource("1_n367u")
 
-[node name="MarginContainer" type="MarginContainer" parent="PartControlsWindow" unique_id=1991251312]
+[node name="MarginContainer" type="MarginContainer" parent="PartControlsWindow" unique_id=1446193381]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 8
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PartControlsWindow/MarginContainer" unique_id=620615989]
+[node name="VBoxContainer" type="VBoxContainer" parent="PartControlsWindow/MarginContainer" unique_id=71690716]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="TitleBar" type="HBoxContainer" parent="PartControlsWindow/MarginContainer/VBoxContainer" unique_id=1268549701]
+[node name="TitleBar" type="HBoxContainer" parent="PartControlsWindow/MarginContainer/VBoxContainer" unique_id=1156159240]
 layout_mode = 2
 
-[node name="TitleLabel" type="Label" parent="PartControlsWindow/MarginContainer/VBoxContainer/TitleBar" unique_id=1309584341]
+[node name="TitleLabel" type="Label" parent="PartControlsWindow/MarginContainer/VBoxContainer/TitleBar" unique_id=364927878]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Gear"
 
-[node name="CloseButton" type="Button" parent="PartControlsWindow/MarginContainer/VBoxContainer/TitleBar" unique_id=1771809517]
+[node name="CloseButton" type="Button" parent="PartControlsWindow/MarginContainer/VBoxContainer/TitleBar" unique_id=957768015]
 custom_minimum_size = Vector2(28, 0)
 layout_mode = 2
 tooltip_text = "Close part controls."
 text = "X"
 
-[node name="TeethLabel" type="Label" parent="PartControlsWindow/MarginContainer/VBoxContainer" unique_id=80574896]
+[node name="TeethLabel" type="Label" parent="PartControlsWindow/MarginContainer/VBoxContainer" unique_id=1320247419]
 layout_mode = 2
 text = "Teeth: 5"
 
-[node name="TeethSlider" type="HSlider" parent="PartControlsWindow/MarginContainer/VBoxContainer" unique_id=3093417]
+[node name="TeethSlider" type="HSlider" parent="PartControlsWindow/MarginContainer/VBoxContainer" unique_id=1166824250]
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 min_value = 4.0
 max_value = 60.0
 value = 5.0
 
-[node name="MotorControls" type="HBoxContainer" parent="PartControlsWindow/MarginContainer/VBoxContainer" unique_id=1551370592]
+[node name="MotorControls" type="HBoxContainer" parent="PartControlsWindow/MarginContainer/VBoxContainer" unique_id=340709635]
 visible = false
 layout_mode = 2
 
-[node name="MotorDirectionLabel" type="Label" parent="PartControlsWindow/MarginContainer/VBoxContainer/MotorControls" unique_id=2055846458]
+[node name="MotorDirectionLabel" type="Label" parent="PartControlsWindow/MarginContainer/VBoxContainer/MotorControls" unique_id=1980777820]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Direction: Clockwise"
 
-[node name="ReverseMotorButton" type="Button" parent="PartControlsWindow/MarginContainer/VBoxContainer/MotorControls" unique_id=1219191676]
+[node name="ReverseMotorButton" type="Button" parent="PartControlsWindow/MarginContainer/VBoxContainer/MotorControls" unique_id=919402558]
 layout_mode = 2
 tooltip_text = "Reverse the selected motor's spin direction."
 text = "Reverse Direction"
+
+[node name="WheelControls" type="VBoxContainer" parent="PartControlsWindow/MarginContainer/VBoxContainer" unique_id=513667280]
+visible = false
+layout_mode = 2
+
+[node name="RadiusLabel" type="Label" parent="PartControlsWindow/MarginContainer/VBoxContainer/WheelControls" unique_id=614809980]
+layout_mode = 2
+text = "Radius: 50 px"
+
+[node name="RadiusSlider" type="HSlider" parent="PartControlsWindow/MarginContainer/VBoxContainer/WheelControls" unique_id=1603866130]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+min_value = 20.0
+max_value = 150.0
+value = 50.0
 
 [node name="DeleteModeButton" type="Button" parent="." unique_id=180483402]
 layout_mode = 0
@@ -370,8 +382,10 @@ text = "Select a level"
 [connection signal="pressed" from="PartControlsWindow/MarginContainer/VBoxContainer/TitleBar/CloseButton" to="." method="_on_part_controls_close_pressed"]
 [connection signal="value_changed" from="PartControlsWindow/MarginContainer/VBoxContainer/TeethSlider" to="." method="_on_part_teeth_slider_value_changed"]
 [connection signal="pressed" from="PartControlsWindow/MarginContainer/VBoxContainer/MotorControls/ReverseMotorButton" to="." method="_on_reverse_motor_button_pressed"]
+[connection signal="value_changed" from="PartControlsWindow/MarginContainer/VBoxContainer/WheelControls/RadiusSlider" to="." method="_on_wheel_radius_slider_value_changed"]
 [connection signal="toggled" from="DeleteModeButton" to="." method="_on_delete_mode_button_toggled"]
 [connection signal="pressed" from="Launch" to="." method="_on_launch_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Level1" to="." method="_on_level_1_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Level2" to="." method="_on_level_2_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Level3" to="." method="_on_level_3_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Level4" to="." method="_on_level_4_pressed"]
