@@ -61,10 +61,8 @@ func _ready() -> void:
 				
 			x.reparent(blueprintNode)
 			x.position += $EditingGrid.size / 2
-			if x is Gear:
-				for child in x.get_children():
-					if child is Wheel:
-						child.isLive = false
+			for part in x.find_children("*", "LivePart", true, false):
+				part.isLive = false
 	
 	else:
 		line2Dnode = Line2D.new()
@@ -363,11 +361,9 @@ func _pack_up_bot():
 			x.reparent(playerBotRigid)
 			#physics_material_override
 			
-			if x is Gear:
-				for child in x.get_children():
-					if child is Wheel:
-						var wheelPin = child.get_node("PinJoint2D")
-						wheelPin.node_a = wheelPin.get_path_to(playerBotRigid)
+			for joint in x.find_children("*", "Joint2D", true, false):
+				if joint.node_a.is_empty(): # empty node a means bolt to chassis
+					joint.node_a = joint.get_path_to(playerBotRigid)
 			
 			
 	##Change up the physics material of the mainChasis

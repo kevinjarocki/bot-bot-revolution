@@ -9,11 +9,11 @@
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_d5up0"]
 resource_local_to_scene = true
-radius = 52.5
+radius = 70.5
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8ma7j"]
 resource_local_to_scene = true
-radius = 41.5
+radius = 59.5
 
 [node name="Gear" type="Node2D" unique_id=579158803]
 process_physics_priority = -1
@@ -22,6 +22,7 @@ data = ExtResource("2_onl06")
 
 [node name="gearDrawing" type="Node2D" parent="." unique_id=8637574]
 script = ExtResource("3_balqg")
+radius = 36.0
 teeth = 10
 tooth_texture = ExtResource("4_d5up0")
 

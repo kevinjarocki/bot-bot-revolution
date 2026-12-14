@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="gearData" format=3 uid="uid://cb4jxkbi3njo5"]
+
+[ext_resource type="Script" uid="uid://b263y6gwqnv86" path="res://mechanicalParts/gearData.gd" id="1_kt7lj"]
+
+[resource]
+script = ExtResource("1_kt7lj")
+teeth = 15
+hasCrank = true
+crankDistance = 30.0
+metadata/_custom_type_script = "uid://b263y6gwqnv86"

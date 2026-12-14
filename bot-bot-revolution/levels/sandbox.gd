@@ -8,11 +8,8 @@ func _ready() -> void:
 	playerBotInst.position = $SpawnPoint.position
 	
 	
-	for part in playerBotInst.get_children():
-		if part is Gear:
-			for child in part.get_children():
-				if child is Wheel:
-					child.isLive = true
+	for part in playerBotInst.find_children("*", "LivePart", true, false):
+		part.isLive = true
 	#BotHolder.playerBot.position = position
 	add_child(playerBotInst)
 	pass # Replace with function body.
@@ -26,5 +23,5 @@ func _on_complete_body_entered(body: Node2D) -> void:
 	if not BotHolder.completedLevels.has(BotHolder.currentLevel):
 		BotHolder.completedLevels.append(BotHolder.currentLevel)
 		
-	get_tree().change_scene_to_file("res://playerBot/Blueprint/EditorSpace.tscn")
+	get_tree().change_scene_to_file.call_deferred("res://playerBot/Blueprint/EditorSpace.tscn")
 	pass # Replace with function body.

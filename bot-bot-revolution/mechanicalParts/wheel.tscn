@@ -58,4 +58,4 @@ script = ExtResource("3_trgod")
 stream = SubResource("AudioStreamRandomizer_trgod")
 volume_db = 5.0
 
-[connection signal="input_event" from="." to="." method="onWheelClicked"]
+[connection signal="input_event" from="." to="." method="onPartClicked"]
