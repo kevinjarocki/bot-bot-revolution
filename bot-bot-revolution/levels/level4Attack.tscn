@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://cokcgjrbgrg2y"]
+
+[ext_resource type="PackedScene" uid="uid://dctlge0vtiurt" path="res://levels/BaseLevel.tscn" id="1_bmoeb"]
+[ext_resource type="Script" uid="uid://chmb5wful3ggp" path="res://levels/level_4_attack.gd" id="2_axoqb"]
+[ext_resource type="Script" uid="uid://ch83f76yrh0rj" path="res://levels/basic_line.gd" id="3_6tsbg"]
+[ext_resource type="Script" uid="uid://vgx53pon3w8g" path="res://levels/line_2d.gd" id="4_r3y3s"]
+
+[node name="Sandbox" unique_id=907282274 instance=ExtResource("1_bmoeb")]
+script = ExtResource("2_axoqb")
+
+[node name="Line2D" parent="basicLine4" parent_id_path=PackedInt32Array(699185854) index="0" unique_id=499386963]
+points = PackedVector2Array(-54, 197, -890, 332)
+
+[node name="basicLine7" type="StaticBody2D" parent="." index="3" unique_id=45336406]
+position = Vector2(425, 128)
+script = ExtResource("3_6tsbg")
+
+[node name="Line2D" type="Line2D" parent="basicLine7" index="0" unique_id=236433598]
+points = PackedVector2Array(-917, -704, -890, 332)
+width = 8.0
+script = ExtResource("4_r3y3s")
+jitterStrength = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine7" index="1" unique_id=1663043808]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="basicLine5" type="StaticBody2D" parent="." index="4" unique_id=512081530]
+position = Vector2(425, 128)
+script = ExtResource("3_6tsbg")
+
+[node name="Line2D" type="Line2D" parent="basicLine5" index="0" unique_id=1010368753]
+points = PackedVector2Array(-54, 197, 1096, 304)
+width = 8.0
+script = ExtResource("4_r3y3s")
+jitterStrength = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine5" index="1" unique_id=1533039747]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="basicLine6" type="StaticBody2D" parent="." index="5" unique_id=181855902]
+position = Vector2(425, 128)
+script = ExtResource("3_6tsbg")
+
+[node name="Line2D" type="Line2D" parent="basicLine6" index="0" unique_id=796222435]
+points = PackedVector2Array(1102, -659, 1096, 304)
+width = 8.0
+script = ExtResource("4_r3y3s")
+jitterStrength = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine6" index="1" unique_id=1234703367]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="SpawnPoint" parent="." index="6" unique_id=1546390933]
+position = Vector2(21, -121)
+
+[node name="SpawnPoint2" type="Marker2D" parent="." index="7" unique_id=1188585277]
+position = Vector2(1211, -110)
+
+[node name="Complete" parent="." index="8" unique_id=606329599]
+position = Vector2(2791, 695)

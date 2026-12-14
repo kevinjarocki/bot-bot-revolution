@@ -358,3 +358,9 @@ func _on_level_3_pressed() -> void:
 	_pack_up_bot()
 	BotHolder.currentLevel = 3
 	get_tree().change_scene_to_file("res://levels/Level3Hill.tscn")
+
+func _on_level_4_pressed() -> void:
+	_pack_up_bot()
+	BotHolder.currentLevel = 4
+	get_tree().change_scene_to_file("res://levels/level4Attack.tscn")
+	pass # Replace with function body.
