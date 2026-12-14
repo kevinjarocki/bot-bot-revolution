@@ -41,6 +41,7 @@ func _ready() -> void:
 			if x is CanvasLayer:
 				pass
 			else:
+				blueprintNode.remove_child(x)
 				x.queue_free()
 		#Reparent all the parts of the bot to the blueprint
 		for x in BotHolder.playerBot.get_children():
@@ -189,7 +190,7 @@ func _on_reverse_motor_button_pressed() -> void:
 		_select_gear(null)
 		return
 	var motor_data: gearData = selected_gear.data.duplicate()
-	motor_data.motorSpeed = -motor_data.motorSpeed
+	motor_data.motorReversed = !motor_data.motorReversed
 	selected_gear.data = motor_data
 	_update_part_controls()
 

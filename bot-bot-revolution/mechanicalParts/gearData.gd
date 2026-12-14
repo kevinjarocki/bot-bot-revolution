@@ -9,8 +9,23 @@ extends Resource
 
 @export_group("Motor")
 @export var isMotorized := false
-@export var motorSpeed := 1.0
-@export var motorTorque := 30000.0
+@export var motorPower := 1200000.0 # power is torque X speed
+@export_enum("High Torque:20", "Balanced:40", "High Speed:80") var motorRpm: int = 40
+@export var motorReversed := false
+
+# not exported: worked out from the three settings above
+var motorSpeed: float:
+	get:
+		if motorReversed:
+			return -motorRpm
+		else:
+			return motorRpm
+
+var motorTorque: float:
+	get:
+		return motorPower / motorRpm
+
+
 
 @export_group("Crank")
 @export var hasCrank := false

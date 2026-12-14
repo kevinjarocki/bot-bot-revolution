@@ -5,13 +5,15 @@
 [ext_resource type="Script" uid="uid://82rkjof05meq" path="res://playerBot/Blueprint/editor_space.gd" id="2_2px8g"]
 [ext_resource type="PackedScene" uid="uid://d0i3a0wjkau2k" path="res://mechanicalParts/gearScene.tscn" id="2_rtmrw"]
 [ext_resource type="Script" uid="uid://cyrbgchpma8w5" path="res://playerBot/Blueprint/menu_part_item.gd" id="3_item"]
-[ext_resource type="Resource" uid="uid://b1kfov0ssuote" path="res://mechanicalParts/revolutionCore.tres" id="3_sf88b"]
 [ext_resource type="Script" uid="uid://cdjkqonyo2box" path="res://playerBot/Blueprint/editing_grid.gd" id="4_grid"]
 [ext_resource type="Resource" uid="uid://dlrhrf7v1vq8i" path="res://mechanicalParts/40tooth.tres" id="5_64ljf"]
 [ext_resource type="Texture2D" uid="uid://cy5elq78facft" path="res://mechanicalParts/tooth.png" id="6_tooth"]
 [ext_resource type="Texture2D" uid="uid://5hh1m7a1ijnw" path="res://playerBot/Blueprint/dot.png" id="7_dot"]
 [ext_resource type="Script" uid="uid://dnwfipxv568ri" path="res://mechanicalParts/gear_drawing.gd" id="8_geardraw"]
+[ext_resource type="Resource" uid="uid://drw3nr1l1rnj0" path="res://mechanicalParts/StarterRevolutionCore.tres" id="8_vyqg5"]
 [ext_resource type="Script" uid="uid://ctut8vrg77jp7" path="res://playerBot/Blueprint/blueprint_delete_overlay.gd" id="9_delete"]
+[ext_resource type="Resource" uid="uid://i6dajctfbfh8" path="res://mechanicalParts/RefinedRevolutionCore.tres" id="9_ffjkj"]
+[ext_resource type="Resource" uid="uid://b8rom7qviplvu" path="res://mechanicalParts/PreciseRevolutionCore.tres" id="10_78otk"]
 [ext_resource type="PackedScene" uid="uid://dx7ttsbf88ies" path="res://mechanicalParts/wheel.tscn" id="10_ryris"]
 [ext_resource type="AudioStream" uid="uid://4aiswoqi3dx" path="res://audio/sounds/purchaseFail.wav" id="14_vhdxi"]
 
@@ -117,36 +119,106 @@ position = Vector2(78, 35)
 script = ExtResource("8_geardraw")
 tooth_texture = ExtResource("6_tooth")
 
-[node name="MotorizedGearEntry" type="VBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=224124617]
+[node name="StarterRevCoreEntry" type="VBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=224124617]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="MotorizedGearLabel" type="Label" parent="PanelContainer/VBoxContainer/MotorizedGearEntry" unique_id=224124618]
+[node name="MotorizedGearLabel" type="Label" parent="PanelContainer/VBoxContainer/StarterRevCoreEntry" unique_id=224124618]
 layout_mode = 2
-text = "Motorized Gear"
+text = "Starter Rev Core"
 horizontal_alignment = 1
 
-[node name="MotorizedGearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/MotorizedGearEntry" unique_id=224124619]
+[node name="MotorizedGearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/StarterRevCoreEntry" unique_id=224124619]
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 stretch = true
 script = ExtResource("3_item")
 part_scene = ExtResource("2_rtmrw")
-part_gear_data = ExtResource("3_sf88b")
+part_gear_data = ExtResource("8_vyqg5")
 
-[node name="SubViewport" type="SubViewport" parent="PanelContainer/VBoxContainer/MotorizedGearEntry/MotorizedGearItem" unique_id=224124620]
+[node name="SubViewport" type="SubViewport" parent="PanelContainer/VBoxContainer/StarterRevCoreEntry/MotorizedGearItem" unique_id=224124620]
 transparent_bg = true
 handle_input_locally = false
 gui_disable_input = true
 size = Vector2i(190, 72)
 render_target_update_mode = 4
 
-[node name="Camera2D" type="Camera2D" parent="PanelContainer/VBoxContainer/MotorizedGearEntry/MotorizedGearItem/SubViewport" unique_id=224124621]
+[node name="Camera2D" type="Camera2D" parent="PanelContainer/VBoxContainer/StarterRevCoreEntry/MotorizedGearItem/SubViewport" unique_id=224124621]
 offset = Vector2(26, 0)
 anchor_mode = 0
 zoom = Vector2(0.58, 0.58)
 
-[node name="SampleGear" type="Node2D" parent="PanelContainer/VBoxContainer/MotorizedGearEntry/MotorizedGearItem/SubViewport" unique_id=224124622]
+[node name="SampleGear" type="Node2D" parent="PanelContainer/VBoxContainer/StarterRevCoreEntry/MotorizedGearItem/SubViewport" unique_id=224124622]
+position = Vector2(78, 35)
+script = ExtResource("8_geardraw")
+teeth = 7
+tooth_texture = ExtResource("6_tooth")
+
+[node name="RefinedRevCore" type="VBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1812871287]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="MotorizedGearLabel" type="Label" parent="PanelContainer/VBoxContainer/RefinedRevCore" unique_id=572602948]
+layout_mode = 2
+text = "Refined Rev Core"
+horizontal_alignment = 1
+
+[node name="MotorizedGearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/RefinedRevCore" unique_id=1722389596]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+stretch = true
+script = ExtResource("3_item")
+part_scene = ExtResource("2_rtmrw")
+part_gear_data = ExtResource("9_ffjkj")
+
+[node name="SubViewport" type="SubViewport" parent="PanelContainer/VBoxContainer/RefinedRevCore/MotorizedGearItem" unique_id=1066533409]
+transparent_bg = true
+handle_input_locally = false
+gui_disable_input = true
+size = Vector2i(190, 72)
+render_target_update_mode = 4
+
+[node name="Camera2D" type="Camera2D" parent="PanelContainer/VBoxContainer/RefinedRevCore/MotorizedGearItem/SubViewport" unique_id=2025482852]
+offset = Vector2(26, 0)
+anchor_mode = 0
+zoom = Vector2(0.58, 0.58)
+
+[node name="SampleGear" type="Node2D" parent="PanelContainer/VBoxContainer/RefinedRevCore/MotorizedGearItem/SubViewport" unique_id=1079069459]
+position = Vector2(78, 35)
+script = ExtResource("8_geardraw")
+teeth = 7
+tooth_texture = ExtResource("6_tooth")
+
+[node name="PreciseRevCore" type="VBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1676659394]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="MotorizedGearLabel" type="Label" parent="PanelContainer/VBoxContainer/PreciseRevCore" unique_id=1268570121]
+layout_mode = 2
+text = "Precise Rev Core"
+horizontal_alignment = 1
+
+[node name="MotorizedGearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/PreciseRevCore" unique_id=242750620]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+stretch = true
+script = ExtResource("3_item")
+part_scene = ExtResource("2_rtmrw")
+part_gear_data = ExtResource("10_78otk")
+
+[node name="SubViewport" type="SubViewport" parent="PanelContainer/VBoxContainer/PreciseRevCore/MotorizedGearItem" unique_id=1319823706]
+transparent_bg = true
+handle_input_locally = false
+gui_disable_input = true
+size = Vector2i(190, 72)
+render_target_update_mode = 4
+
+[node name="Camera2D" type="Camera2D" parent="PanelContainer/VBoxContainer/PreciseRevCore/MotorizedGearItem/SubViewport" unique_id=246851906]
+offset = Vector2(26, 0)
+anchor_mode = 0
+zoom = Vector2(0.58, 0.58)
+
+[node name="SampleGear" type="Node2D" parent="PanelContainer/VBoxContainer/PreciseRevCore/MotorizedGearItem/SubViewport" unique_id=1321813556]
 position = Vector2(78, 35)
 script = ExtResource("8_geardraw")
 teeth = 7
@@ -202,21 +274,6 @@ size = Vector2i(920, 430)
 render_target_update_mode = 4
 
 [node name="Blueprint" parent="EditingGrid/SubViewportContainer/SubViewport" unique_id=1702808960 instance=ExtResource("1_c5he3")]
-
-[node name="40ToothGear" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=579158803 instance=ExtResource("2_rtmrw")]
-process_physics_priority = -1
-position = Vector2(369, 264)
-
-[node name="RevolutionCore" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=290595803 instance=ExtResource("2_rtmrw")]
-process_physics_priority = -1
-position = Vector2(318, 201)
-meshModifier = 6
-data = ExtResource("3_sf88b")
-
-[node name="RevolutionCore2" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=762140172 instance=ExtResource("2_rtmrw")]
-process_physics_priority = -1
-position = Vector2(585, 247)
-data = ExtResource("3_sf88b")
 
 [node name="DropTarget" type="Control" parent="EditingGrid" unique_id=1121654903]
 layout_mode = 2

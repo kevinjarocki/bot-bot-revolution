@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="gearData" format=3 uid="uid://b8rom7qviplvu"]
+
+[ext_resource type="Script" uid="uid://b263y6gwqnv86" path="res://mechanicalParts/gearData.gd" id="1_1yg5j"]
+
+[resource]
+script = ExtResource("1_1yg5j")
+isMotorized = true
+motorPower = 72000000.0
+motorRpm = 80
+motorReversed = true
+metadata/_custom_type_script = "uid://b263y6gwqnv86"
