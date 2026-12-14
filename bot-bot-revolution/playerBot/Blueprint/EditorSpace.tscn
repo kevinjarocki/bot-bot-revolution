@@ -295,6 +295,21 @@ layout_mode = 2
 tooltip_text = "Reverse the selected motor's spin direction."
 text = "Reverse Direction"
 
+[node name="WheelControls" type="VBoxContainer" parent="PartControlsWindow/MarginContainer/VBoxContainer" unique_id=513667280]
+visible = false
+layout_mode = 2
+
+[node name="RadiusLabel" type="Label" parent="PartControlsWindow/MarginContainer/VBoxContainer/WheelControls" unique_id=614809980]
+layout_mode = 2
+text = "Radius: 50 px"
+
+[node name="RadiusSlider" type="HSlider" parent="PartControlsWindow/MarginContainer/VBoxContainer/WheelControls" unique_id=1603866130]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+min_value = 20.0
+max_value = 150.0
+value = 50.0
+
 [node name="DeleteModeButton" type="Button" parent="." unique_id=180483402]
 layout_mode = 0
 offset_left = 875.0
@@ -367,6 +382,7 @@ text = "Select a level"
 [connection signal="pressed" from="PartControlsWindow/MarginContainer/VBoxContainer/TitleBar/CloseButton" to="." method="_on_part_controls_close_pressed"]
 [connection signal="value_changed" from="PartControlsWindow/MarginContainer/VBoxContainer/TeethSlider" to="." method="_on_part_teeth_slider_value_changed"]
 [connection signal="pressed" from="PartControlsWindow/MarginContainer/VBoxContainer/MotorControls/ReverseMotorButton" to="." method="_on_reverse_motor_button_pressed"]
+[connection signal="value_changed" from="PartControlsWindow/MarginContainer/VBoxContainer/WheelControls/RadiusSlider" to="." method="_on_wheel_radius_slider_value_changed"]
 [connection signal="toggled" from="DeleteModeButton" to="." method="_on_delete_mode_button_toggled"]
 [connection signal="pressed" from="Launch" to="." method="_on_launch_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Level1" to="." method="_on_level_1_pressed"]
