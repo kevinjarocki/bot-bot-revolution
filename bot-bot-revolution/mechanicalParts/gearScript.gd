@@ -20,6 +20,11 @@ var chainPush := 0.0
 var chainDrag := 0.0
 var chainWheels: Array[Wheel] = []
 
+#stuff to visualize strain
+var strain := -2.0
+@export var maxShake := 3.0 #units in pixels of shaking
+@export var strainCurve := 3.0 # higher only shows near stall
+
 
 @export_range(2.1,10) var meshModifier: int = 4
 @export var data: gearData:
@@ -41,6 +46,9 @@ var dragging = false
 func _ready() -> void:
 	apply_data()
 
+
+
+#PHYSICS
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint(): return
 	if dragging:
@@ -71,6 +79,8 @@ func _physics_process(delta: float) -> void:
 	#if noone pushed me this frame or last frame i do nothing im unpowered
 	if drivenFrame < Engine.get_physics_frames() - 1:
 		toothRate = 0
+	if data.isMotorized:
+		updateStrain()
 
 
 				
@@ -84,6 +94,16 @@ func _input(event: InputEvent) -> void:
 			dragging = false
 			dropped.emit()
 			
+func updateStrain():
+	var freeSpeed = data.teeth * data.motorSpeed / 60.0 # teeth per sec no load
+	var speedFraction = toothRate / freeSpeed # neg means backdriven
+	var targetStrain = clampf(1.0 - speedFraction, 0.0, 1.0)
+	strain = lerpf(strain, targetStrain, 0.1) # smooth no flicker
+	var visualStrain = pow(strain, strainCurve)
+	$gearDrawing.modulate = Color.WHITE.lerp(Color.RED, visualStrain)
+	$gearDrawing.position = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * maxShake * visualStrain
+	
+	
 #gears ride on the chassis, so wheel spin counts relative to it
 func chassisSpin() -> float:
 	if get_parent() is RigidBody2D:

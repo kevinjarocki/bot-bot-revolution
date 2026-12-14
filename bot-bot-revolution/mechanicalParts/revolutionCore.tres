@@ -7,4 +7,5 @@ script = ExtResource("1_658kj")
 teeth = 7
 isMotorized = true
 motorSpeed = 40.0
+motorTorque = 70000.0
 metadata/_custom_type_script = "uid://b263y6gwqnv86"
