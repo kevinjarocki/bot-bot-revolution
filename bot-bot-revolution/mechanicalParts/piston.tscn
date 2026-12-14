@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://sy4d1tqadfs3"]
+
+[ext_resource type="PackedScene" uid="uid://d0i3a0wjkau2k" path="res://mechanicalParts/gearScene.tscn" id="1_h11vp"]
+[ext_resource type="Script" uid="uid://cmj5huqrv5lwc" path="res://mechanicalParts/piston.gd" id="1_rlcxi"]
+[ext_resource type="Resource" uid="uid://cb4jxkbi3njo5" path="res://mechanicalParts/crankData.tres" id="2_rlcxi"]
+[ext_resource type="Texture2D" uid="uid://5hh1m7a1ijnw" path="res://playerBot/Blueprint/dot.png" id="4_owg2q"]
+[ext_resource type="Script" uid="uid://7s575tcrfuj" path="res://mechanicalParts/livePart.gd" id="4_ts7bl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h11vp"]
+size = Vector2(50, 27)
+
+[node name="Piston" type="Node2D" unique_id=925559695]
+script = ExtResource("1_rlcxi")
+
+[node name="Gear" parent="." unique_id=579158803 instance=ExtResource("1_h11vp")]
+data = ExtResource("2_rlcxi")
+
+[node name="gearDrawing" parent="Gear" index="0" unique_id=8637574]
+radius = 54.0
+teeth = 15
+
+[node name="crankArt" parent="Gear" index="3" unique_id=1467965794]
+visible = true
+position = Vector2(30, 0)
+
+[node name="GrooveJoint2D" type="GrooveJoint2D" parent="." unique_id=1437251600]
+position = Vector2(0, 100)
+node_b = NodePath("PistonHeadRigid2D")
+length = 200.0
+initial_offset = 30.0
+
+[node name="PistonHeadRigid2D" type="RigidBody2D" parent="GrooveJoint2D" unique_id=1770241377]
+lock_rotation = true
+script = ExtResource("4_ts7bl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GrooveJoint2D/PistonHeadRigid2D" unique_id=1007483871]
+shape = SubResource("RectangleShape2D_h11vp")
+
+[node name="Sprite2D" type="Sprite2D" parent="GrooveJoint2D/PistonHeadRigid2D" unique_id=833268561]
+scale = Vector2(1.26, 0.545)
+texture = ExtResource("4_owg2q")
+
+[node name="DampedSpringJoint2D" type="DampedSpringJoint2D" parent="." unique_id=799895400]
+node_b = NodePath("../GrooveJoint2D/PistonHeadRigid2D")
+length = 130.0
+rest_length = 130.0
+stiffness = 64.0
+
+[editable path="Gear"]

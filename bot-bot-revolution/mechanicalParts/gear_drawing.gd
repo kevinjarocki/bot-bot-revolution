@@ -1,6 +1,6 @@
 @tool
 extends Node2D
-var radius: float:
+@export var radius: float:
 	get:
 		return teeth * radius_per_tooth
 
