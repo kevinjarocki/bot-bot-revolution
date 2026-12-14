@@ -3,12 +3,14 @@ extends RigidBody2D
 class_name Wheel
 
 @export var isLive := false #a bool to test if real world of blueprint mode
-@export var torqueGain := 200.0
+var chainRatio := 0.0 #this gets set by the gear
+var baseInertia := 0.0 # the wheel's own inertia, before motor rotors are added
 var dragging := false
 signal selected
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	baseInertia = inertia
 	if isLive:
 		freeze = false
 		var axlePosition  = global_position
@@ -20,31 +22,13 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if isLive:
-		driveFromGear()
+		pass
 	elif dragging:
 		#should PROOOBABLY update the 12,12 to be like a global snap grid size singleton - DONE
 		global_position = get_global_mouse_position().snapped(Settings.SNAP_SIZE)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
-func driveFromGear() -> void:
-	var gear = get_parent()
-	if gear is Gear and gear.drivenFrame == Engine.get_physics_frames():
-		var lead = gear.motorGear
-		var targetSpeed = gear.toothRate / gear.data.teeth * TAU
-		var speedError = targetSpeed - angular_velocity
-		var wantedTorque = speedError * torqueGain #trying to close the gap with the power we have available
-		#report the load in the direction im meant to spin
-		var forward = sign(gear.toothRate) * sign(lead.speedFactor)
-		lead.totalLoad += wantedTorque * forward/ gear.data.teeth
-		#if all wheels wanted more than the available torque divide it up
-		var share = 1.0
-		if lead.lastTotalLoad > lead.forcePool:
-			share = lead.forcePool / lead.lastTotalLoad
-		var poolMaxTorque = lead.forcePool * gear.data.teeth
-		apply_torque(clamp(wantedTorque * share, -poolMaxTorque, poolMaxTorque))
-	else:
-		pass #just free wheeling
 		
 func onWheelClicked(viewport,event,shapeIdx) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():

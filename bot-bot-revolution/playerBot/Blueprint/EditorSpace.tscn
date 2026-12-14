@@ -115,7 +115,6 @@ zoom = Vector2(0.58, 0.58)
 [node name="SampleGear" type="Node2D" parent="PanelContainer/VBoxContainer/GearEntry/GearItem/SubViewport" unique_id=224124612]
 position = Vector2(78, 35)
 script = ExtResource("8_geardraw")
-teeth = 5
 tooth_texture = ExtResource("6_tooth")
 
 [node name="MotorizedGearEntry" type="VBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=224124617]
@@ -240,7 +239,7 @@ script = ExtResource("9_delete")
 
 [node name="DeleteAudioSound" type="AudioStreamPlayer" parent="DeleteOverlay" unique_id=1027653344]
 
-[node name="PartControlsWindow" type="PanelContainer" parent="."]
+[node name="PartControlsWindow" type="PanelContainer" parent="." unique_id=1994252908]
 visible = false
 layout_mode = 0
 offset_left = 620.0
@@ -249,52 +248,52 @@ offset_right = 1137.0
 offset_bottom = 184.0
 theme = ExtResource("1_n367u")
 
-[node name="MarginContainer" type="MarginContainer" parent="PartControlsWindow"]
+[node name="MarginContainer" type="MarginContainer" parent="PartControlsWindow" unique_id=1991251312]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 8
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PartControlsWindow/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="PartControlsWindow/MarginContainer" unique_id=620615989]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="TitleBar" type="HBoxContainer" parent="PartControlsWindow/MarginContainer/VBoxContainer"]
+[node name="TitleBar" type="HBoxContainer" parent="PartControlsWindow/MarginContainer/VBoxContainer" unique_id=1268549701]
 layout_mode = 2
 
-[node name="TitleLabel" type="Label" parent="PartControlsWindow/MarginContainer/VBoxContainer/TitleBar"]
+[node name="TitleLabel" type="Label" parent="PartControlsWindow/MarginContainer/VBoxContainer/TitleBar" unique_id=1309584341]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Gear"
 
-[node name="CloseButton" type="Button" parent="PartControlsWindow/MarginContainer/VBoxContainer/TitleBar"]
+[node name="CloseButton" type="Button" parent="PartControlsWindow/MarginContainer/VBoxContainer/TitleBar" unique_id=1771809517]
 custom_minimum_size = Vector2(28, 0)
 layout_mode = 2
 tooltip_text = "Close part controls."
 text = "X"
 
-[node name="TeethLabel" type="Label" parent="PartControlsWindow/MarginContainer/VBoxContainer"]
+[node name="TeethLabel" type="Label" parent="PartControlsWindow/MarginContainer/VBoxContainer" unique_id=80574896]
 layout_mode = 2
 text = "Teeth: 5"
 
-[node name="TeethSlider" type="HSlider" parent="PartControlsWindow/MarginContainer/VBoxContainer"]
+[node name="TeethSlider" type="HSlider" parent="PartControlsWindow/MarginContainer/VBoxContainer" unique_id=3093417]
 custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
 min_value = 4.0
 max_value = 60.0
 value = 5.0
 
-[node name="MotorControls" type="HBoxContainer" parent="PartControlsWindow/MarginContainer/VBoxContainer"]
+[node name="MotorControls" type="HBoxContainer" parent="PartControlsWindow/MarginContainer/VBoxContainer" unique_id=1551370592]
 visible = false
 layout_mode = 2
 
-[node name="MotorDirectionLabel" type="Label" parent="PartControlsWindow/MarginContainer/VBoxContainer/MotorControls"]
+[node name="MotorDirectionLabel" type="Label" parent="PartControlsWindow/MarginContainer/VBoxContainer/MotorControls" unique_id=2055846458]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Direction: Clockwise"
 
-[node name="ReverseMotorButton" type="Button" parent="PartControlsWindow/MarginContainer/VBoxContainer/MotorControls"]
+[node name="ReverseMotorButton" type="Button" parent="PartControlsWindow/MarginContainer/VBoxContainer/MotorControls" unique_id=1219191676]
 layout_mode = 2
 tooltip_text = "Reverse the selected motor's spin direction."
 text = "Reverse Direction"
@@ -367,7 +366,6 @@ text = "Level 6"
 layout_mode = 2
 text = "Select a level"
 
-[connection signal="value_changed" from="PanelContainer/VBoxContainer/TeethSlider" to="." method="_on_teeth_slider_value_changed"]
 [connection signal="toggled" from="PanelContainer/VBoxContainer/WallButton" to="." method="_on_wall_button_toggled"]
 [connection signal="pressed" from="PartControlsWindow/MarginContainer/VBoxContainer/TitleBar/CloseButton" to="." method="_on_part_controls_close_pressed"]
 [connection signal="value_changed" from="PartControlsWindow/MarginContainer/VBoxContainer/TeethSlider" to="." method="_on_part_teeth_slider_value_changed"]

@@ -12,11 +12,14 @@ var drivenFrame := -1
 var stalledFrame := -1
 var motorGear : Gear = null #the daddy gear
 
-#stuff for when im the daddy motor
-var forcePool := 0.0 #how much torque the chain has to offer
-var totalLoad := 0.0 #how much torque is being asked
-var lastTotalLoad := 0.0 #last frames load for the iterative calculations
-var speedFactor := 1.0 #a "bog down" factor applied to the whole pool/chain of gears
+var direction := 1 #compared to my rotation vs lead motor
+var chainSpeed := 0.0 #the full chains speed. They all get the same
+var chainMomentum := 0.0
+var chainInertia := 0.0
+var chainPush := 0.0
+var chainDrag := 0.0
+var chainWheels: Array[Wheel] = []
+
 
 @export_range(2.1,10) var meshModifier: int = 4
 @export var data: gearData:
@@ -36,8 +39,6 @@ var dragging = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	#this makes gears physics happen first so wheels can always read from gears
-	process_physics_priority = -1
 	apply_data()
 
 func _physics_process(delta: float) -> void:
@@ -59,11 +60,14 @@ func _physics_process(delta: float) -> void:
 			pass #someone else took lead already as defined by drivenFrame
 		else:
 			#i got first dibs on driving the chain
-			updateSpeedFactor()
-			lastTotalLoad = totalLoad
-			totalLoad = 0.0
-			forcePool = 0.0
-			driveGear(data.teeth * data.motorSpeed / 60 * speedFactor , null, self)
+			chainPush = 0.0
+			chainDrag = 0.0
+			chainWheels.clear()
+			driveGear(1, null, self)
+			if stalledFrame == Engine.get_physics_frames():
+				chainSpeed = 0.0  # jammed
+			else:
+				updateChain()
 	#if noone pushed me this frame or last frame i do nothing im unpowered
 	if drivenFrame < Engine.get_physics_frames() - 1:
 		toothRate = 0
@@ -80,6 +84,40 @@ func _input(event: InputEvent) -> void:
 			dragging = false
 			dropped.emit()
 			
+#gears ride on the chassis, so wheel spin counts relative to it
+func chassisSpin() -> float:
+	if get_parent() is RigidBody2D:
+		return get_parent().angular_velocity
+	else:
+		return 0.0  # blueprint no chassis body
+		
+
+func updateChain():
+	var spin = chassisSpin()
+	# the motors' spinning rotors: 0.05 = seconds a motor takes to spin up
+	var rotorInertia = chainDrag * 0.05
+	var baseTotal = 0.0
+	for wheel in chainWheels:
+		baseTotal += wheel.baseInertia * wheel.chainRatio * wheel.chainRatio
+	if baseTotal > 0:
+		# rotors are geared to the wheels, so each wheel carries a share of them
+		chainMomentum = 0.0
+		chainInertia = 0.0
+		for wheel in chainWheels:
+			var ratioSquared = wheel.chainRatio * wheel.chainRatio
+			var share = wheel.baseInertia * ratioSquared / baseTotal
+			wheel.inertia = wheel.baseInertia + rotorInertia * share / ratioSquared
+			chainMomentum += wheel.inertia * wheel.chainRatio * (wheel.angular_velocity - spin)
+			chainInertia += wheel.inertia * ratioSquared
+		# rigid mesh: everything shares one speed
+		chainSpeed = chainMomentum / chainInertia
+		# DC motor curve at the REAL speed: full torque when stalled
+		var chainForce = chainPush - chainDrag * chainSpeed
+		for wheel in chainWheels:
+			wheel.angular_velocity = spin + wheel.chainRatio * chainSpeed
+			wheel.apply_torque(chainForce * wheel.chainRatio * wheel.inertia / chainInertia)
+	else:
+		chainSpeed = chainPush / chainDrag  # no wheels: free speed
 
 func stallGear():
 	var frame = Engine.get_physics_frames()
@@ -89,41 +127,41 @@ func stallGear():
 	else:
 		toothRate = 0
 		stalledFrame = frame
+		for child in get_children():
+			if child is Wheel and child.isLive:
+				child.angular_velocity = chassisSpin() 
 		for otherGear in meshList:
 			otherGear.stallGear()
-		
-		
-func updateSpeedFactor():
-	var strain = 0.0
-	if forcePool > 0:
-		strain = totalLoad / forcePool #basically determing if we have enough power to fit the needs
-	var targetFactor = clamp(1.0 -strain, -1.0, 1.0)
-	speedFactor = lerp(speedFactor, targetFactor, 0.2) #just to prevent jitter from the quick iterative loops always moving the goalposts
+	
 
-func driveGear(rate: float, driver: Gear, lead:Gear):
+func driveGear(dir: int, driver: Gear, lead: Gear):
 	var frame = Engine.get_physics_frames()
 	if stalledFrame == frame:
 		print("no drivin we stall")
-	#if someone else is trying to power me but im already powered. Check if we agree
+	#already reached this frame: a loop of gears must agree on direction or it jams
 	elif drivenFrame == frame:
-		if is_equal_approx(toothRate, rate):
+		if direction == dir:
 			pass
 		else:
 			stallGear()
-	#if someone else tried to drive the gear this frame and our speed doesnt match
-	elif data.isMotorized and !is_equal_approx(data.teeth * data.motorSpeed / 60 * lead.speedFactor, rate):
-		stallGear()
 	else:
-		if data.isMotorized:
-			#if we have power, and we are in sync, then add our torque / by our teeth to the pool (more teeth faster but less torque. Real world physics)
-			lead.forcePool += data.motorTorque / data.teeth
-		toothRate = rate
+		direction = dir
 		drivenFrame = frame
 		motorGear = lead
-		#pass pwer to neighbors
+		toothRate = dir * lead.chainSpeed  # what you see
+		if data.isMotorized:
+			var strength = data.motorTorque * TAU / data.teeth  # force at the teeth
+			var freeSpeed = data.teeth * data.motorSpeed / 60
+			lead.chainPush += strength * dir * sign(freeSpeed)
+			lead.chainDrag += strength / abs(freeSpeed)
+		for child in get_children():
+			if child is Wheel and child.isLive:
+				child.chainRatio = dir * TAU / data.teeth  # radians per tooth: bigger gear = slower, stronger
+				lead.chainWheels.append(child)
+		#pass power to neighbours, flipping direction each mesh
 		for otherGears in meshList:
-			if otherGears != driver: #dont pass power tot he guy that passes pwoer to you. Recursion
-				otherGears.driveGear(-rate,self,lead)
+			if otherGears != driver:
+				otherGears.driveGear(-dir, self, lead)
 			
 func spotIsFree(targetSpot: Vector2) -> bool:
 	var spaceState = get_world_2d().direct_space_state

@@ -8,6 +8,8 @@
 [ext_resource type="AudioStream" uid="uid://obpjlutmy87t" path="res://audio/sounds/hitMetal3.wav" id="6_e003h"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_l5kno"]
+friction = 2.0
+rough = true
 bounce = 0.1
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mcbhc"]
@@ -25,8 +27,8 @@ stream_2/stream = ExtResource("6_e003h")
 [node name="Wheel" type="RigidBody2D" unique_id=1376154193]
 input_pickable = true
 physics_material_override = SubResource("PhysicsMaterial_l5kno")
+inertia = 1250.0
 script = ExtResource("1_nfgq8")
-torqueGain = 20000.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=615673714]
 modulate = Color(0.1971544, 0.1971544, 0.1971544, 0.7254902)
