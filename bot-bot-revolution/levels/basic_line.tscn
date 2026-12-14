@@ -3,7 +3,11 @@
 [ext_resource type="Script" uid="uid://ch83f76yrh0rj" path="res://levels/basic_line.gd" id="1_8depd"]
 [ext_resource type="Script" uid="uid://vgx53pon3w8g" path="res://levels/line_2d.gd" id="2_k1701"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_658kj"]
+friction = 2.0
+
 [node name="basicLine3" type="StaticBody2D" unique_id=1935517833]
+physics_material_override = SubResource("PhysicsMaterial_658kj")
 script = ExtResource("1_8depd")
 
 [node name="Line2D" type="Line2D" parent="." unique_id=809504065]

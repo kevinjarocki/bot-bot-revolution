@@ -4,13 +4,25 @@
 [ext_resource type="Script" uid="uid://ch83f76yrh0rj" path="res://levels/basic_line.gd" id="2_gt7ya"]
 [ext_resource type="Script" uid="uid://vgx53pon3w8g" path="res://levels/line_2d.gd" id="3_we4lp"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_658kj"]
+friction = 2.0
+rough = true
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_h2wep"]
+friction = 2.0
+rough = true
+
 [node name="Sandbox" unique_id=907282274 instance=ExtResource("1_oc8oh")]
 
-[node name="Line2D" parent="basicLine4" parent_id_path=PackedInt32Array(699185854) index="0" unique_id=499386963]
+[node name="basicLine4" parent="." index="2" unique_id=699185854]
+physics_material_override = SubResource("PhysicsMaterial_658kj")
+
+[node name="Line2D" parent="basicLine4" index="0" unique_id=499386963]
 points = PackedVector2Array(391, 164, -644, 233)
 
 [node name="basicLine5" type="StaticBody2D" parent="." index="3" unique_id=1578759100]
 position = Vector2(425, 128)
+physics_material_override = SubResource("PhysicsMaterial_h2wep")
 script = ExtResource("2_gt7ya")
 
 [node name="Line2D" type="Line2D" parent="basicLine5" index="0" unique_id=507646558]
