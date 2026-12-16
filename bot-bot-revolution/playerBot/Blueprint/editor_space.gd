@@ -1,5 +1,8 @@
 extends Control
 
+@export var weight = 0.00001 #this number times total area for a weight (Full blueprint is 1,000,000)
+@export var toothWeight = 0.05
+
 @onready var wallToggleBtn = $PanelContainer/VBoxContainer/WallButton
 var firstWall = true
 var first2DNode: Line2D
@@ -296,7 +299,6 @@ func _on_wall_button_toggled(toggled_on: bool) -> void:
 		if line2Dnode.points.size() <= 2:
 			line2Dnode.clear_points()
 		elif line2Dnode.points[0] != line2Dnode.points[-1]:
-			print("here")
 			_make_chasis_line(line2Dnode.points[0])
 			
 		wallToggleBtn.button_pressed = false
@@ -325,6 +327,10 @@ func _pack_up_bot():
 	_select_gear(null)
 	_select_wheel(null)
 	
+	if line2Dnode.points.size() == 0:
+		return false
+	
+	#Center the lines that were created in the blueprint area to 0,0 so the RigidBody (and mass thereof) is in the center
 	var offset: Vector2
 	for x in line2Dnode.points:
 		offset += x
@@ -333,12 +339,19 @@ func _pack_up_bot():
 	var centered_points := PackedVector2Array()
 	for x in line2Dnode.points:
 		centered_points.append(x - offset)
+		
+	var totalArea = 0
+	for x in range (line2Dnode.points.size()-1):
+		var width = line2Dnode.points[x] -  line2Dnode.points[x+1]
+		totalArea += absf( ( width.length() *  (offset - (line2Dnode.points[x] + (width/2))).length())/2 )
 	
 	#Create a temporary RigidBody/model of the player bot (and then at the end will transfer all this to the singleton)
 	$DeleteModeButton.button_pressed = false
 	var playerBotRigid = RigidBody2D.new()
 	var CollisionPolygon = CollisionPolygon2D.new()
 	CollisionPolygon.polygon = centered_points
+	
+	playerBotRigid.mass = 0
 
 	playerBotRigid.add_child(CollisionPolygon)
 	var line2D = Line2D.new()
@@ -361,10 +374,12 @@ func _pack_up_bot():
 			x.reparent(playerBotRigid)
 			#physics_material_override
 			
+			if x is Gear:
+				playerBotRigid.mass += x.data.teeth * toothWeight
+				
 			for joint in x.find_children("*", "Joint2D", true, false):
 				if joint.node_a.is_empty(): # empty node a means bolt to chassis
 					joint.node_a = joint.get_path_to(playerBotRigid)
-			
 			
 	##Change up the physics material of the mainChasis
 	var physicsMat = PhysicsMaterial.new()
@@ -375,34 +390,35 @@ func _pack_up_bot():
 	playerBotRigid.add_child(cameraNode)
 	cameraNode.zoom -= Vector2(.5, .5)
 	
+	playerBotRigid.mass += totalArea * weight
 	BotHolder.playerBot = playerBotRigid
-	pass
+	return true
 
 #You press top right button and now we create the bot and send it over to the next scene
 func _on_launch_pressed() -> void:
-	_pack_up_bot()
-	get_tree().change_scene_to_file("res://levels/sandbox.tscn")
+	if _pack_up_bot():
+		get_tree().change_scene_to_file("res://levels/sandbox.tscn")
 	pass # Replace with function body.
 
 func _on_level_1_pressed() -> void:
-	_pack_up_bot()
-	BotHolder.currentLevel = 1
-	get_tree().change_scene_to_file("res://levels/level1.tscn")
+	if _pack_up_bot():
+		BotHolder.currentLevel = 1
+		get_tree().change_scene_to_file("res://levels/level1.tscn")
 	pass # Replace with function body.
 
 func _on_level_2_pressed() -> void:
-	_pack_up_bot()
-	BotHolder.currentLevel = 2
-	get_tree().change_scene_to_file("res://levels/level2.tscn")
+	if _pack_up_bot():
+		BotHolder.currentLevel = 2
+		get_tree().change_scene_to_file("res://levels/level2.tscn")
 	pass # Replace with function body.
 
 func _on_level_3_pressed() -> void:
-	_pack_up_bot()
-	BotHolder.currentLevel = 3
-	get_tree().change_scene_to_file("res://levels/Level3Hill.tscn")
+	if _pack_up_bot():
+		BotHolder.currentLevel = 3
+		get_tree().change_scene_to_file("res://levels/Level3Hill.tscn")
 
 func _on_level_4_pressed() -> void:
-	_pack_up_bot()
-	BotHolder.currentLevel = 4
-	get_tree().change_scene_to_file("res://levels/level4Attack.tscn")
+	if _pack_up_bot():
+		BotHolder.currentLevel = 4
+		get_tree().change_scene_to_file("res://levels/level4Attack.tscn")
 	pass # Replace with function body.
