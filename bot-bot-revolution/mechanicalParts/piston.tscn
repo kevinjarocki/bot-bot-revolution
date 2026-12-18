@@ -9,6 +9,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h11vp"]
 size = Vector2(50, 27)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ts7bl"]
+size = Vector2(20, 131)
+
 [node name="Piston" type="Node2D" unique_id=925559695]
 script = ExtResource("1_rlcxi")
 
@@ -30,7 +33,6 @@ length = 200.0
 initial_offset = 30.0
 
 [node name="PistonHeadRigid2D" type="RigidBody2D" parent="GrooveJoint2D" unique_id=1770241377]
-lock_rotation = true
 script = ExtResource("4_ts7bl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GrooveJoint2D/PistonHeadRigid2D" unique_id=1007483871]
@@ -40,10 +42,17 @@ shape = SubResource("RectangleShape2D_h11vp")
 scale = Vector2(1.26, 0.545)
 texture = ExtResource("4_owg2q")
 
+[node name="RigidBody2D" type="RigidBody2D" parent="GrooveJoint2D" unique_id=1345691745]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GrooveJoint2D/RigidBody2D" unique_id=2034343959]
+position = Vector2(0, -35.5)
+shape = SubResource("RectangleShape2D_ts7bl")
+
 [node name="DampedSpringJoint2D" type="DampedSpringJoint2D" parent="." unique_id=799895400]
 node_b = NodePath("../GrooveJoint2D/PistonHeadRigid2D")
 length = 130.0
 rest_length = 130.0
 stiffness = 64.0
+damping = 0.01
 
 [editable path="Gear"]
