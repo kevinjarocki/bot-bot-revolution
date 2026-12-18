@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cvw875c566862"]
+
+[ext_resource type="PackedScene" uid="uid://dx7ttsbf88ies" path="res://mechanicalParts/wheel.tscn" id="1_tjuir"]
+[ext_resource type="Script" uid="uid://crpiew6di3c7h" path="res://mechanicalParts/saw.gd" id="2_mj7u7"]
+
+[node name="Saw" unique_id=1376154193 instance=ExtResource("1_tjuir")]
+script = ExtResource("2_mj7u7")
+damage = 10.0
+
+[node name="Sprite2D" parent="." index="0" unique_id=615673714]
+modulate = Color(0.534375, 0.06936848, 0.09489699, 0.7254902)

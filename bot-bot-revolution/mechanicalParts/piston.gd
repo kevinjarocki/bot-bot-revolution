@@ -29,13 +29,14 @@ func onPistonClicked(viewport, event, shapeIdx) -> void:
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
 		dragging = true
 		$Gear.selected.emit() # editor opens gear controls for my gear
-
 func _input(event: InputEvent) -> void:
 	if dragging and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed() == false:
 		dragging = false
+func _draw() -> void:
+	draw_line(to_local($GrooveJoint2D/PistonHeadRigid2D.global_position), to_local($Gear/crankArt.global_position), Color.WHITE, 10, true)
 
 func _physics_process(delta: float) -> void:
-	
+	queue_redraw()
 	if dragging:
 		global_position = get_global_mouse_position().snapped(Settings.SNAP_SIZE)
 	
