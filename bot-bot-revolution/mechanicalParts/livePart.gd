@@ -2,6 +2,8 @@ extends RigidBody2D
 class_name LivePart
 
 @export var isLive := false # false in blueprint true in a level
+@export var damage := 0.0
+@export var health := 1.0
 
 var dragging := false
 signal selected
