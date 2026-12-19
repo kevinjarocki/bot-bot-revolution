@@ -3,26 +3,12 @@ extends StaticBody2D
 @onready var visualNode = $Line2D
 @onready var colNode = $CollisionPolygon2D
 
-var height
-var length
-var pos
-var direction
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	height = visualNode.width
-	var delta = visualNode.points[1] - visualNode.points[0]
-	length = delta.length()
-	direction = delta.normalized()
-	pos = visualNode.points[0]
-
-	colNode.polygon = PackedVector2Array([
-		pos + (height/2 * direction.orthogonal()),
-		pos + (height/2 * direction.orthogonal() + (length*direction)),
-		pos + (height/2 * -direction.orthogonal() + (length*direction)),
-		pos + (height/2 * -direction.orthogonal()),
-	])
-	pass # Replace with function body.
+	var pointArray = Geometry2D.offset_polyline(visualNode.points,visualNode.width/2,Geometry2D.JOIN_MITER,Geometry2D.END_BUTT)
+	colNode.polygon = pointArray[0]
+	print(pointArray[0])
+	colNode.position = visualNode.position
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

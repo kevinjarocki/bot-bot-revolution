@@ -15,12 +15,13 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if !$Timer.is_stopped():
 		time = timeLimit - $Timer.time_left
-		$Gate2/Label.text = str(round($Timer.time_left))
+		$Gate2/Label.text = "%.1f" % $Timer.time_left
 
 
 func _on_area_2d_body_enteredSTART(body: Node2D) -> void:
 	if body is BotBody and body.team == 1 and $Timer.is_stopped():
 		$Timer.start()
+		$Gate1/Label.visible = true
 		$Gate1/Timer.start()
 func _on_area_2d_bodyFINISH(body: Node2D) -> void:
 	if !$Timer.is_stopped():

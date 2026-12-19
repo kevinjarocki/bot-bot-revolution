@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://cohbl05xl8v12"]
+
+[ext_resource type="Script" uid="uid://igtmixsfrdl0" path="res://levels/baseLevelClass.gd" id="1_7du1q"]
+[ext_resource type="Theme" uid="uid://na71u2kdmo3b" path="res://main_theme.tres" id="2_nejw4"]
+[ext_resource type="Script" uid="uid://b1wtxcdxdhdcv" path="res://levels/editor.gd" id="3_ma0iy"]
+[ext_resource type="Script" uid="uid://dtihif2u4ha0g" path="res://levels/motor_switches.gd" id="4_sgc8y"]
+[ext_resource type="Texture2D" uid="uid://c35hiqvenlx0d" path="res://levels/BlueprintNoiseTexture.tres" id="5_fxi37"]
+[ext_resource type="FontFile" uid="uid://dtg0727s5ixgw" path="res://styles/Lekton-Regular.ttf" id="5_ma0iy"]
+[ext_resource type="Script" uid="uid://dofht1tidyhw5" path="res://levels/label.gd" id="6_sgc8y"]
+[ext_resource type="PackedScene" uid="uid://c5q6jl243svgr" path="res://levels/basic_line.tscn" id="7_7du1q"]
+[ext_resource type="PackedScene" uid="uid://ds3nru74y1dlx" path="res://mechanicalParts/race_gates.tscn" id="8_nejw4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fxi37"]
+font = ExtResource("5_ma0iy")
+font_size = 30
+outline_size = 2
+outline_color = Color(0.124543816, 0.12812501, 0.12653944, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x6cm1"]
+size = Vector2(64, 64)
+
+[sub_resource type="Gradient" id="Gradient_vt8va"]
+offsets = PackedFloat32Array(0.27722773, 0.6188119, 1)
+colors = PackedColorArray(0, 0.96862745, 0, 1, 0.89411765, 0.99607843, 0.89411765, 0, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8hd6v"]
+gradient = SubResource("Gradient_vt8va")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Sandbox" type="Node2D" unique_id=907282274]
+script = ExtResource("1_7du1q")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1086882352]
+
+[node name="Editor" type="Button" parent="CanvasLayer" unique_id=372877819]
+offset_left = 973.0
+offset_top = 4.0
+offset_right = 1146.0
+offset_bottom = 65.0
+theme = ExtResource("2_nejw4")
+text = "Return to Editor"
+script = ExtResource("3_ma0iy")
+
+[node name="MotorSwitches" type="HBoxContainer" parent="CanvasLayer" unique_id=1086882360]
+offset_left = 8.0
+offset_top = 8.0
+theme = ExtResource("2_nejw4")
+theme_override_constants/separation = 12
+script = ExtResource("4_sgc8y")
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=865685930]
+custom_minimum_size = Vector2(300, 500)
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -210.0
+offset_right = 210.0
+offset_bottom = 31.0
+grow_horizontal = 2
+text = "Use the motor switches at the top of the screen to turn motors on and off"
+label_settings = SubResource("LabelSettings_fxi37")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+script = ExtResource("6_sgc8y")
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Label" unique_id=1022313028]
+wait_time = 7.0
+one_shot = true
+autostart = true
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=204471874]
+repeat_size = Vector2(512, 512)
+repeat_times = 10
+
+[node name="TextureRect" type="TextureRect" parent="Parallax2D" unique_id=940981046]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("5_fxi37")
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1546390933]
+position = Vector2(-133, -38)
+
+[node name="Complete" type="Area2D" parent="." unique_id=606329599]
+position = Vector2(2628, 1244)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Complete" unique_id=168572362]
+position = Vector2(32, 32)
+shape = SubResource("RectangleShape2D_x6cm1")
+
+[node name="TextureRect" type="TextureRect" parent="Complete" unique_id=477299275]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("GradientTexture2D_8hd6v")
+
+[node name="RaceGates" parent="." unique_id=175367160 instance=ExtResource("8_nejw4")]
+scale = Vector2(2, 2)
+timeLimit = 15.0
+
+[node name="Gate1" parent="RaceGates" index="1" unique_id=632026909]
+position = Vector2(401.5, 421.5)
+
+[node name="Gate2" parent="RaceGates" index="2" unique_id=127271850]
+position = Vector2(833, 574)
+
+[node name="basicLine3" parent="." unique_id=1935517833 instance=ExtResource("7_7du1q")]
+scale = Vector2(2, 2)
+
+[node name="Line2D" parent="basicLine3" index="0" unique_id=809504065]
+points = PackedVector2Array(-248, -147, -245, 80, 255, 96, 435, 94, 517, 89, 563, 75, 591, 60, 628, 62, 666, 73, 693, 111, 782, 161, 863, 166, 928, 147, 976.5, 128)
+
+[node name="basicLine4" parent="." unique_id=1736761395 instance=ExtResource("7_7du1q")]
+scale = Vector2(2, 2)
+
+[node name="Line2D" parent="basicLine4" index="0" unique_id=809504065]
+position = Vector2(-94, 149)
+points = PackedVector2Array(1286, -35, 1240, 58, 1169, 74, 1127, 84, 1087, 98, 1015, 134, 958, 170, 849, 187, 756, 178, 710, 149, 686, 101, 643, 63, 583, 56, 552, 65, 444, 108, 391, 116)
+
+[node name="basicLine5" parent="." unique_id=186447794 instance=ExtResource("7_7du1q")]
+scale = Vector2(2, 2)
+
+[node name="Line2D" parent="basicLine5" index="0" unique_id=809504065]
+position = Vector2(-10, 422)
+points = PackedVector2Array(120, -177, 146, -90, 231, -13, 375, 20, 437, 37, 422, 63, 495, 89, 557, 99, 614, 111, 602, 131, 634, 164, 729, 179, 797, 185, 859, 188, 857, 216, 900, 253, 991, 270, 1087, 282, 1162, 288, 1257, 293, 1319, 279, 1403, 253, 1415, 192, 1418, 99, 1415, -14, 1655, -205)
+
+[connection signal="timeout" from="CanvasLayer/Label/Timer" to="CanvasLayer/Label" method="_on_timer_timeout"]
+[connection signal="body_entered" from="Complete" to="." method="_on_complete_body_entered"]
+
+[editable path="RaceGates"]
+[editable path="basicLine3"]
+[editable path="basicLine4"]
+[editable path="basicLine5"]
