@@ -108,7 +108,7 @@ func setMotorized(on: bool) -> void:
 	data.isMotorized = on
 	if not on:
 		# strain only updates while motorized, so clear the leftover red/shake
-		#strain = -2.0
+		strain = -2.0
 		$gearDrawing.modulate = Color.WHITE
 		$gearDrawing.position = Vector2.ZERO
 	

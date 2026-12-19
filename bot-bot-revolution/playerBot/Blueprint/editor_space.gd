@@ -40,10 +40,9 @@ var selected_wheel_color: Color
 @onready var level_label: Label = $VBoxContainer/HBoxContainer/LevelLabel
 @onready var status_label: Label = $VBoxContainer/Label
 var part_refresh_queued := false
-
+var level_scene := Game.get_level_scene(BotHolder.currentLevel)
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	
 	#Settings for the blocking element to prevent you from moving the gears/wheels etc. while drawing lines
 	blueprintBlockingRect = ColorRect.new()
 	blueprintBlockingRect.color = Color(0,0,0,0)
@@ -402,7 +401,7 @@ func _on_delete_mode_button_toggled(toggled_on: bool) -> void:
 		$PanelContainer/VBoxContainer/WallButton.button_pressed = false
 	$DeleteOverlay.set_delete_mode(toggled_on)
 
-func _pack_up_bot(level_selected):
+func _pack_up_bot():
 	_select_gear(null)
 	_select_wheel(null)
 	
@@ -486,10 +485,10 @@ func _pack_up_bot(level_selected):
 	_draw_Bot()
 	
 	#Confirmation of bot
-	return _confirm_bot(level_selected)
+	return _confirm_bot()
 
 #Makes it so nothing else can be interacted with and then asks to confirm bot
-func _confirm_bot(level_selected):
+func _confirm_bot():
 	gameplayBlockingRect = ColorRect.new()
 	gameplayBlockingRect.color = Color(0,0,0,0.1)
 	gameplayBlockingRect.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -507,20 +506,20 @@ func _confirm_bot(level_selected):
 	
 	var confirmButton = Button.new()
 	confirmButton.text = "Continue"
-	confirmButton.pressed.connect(_confirmation_pressed.bind(true, level_selected))
+	confirmButton.pressed.connect(_confirmation_pressed.bind(true))
 	confirmButton.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	HboxCont.add_child(confirmButton)
 	
 	var backButton = Button.new()
 	backButton.text = "Back"
-	backButton.pressed.connect(_confirmation_pressed.bind(false, level_selected))
+	backButton.pressed.connect(_confirmation_pressed.bind(false))
 	backButton.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	HboxCont.add_child(backButton)
 
-func _confirmation_pressed(answer: bool, level_selected):
+func _confirmation_pressed(answer: bool):
 	
 	if answer:
-		get_tree().change_scene_to_file(level_selected)
+		get_tree().change_scene_to_file(level_scene)
 		pass
 	
 	else:
@@ -538,7 +537,6 @@ func _on_launch_pressed() -> void:
 	if not _pack_up_bot():
 		status_label.text = "Place walls around your bot before sending it"
 		return
-	var level_scene := Game.get_level_scene(BotHolder.currentLevel)
 	if level_scene == "":
 		level_scene = "res://levels/sandbox.tscn"
 	get_tree().change_scene_to_file(level_scene)
