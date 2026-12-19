@@ -6,8 +6,8 @@
 [ext_resource type="Script" uid="uid://7s575tcrfuj" path="res://mechanicalParts/livePart.gd" id="4_hltj8"]
 [ext_resource type="Script" uid="uid://bkhxmnlrn5ghb" path="res://mechanicalParts/axle_pin.gd" id="5_e0ypi"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_lwpgl"]
-radius = 15.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_py7dg"]
+resource_local_to_scene = true
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0crvv"]
 radius = 15.0
@@ -26,24 +26,26 @@ teeth = 15
 visible = true
 position = Vector2(30, 0)
 
-[node name="ArmPivot" type="Marker2D" parent="." unique_id=1796691388]
+[node name="ArmPin" type="PinJoint2D" parent="." unique_id=360347028]
 position = Vector2(0, 60)
+node_b = NodePath("../Arm")
 
-[node name="ArmTip" type="RigidBody2D" parent="." unique_id=1258479004]
+[node name="Arm" type="RigidBody2D" parent="." unique_id=1258479004]
 position = Vector2(0, 150)
+mass = 0.1
 script = ExtResource("4_hltj8")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ArmTip" unique_id=1279401461]
-shape = SubResource("CircleShape2D_lwpgl")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arm" unique_id=1279401461]
+shape = SubResource("RectangleShape2D_py7dg")
 
-[node name="AxlePin" type="Node2D" parent="ArmTip" unique_id=1633200867]
+[node name="AxlePin" type="Node2D" parent="Arm" unique_id=1633200867]
 script = ExtResource("5_e0ypi")
 
-[node name="Area2D" type="Area2D" parent="ArmTip/AxlePin" unique_id=813564239]
+[node name="Area2D" type="Area2D" parent="Arm/AxlePin" unique_id=813564239]
 collision_layer = 4
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ArmTip/AxlePin/Area2D" unique_id=898551172]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arm/AxlePin/Area2D" unique_id=898551172]
 shape = SubResource("CircleShape2D_0crvv")
 
 [editable path="Gear"]
