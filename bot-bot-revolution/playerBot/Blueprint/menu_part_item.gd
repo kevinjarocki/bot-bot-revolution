@@ -1,11 +1,40 @@
+class_name MenuPartItem
 extends Control
 
 @export var part_scene: PackedScene
 @export var part_gear_data: gearData
+@export var part_name: String
+@export var name_label: Label
+
+# -1 means unlimited
+var remaining := -1
 
 
 func _ready() -> void:
 	_update_sample_from_gear_data()
+	update_availability(0)
+
+
+# placed = how many of this part are already in the blueprint
+func update_availability(placed: int) -> void:
+	var limit := Game.get_part_limit(part_name)
+	var over_limit := limit >= 0 and placed > limit
+	remaining = -1 if limit < 0 else maxi(limit - placed, 0)
+	modulate = Color(1, 1, 1, 0.35) if remaining == 0 else Color.WHITE
+	tooltip_text = "No %s left for this level" % part_name if remaining == 0 else ""
+
+	var entry := get_parent() as Control if name_label != null else self
+	entry.visible = not (limit == 0 and Game.HIDDEN_WHEN_UNAVAILABLE.has(part_name))
+
+	if name_label == null:
+		return
+	if limit < 0:
+		name_label.text = part_name
+	elif over_limit:
+		name_label.text = "%s  -%d" % [part_name, placed - limit]
+	else:
+		name_label.text = "%s  x%d" % [part_name, remaining]
+	name_label.modulate = Color(1, 0.4, 0.4) if over_limit else Color.WHITE
 
 
 func _update_sample_from_gear_data() -> void:
@@ -17,6 +46,8 @@ func _update_sample_from_gear_data() -> void:
 
 
 func _get_drag_data(_at_position: Vector2) -> Variant:
+	if remaining == 0:
+		return null
 	var preview_tex := _get_preview_texture()
 	if part_scene == null and preview_tex == null:
 		return null
@@ -38,6 +69,7 @@ func _get_drag_data(_at_position: Vector2) -> Variant:
 		"gear_data": _get_gear_data(),
 		"texture": preview_tex,
 		"gear_drawing": _get_gear_drawing_data(),
+		"part_name": part_name,
 	}
 
 
