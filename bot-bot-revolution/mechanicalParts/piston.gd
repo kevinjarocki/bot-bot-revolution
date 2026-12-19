@@ -21,6 +21,7 @@ func applyCrank():
 	spring.stiffness = springStiffness
 	# all geometry from crank distance
 	groove.length = crank * 2
+	groove.position.y = crank * 1.5 + 100
 	groove.initial_offset = crank # head rests mid slot
 	spring.length = groove.position.y + crank # gear center to head
 	spring.rest_length = spring.length
