@@ -56,7 +56,7 @@ func _ready() -> void:
 #gets the lowest point on the Line2D (of the Chassis)
 func _get_lowest_point():
 	var lowestPoint: Vector2
-	
+
 	for x in get_children():
 		if x is Line2D:
 			for i in x.get_point_count():
