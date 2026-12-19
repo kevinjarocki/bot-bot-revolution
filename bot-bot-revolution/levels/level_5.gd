@@ -21,7 +21,6 @@ func _ready() -> void:
 	
 	$CanvasLayer/Goal.text = "Destroyed: 0/" + str(targetKill)
 	for i in spawnerNodes:
-		print(i)
 		var inst = preload("res://enemyBots/staticBot.tscn")
 		inst = inst.instantiate()
 		add_child(inst)

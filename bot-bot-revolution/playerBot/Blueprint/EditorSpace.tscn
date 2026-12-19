@@ -8,7 +8,6 @@
 [ext_resource type="Script" uid="uid://cdjkqonyo2box" path="res://playerBot/Blueprint/editing_grid.gd" id="4_grid"]
 [ext_resource type="Resource" uid="uid://dlrhrf7v1vq8i" path="res://mechanicalParts/40tooth.tres" id="5_64ljf"]
 [ext_resource type="Texture2D" uid="uid://cy5elq78facft" path="res://mechanicalParts/tooth.png" id="6_tooth"]
-[ext_resource type="Texture2D" uid="uid://5hh1m7a1ijnw" path="res://playerBot/Blueprint/dot.png" id="7_dot"]
 [ext_resource type="Script" uid="uid://dnwfipxv568ri" path="res://mechanicalParts/gear_drawing.gd" id="8_geardraw"]
 [ext_resource type="Resource" uid="uid://drw3nr1l1rnj0" path="res://mechanicalParts/StarterRevolutionCore.tres" id="8_vyqg5"]
 [ext_resource type="Script" uid="uid://ctut8vrg77jp7" path="res://playerBot/Blueprint/blueprint_delete_overlay.gd" id="9_delete"]
@@ -16,6 +15,7 @@
 [ext_resource type="Resource" uid="uid://b8rom7qviplvu" path="res://mechanicalParts/PreciseRevolutionCore.tres" id="10_78otk"]
 [ext_resource type="PackedScene" uid="uid://dx7ttsbf88ies" path="res://mechanicalParts/wheel.tscn" id="10_ryris"]
 [ext_resource type="Texture2D" uid="uid://dj73ovjdh51kp" path="res://mechanicalParts/wheel.png" id="11_ffjkj"]
+[ext_resource type="Texture2D" uid="uid://c51slfjxpf7o5" path="res://mechanicalParts/saw.png" id="13_ffjkj"]
 [ext_resource type="AudioStream" uid="uid://4aiswoqi3dx" path="res://audio/sounds/purchaseFail.wav" id="14_vhdxi"]
 [ext_resource type="PackedScene" uid="uid://cvw875c566862" path="res://mechanicalParts/saw.tscn" id="18_saw"]
 [ext_resource type="PackedScene" uid="uid://sy4d1tqadfs3" path="res://mechanicalParts/piston.tscn" id="19_piston"]
@@ -326,7 +326,7 @@ self_modulate = Color(0.534375, 0.06936848, 0.09489699, 1)
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_horizontal = 3
-texture = ExtResource("7_dot")
+texture = ExtResource("13_ffjkj")
 expand_mode = 1
 stretch_mode = 5
 script = ExtResource("3_item")
