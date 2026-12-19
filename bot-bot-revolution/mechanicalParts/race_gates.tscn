@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://ds3nru74y1dlx"]
+
+[ext_resource type="Texture2D" uid="uid://csfssn4w4rdjb" path="res://GameArt/gate1.png" id="1_mqhxb"]
+[ext_resource type="Script" uid="uid://uphtb3fe6xur" path="res://mechanicalParts/race_gates.gd" id="1_p20kd"]
+[ext_resource type="Texture2D" uid="uid://x6se6u2lr70h" path="res://GameArt/gate2.png" id="2_p20kd"]
+[ext_resource type="FontFile" uid="uid://dtg0727s5ixgw" path="res://styles/Lekton-Regular.ttf" id="3_5a2ya"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5a2ya"]
+size = Vector2(12.5, 94)
+
+[sub_resource type="LabelSettings" id="LabelSettings_p20kd"]
+font = ExtResource("3_5a2ya")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mqhxb"]
+size = Vector2(17, 84)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5a2ya"]
+font = ExtResource("3_5a2ya")
+
+[node name="RaceGates" type="Node2D" unique_id=175367160]
+script = ExtResource("1_p20kd")
+
+[node name="Timer" type="Timer" parent="." unique_id=1898958792]
+wait_time = 100.0
+one_shot = true
+
+[node name="Gate1" type="Sprite2D" parent="." unique_id=632026909]
+texture = ExtResource("1_mqhxb")
+
+[node name="Area2D" type="Area2D" parent="Gate1" unique_id=1184449436]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gate1/Area2D" unique_id=1834091145]
+position = Vector2(7.5, -17)
+shape = SubResource("RectangleShape2D_5a2ya")
+
+[node name="Timer" type="Timer" parent="Gate1" unique_id=1087791724]
+wait_time = 2.0
+one_shot = true
+
+[node name="Label" type="Label" parent="Gate1" unique_id=322697291]
+offset_left = -12.0
+offset_top = -57.0
+offset_right = 28.0
+offset_bottom = -34.0
+text = "GO!"
+label_settings = SubResource("LabelSettings_p20kd")
+
+[node name="Gate2" type="Sprite2D" parent="." unique_id=127271850]
+position = Vector2(120, 0)
+texture = ExtResource("2_p20kd")
+
+[node name="Area2D" type="Area2D" parent="Gate2" unique_id=1365273912]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gate2/Area2D" unique_id=1945215866]
+position = Vector2(7.5, -12)
+shape = SubResource("RectangleShape2D_mqhxb")
+
+[node name="Label" type="Label" parent="Gate2" unique_id=1289908232]
+offset_left = -22.0
+offset_top = -61.0
+offset_right = 18.0
+offset_bottom = -38.0
+label_settings = SubResource("LabelSettings_5a2ya")
+
+[connection signal="body_entered" from="Gate1/Area2D" to="." method="_on_area_2d_body_enteredSTART"]
+[connection signal="timeout" from="Gate1/Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="Gate2/Area2D" to="." method="_on_area_2d_bodyFINISH"]

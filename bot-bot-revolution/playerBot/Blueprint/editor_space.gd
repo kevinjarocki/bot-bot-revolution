@@ -1,6 +1,6 @@
 extends Control
 
-@export var weight = 0.00001 #this number times total area for a weight (Full blueprint is 1,000,000)
+@export var weight = 0.00004 #this number times total area for a weight (Full blueprint is 1,000,000)
 @export var toothWeight = 0.05
 
 @onready var wallToggleBtn = $PanelContainer/VBoxContainer/WallButton
