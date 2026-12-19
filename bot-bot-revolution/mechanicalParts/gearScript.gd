@@ -210,8 +210,10 @@ func apply_data():
 	$crankArt.position = Vector2(data.crankDistance, 0)
 
 func _on_gear_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	if get_parent().get_meta("delete_mode", false):
-		return
+	var blueprint = getBlueprint()
+	if blueprint == null or blueprint.get_meta("delete_mode", false):
+		return #if there is no blueprint in means youre in a level already so dont let you drag and just return out of the function
+
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.is_pressed():
 		selected.emit()
 		dragging = true
@@ -227,3 +229,31 @@ func _on_mesh_area_area_entered(area: Area2D) -> void:
 func _on_mesh_area_area_exited(area: Area2D) -> void:
 	var otherGear = area.get_parent()
 	meshList.erase(otherGear)
+
+
+func _on_dropped() -> void:
+	var pin = findPinUnderMe()
+	if pin != null:
+		snapToPin(pin)
+	elif get_parent() != getBlueprint(): #check that it isnt already sitting on the blueprint
+		unSnap() #reparent it to the blueprint
+		
+func findPinUnderMe():
+	for area in $pinFinder.get_overlapping_areas():
+		if area.get_parent() is AxlePin:
+			return area.get_parent()
+	return null
+func snapAfterSpawn():
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	_on_dropped()
+
+func snapToPin(pin):
+	if spotIsFree(pin.global_position):
+		reparent(pin.get_parent()) #need parent to find the cloests rigid body up the chain to transfer force into. the pin itself is just a node 2D so attach to the pitons head rigidbody
+		global_position = pin.global_position #just moving the gear to the snap point. but its still a child of the head so itll still follow it
+		
+func getBlueprint() -> Node:
+	return get_tree().get_first_node_in_group("blueprint")
+func unSnap():
+	reparent(getBlueprint())

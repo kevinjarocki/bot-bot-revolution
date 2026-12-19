@@ -16,7 +16,6 @@
 [ext_resource type="Resource" uid="uid://b8rom7qviplvu" path="res://mechanicalParts/PreciseRevolutionCore.tres" id="10_78otk"]
 [ext_resource type="PackedScene" uid="uid://dx7ttsbf88ies" path="res://mechanicalParts/wheel.tscn" id="10_ryris"]
 [ext_resource type="AudioStream" uid="uid://4aiswoqi3dx" path="res://audio/sounds/purchaseFail.wav" id="14_vhdxi"]
-[ext_resource type="PackedScene" uid="uid://cvw875c566862" path="res://mechanicalParts/saw.tscn" id="15_ffjkj"]
 [ext_resource type="PackedScene" uid="uid://sy4d1tqadfs3" path="res://mechanicalParts/piston.tscn" id="17_vyqg5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ljcrk"]
@@ -279,16 +278,13 @@ physics_object_picking_first_only = true
 size = Vector2i(920, 430)
 render_target_update_mode = 4
 
-[node name="Blueprint" parent="EditingGrid/SubViewportContainer/SubViewport" unique_id=1702808960 instance=ExtResource("1_c5he3")]
+[node name="Blueprint" parent="EditingGrid/SubViewportContainer/SubViewport" unique_id=1702808960 groups=["blueprint"] instance=ExtResource("1_c5he3")]
 
 [node name="Piston" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=925559695 instance=ExtResource("17_vyqg5")]
 position = Vector2(444, 307)
 
 [node name="Piston2" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=554257903 instance=ExtResource("17_vyqg5")]
 position = Vector2(645, 193)
-
-[node name="Saw" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=1376154193 instance=ExtResource("15_ffjkj")]
-position = Vector2(245, 246)
 
 [node name="DropTarget" type="Control" parent="EditingGrid" unique_id=1121654903]
 layout_mode = 2

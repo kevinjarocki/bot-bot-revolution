@@ -15,6 +15,8 @@ radius = 70.5
 resource_local_to_scene = true
 radius = 59.5
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_syp7s"]
+
 [node name="Gear" type="Node2D" unique_id=579158803]
 process_physics_priority = -1
 script = ExtResource("1_8bg7y")
@@ -48,6 +50,14 @@ texture = ExtResource("1_8ma7j")
 [node name="AxlePin" type="Node2D" parent="." unique_id=231798946]
 script = ExtResource("6_4e3er")
 
+[node name="pinFinder" type="Area2D" parent="." unique_id=955279145]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pinFinder" unique_id=746891167]
+shape = SubResource("CircleShape2D_syp7s")
+
+[connection signal="dropped" from="." to="." method="_on_dropped"]
 [connection signal="area_entered" from="meshArea" to="." method="_on_mesh_area_area_entered"]
 [connection signal="area_exited" from="meshArea" to="." method="_on_mesh_area_area_exited"]
 [connection signal="input_event" from="bodyArea" to="." method="_on_gear_area_input_event"]
