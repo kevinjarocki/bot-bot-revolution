@@ -9,6 +9,7 @@ var first2DNode: Line2D
 var line2Dnode: Line2D
 
 var blueprintBlockingRect: ColorRect
+var gameplayBlockingRect: ColorRect
 
 @onready var blueprintNode: Node2D = $EditingGrid/SubViewportContainer/SubViewport/Blueprint
 @onready var part_controls_window: PanelContainer = $PartControlsWindow
@@ -52,6 +53,21 @@ func _ready() -> void:
 	for x in BotHolder.completedLevels:
 		levelNodes[x-1].modulate = Color.PALE_GREEN
 	
+	_draw_Bot()
+	
+	line2Dnode.width = Settings.SNAP_SIZE.y/2
+	blueprintNode.child_entered_tree.connect(_on_blueprint_child_entered)
+	blueprintNode.child_exiting_tree.connect(_on_blueprint_child_exiting)
+	for child in blueprintNode.get_children():
+		_on_blueprint_child_entered(child)
+	
+	_update_part_controls()
+	
+	pass # Replace with function body.
+
+
+func _draw_Bot():
+	
 	#If Bot already made
 	if BotHolder.playerBot != null:
 		
@@ -70,38 +86,27 @@ func _ready() -> void:
 			if x is CollisionPolygon2D or x is Camera2D:
 				continue
 			
-			if x is Line2D:
-				line2Dnode = x
+			var copy = x.duplicate()
+			
+			if copy is Line2D:
+				line2Dnode = copy
 				line2Dnode.position = Vector2.ZERO
 				var shifted := PackedVector2Array()
 				for pt in line2Dnode.points:
 					shifted.append(pt + ($EditingGrid.size / 2))
 					line2Dnode.points = shifted
-				x.reparent(blueprintNode)
+				blueprintNode.add_child(copy)
 				continue
 				
-			x.reparent(blueprintNode)
-			x.position += $EditingGrid.size / 2
+			blueprintNode.add_child(copy)
+			copy.position += $EditingGrid.size / 2
 			for part in x.find_children("*", "LivePart", true, false):
 				part.isLive = false
-	
+				
 	else:
 		line2Dnode = Line2D.new()
 		blueprintNode.add_child(line2Dnode)
-
-	line2Dnode.width = Settings.SNAP_SIZE.y/2
-	blueprintNode.child_entered_tree.connect(_on_blueprint_child_entered)
-	blueprintNode.child_exiting_tree.connect(_on_blueprint_child_exiting)
-	for child in blueprintNode.get_children():
-		_on_blueprint_child_entered(child)
-	_update_part_controls()
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
+		
 func _on_blueprint_child_exiting(child: Node) -> void:
 	if child == selected_gear:
 		_select_gear(null)
@@ -323,7 +328,6 @@ func _on_wall_button_toggled(toggled_on: bool) -> void:
 		$WallsTooltip.visible = true
 		wallToggleBtn.text = "Click nodes to place exterior walls for your bot"
 		
-		
 	if !toggled_on:
 		remove_child(blueprintBlockingRect)
 		if line2Dnode.points.size() <= 2:
@@ -353,11 +357,17 @@ func _on_delete_mode_button_toggled(toggled_on: bool) -> void:
 		$PanelContainer/VBoxContainer/WallButton.button_pressed = false
 	$DeleteOverlay.set_delete_mode(toggled_on)
 
-func _pack_up_bot():
+func _pack_up_bot(level_selected):
 	_select_gear(null)
 	_select_wheel(null)
 	
+	#If there is no chassis drawn
 	if line2Dnode.points.size() == 0:
+		var label = Label.new()
+		label.text = "At least a chassis is required to launch into a level"
+		$VBoxContainer.add_child(label)
+		label.add_theme_font_size_override("font_size", 24)
+		get_tree().create_timer(2.0).timeout.connect(label.queue_free)
 		return false
 	
 	#Center the lines that were created in the blueprint area to 0,0 so the RigidBody (and mass thereof) is in the center
@@ -398,6 +408,9 @@ func _pack_up_bot():
 		if x is Line2D:
 			pass
 		
+		if x is Wheel:
+			continue
+		
 		#This is the check for if it is in the collision polygon
 		elif Geometry2D.is_point_in_polygon(x.position - offset, CollisionPolygon.polygon):
 				
@@ -424,39 +437,83 @@ func _pack_up_bot():
 	
 	playerBotRigid.mass += totalArea * weight
 	BotHolder.playerBot = playerBotRigid
-	return true
+	
+	_draw_Bot()
+	
+	#Confirmation of bot
+	return _confirm_bot(level_selected)
+
+#Makes it so nothing else can be interacted with and then asks to confirm bot
+func _confirm_bot(level_selected):
+	gameplayBlockingRect = ColorRect.new()
+	gameplayBlockingRect.color = Color(0,0,0,0.1)
+	gameplayBlockingRect.mouse_filter = Control.MOUSE_FILTER_STOP
+	gameplayBlockingRect.size = get_viewport().get_visible_rect().size
+	add_child(gameplayBlockingRect)
+	
+	var panelContainer = PanelContainer.new()
+	panelContainer.position = Vector2(214,55)
+	panelContainer.size = Vector2(922,125)
+	gameplayBlockingRect.add_child(panelContainer)
+	
+	var HboxCont = HBoxContainer.new()
+	panelContainer.add_child(HboxCont)
+	HboxCont.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	
+	var confirmButton = Button.new()
+	confirmButton.text = "Continue"
+	confirmButton.pressed.connect(_confirmation_pressed.bind(true, level_selected))
+	confirmButton.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	HboxCont.add_child(confirmButton)
+	
+	var backButton = Button.new()
+	backButton.text = "Back"
+	backButton.pressed.connect(_confirmation_pressed.bind(false, level_selected))
+	backButton.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	HboxCont.add_child(backButton)
+
+func _confirmation_pressed(answer: bool, level_selected):
+	
+	if answer:
+		get_tree().change_scene_to_file(level_selected)
+		pass
+	
+	else:
+		gameplayBlockingRect.queue_free()
+		pass
+	pass
 
 #You press top right button and now we create the bot and send it over to the next scene
 func _on_launch_pressed() -> void:
-	if _pack_up_bot():
+	if _pack_up_bot("res://levels/sandbox.tscn"):
 		get_tree().change_scene_to_file("res://levels/sandbox.tscn")
 	pass # Replace with function body.
 
 func _on_level_1_pressed() -> void:
-	if _pack_up_bot():
+	if _pack_up_bot("res://levels/level1.tscn"):
 		BotHolder.currentLevel = 1
 		get_tree().change_scene_to_file("res://levels/level1.tscn")
 	pass # Replace with function body.
 
 func _on_level_2_pressed() -> void:
-	if _pack_up_bot():
+	if _pack_up_bot("res://levels/level2.tscn"):
 		BotHolder.currentLevel = 2
 		get_tree().change_scene_to_file("res://levels/level2.tscn")
 	pass # Replace with function body.
 
 func _on_level_3_pressed() -> void:
-	if _pack_up_bot():
+	if _pack_up_bot("res://levels/Level3Hill.tscn"):
 		BotHolder.currentLevel = 3
 		get_tree().change_scene_to_file("res://levels/Level3Hill.tscn")
 
 func _on_level_4_pressed() -> void:
-	if _pack_up_bot():
+	if _pack_up_bot("res://levels/level4Attack.tscn"):
 		BotHolder.currentLevel = 4
 		get_tree().change_scene_to_file("res://levels/level4Attack.tscn")
 	pass # Replace with function body.
 
 func _on_level_5_pressed() -> void:
-	if _pack_up_bot():
+	if _pack_up_bot("res://levels/level5.tscn"):
 		BotHolder.currentLevel = 5
 		get_tree().change_scene_to_file("res://levels/level5.tscn")
 	pass # Replace with function body.
