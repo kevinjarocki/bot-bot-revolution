@@ -19,26 +19,33 @@ const PART_META := &"part_name"
 # Per-level part allowances. Any part left out is not allowed (0).
 const LEVEL_1_PARTS := {
 	STARTER_REV_CORE: 1,
-	GEAR: 4,
-	WHEEL: 2,
+	GEAR: 6,
+	WHEEL: 6,
 }
 const LEVEL_2_PARTS := {
 	STARTER_REV_CORE: 1,
-	GEAR: 4,
-	WHEEL: 2,
+	GEAR: 6,
+	WHEEL: 6,
 }
 const LEVEL_3_PARTS := {
 	STARTER_REV_CORE: 1,
-	REFINED_REV_CORE: 1,
 	GEAR: 6,
-	WHEEL: 2,
+	WHEEL: 6,
 }
 const LEVEL_4_PARTS := {
-	STARTER_REV_CORE: 1,
-	GEAR: 2,
-	WHEEL: 1,
+	REFINED_REV_CORE: 2,
+	GEAR: 8,
+	WHEEL: 2,
 }
 const LEVEL_5_PARTS := {
+	STARTER_REV_CORE: 1,
+	REFINED_REV_CORE: 1,
+	PRECISE_REV_CORE: 1,
+	GEAR: 8,
+	WHEEL: 2,
+	SAW: 1,
+}
+const LEVEL_6_PARTS := {
 	STARTER_REV_CORE: 1,
 	REFINED_REV_CORE: 1,
 	PRECISE_REV_CORE: 1,
@@ -51,8 +58,9 @@ const LEVELS := {
 	1: {"name": "Level 1", "scene": "res://levels/level1.tscn", "parts": LEVEL_1_PARTS},
 	2: {"name": "Level 2", "scene": "res://levels/level2.tscn", "parts": LEVEL_2_PARTS},
 	3: {"name": "Level 3", "scene": "res://levels/Level3Hill.tscn", "parts": LEVEL_3_PARTS},
-	4: {"name": "Level 4", "scene": "res://levels/level4Attack.tscn", "parts": LEVEL_4_PARTS},
+	4: {"name": "Level 4", "scene": "res://levels/ObstacleCourse.tscn", "parts": LEVEL_4_PARTS},
 	5: {"name": "Level 5", "scene": "res://levels/level5.tscn", "parts": LEVEL_5_PARTS},
+	6: {"name": "Level 6", "scene": "res://levels/level4Attack.tscn", "parts": LEVEL_6_PARTS},
 }
 
 # Part name -> number of that part available in the current level.
