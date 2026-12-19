@@ -29,8 +29,6 @@ physics_material_override = SubResource("PhysicsMaterial_ggvh0")
 linear_velocity = Vector2(-1.8822839, 9776.536)
 angular_velocity = 1.0980234e-05
 script = ExtResource("1_fhlgw")
-bot_name = null
-maxHealth = null
 
 [node name="_CollisionPolygon2D_11" type="CollisionPolygon2D" parent="." unique_id=1590245087]
 polygon = PackedVector2Array(-122.399994, 60, 141.6, 48, 117.600006, -84, -14.399994, -84, -122.399994, 60)

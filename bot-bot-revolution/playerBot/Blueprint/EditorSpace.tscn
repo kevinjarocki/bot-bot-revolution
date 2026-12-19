@@ -15,6 +15,7 @@
 [ext_resource type="Resource" uid="uid://i6dajctfbfh8" path="res://mechanicalParts/RefinedRevolutionCore.tres" id="9_ffjkj"]
 [ext_resource type="Resource" uid="uid://b8rom7qviplvu" path="res://mechanicalParts/PreciseRevolutionCore.tres" id="10_78otk"]
 [ext_resource type="PackedScene" uid="uid://dx7ttsbf88ies" path="res://mechanicalParts/wheel.tscn" id="10_ryris"]
+[ext_resource type="Texture2D" uid="uid://dj73ovjdh51kp" path="res://mechanicalParts/wheel.png" id="11_ffjkj"]
 [ext_resource type="AudioStream" uid="uid://4aiswoqi3dx" path="res://audio/sounds/purchaseFail.wav" id="14_vhdxi"]
 [ext_resource type="PackedScene" uid="uid://cvw875c566862" path="res://mechanicalParts/saw.tscn" id="18_saw"]
 
@@ -236,7 +237,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_horizontal = 3
-texture = ExtResource("7_dot")
+texture = ExtResource("11_ffjkj")
 expand_mode = 1
 stretch_mode = 5
 script = ExtResource("3_item")

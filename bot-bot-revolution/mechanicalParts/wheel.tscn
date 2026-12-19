@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dx7ttsbf88ies"]
 
-[ext_resource type="Texture2D" uid="uid://5hh1m7a1ijnw" path="res://playerBot/Blueprint/dot.png" id="1_l5kno"]
 [ext_resource type="Script" uid="uid://cxk8lga2tpyad" path="res://mechanicalParts/wheel.gd" id="1_nfgq8"]
+[ext_resource type="Texture2D" uid="uid://dj73ovjdh51kp" path="res://mechanicalParts/wheel.png" id="2_0v62j"]
 [ext_resource type="Script" uid="uid://bkhxmnlrn5ghb" path="res://mechanicalParts/axle_pin.gd" id="3_trgod"]
 [ext_resource type="AudioStream" uid="uid://dn64dlt2tbxo2" path="res://audio/sounds/hitMetal1.wav" id="4_0v62j"]
 [ext_resource type="AudioStream" uid="uid://cdr2ycvm8yrp0" path="res://audio/sounds/hitMetal2.wav" id="5_w1hhp"]
@@ -32,10 +32,8 @@ inertia = 1250.0
 script = ExtResource("1_nfgq8")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=615673714]
-modulate = Color(0.1971544, 0.1971544, 0.1971544, 0.7254902)
-position = Vector2(-1.9999957, 3.0994415e-06)
-scale = Vector2(2.28, 2.3200002)
-texture = ExtResource("1_l5kno")
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("2_0v62j")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1161149915]
 shape = SubResource("CircleShape2D_mcbhc")
