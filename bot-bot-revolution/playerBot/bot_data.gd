@@ -7,18 +7,25 @@ signal killed
 @export var bot_name: String
 #1 is friendly, 2 is enemy
 var team: int
-@export var maxHealth: int = 10000
-var damageMult = 3
 
+@export var maxHealth: int = 10000:
+	set (value):
+		maxHealth = clampi(value, 1, value)
+		if healthBar != null:
+			healthBar.max_value = maxHealth
+		
 var currentHealth: int = 10:
-	
 	set(value):
 		currentHealth = clampi(value, 0, maxHealth)
-		label.text = str(currentHealth)
+		if healthBar != null:
+			healthBar.value = currentHealth
+			#healthBar.modulate
 		if currentHealth <= 0:
 			_on_death()
 
-var label: Label
+
+var healthBar: ProgressBar
+
 var chasisDmgTimer: Timer
 
 #Time when it can take damage from chasis
@@ -27,11 +34,13 @@ var chasisDmgTime: float = 1
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
-	label = Label.new()
-	label.position += Vector2(-35, 50)
-	label.scale = Vector2(10, 10)
-	label.text = str(currentHealth)
-	add_child(label)
+	healthBar = ProgressBar.new()
+	healthBar.size = Vector2(_get_chassis_width(), 30)
+	healthBar.max_value = maxHealth
+	healthBar.theme = load("res://main_theme.tres") as Theme
+	
+	add_child(healthBar)
+	healthBar.position = Vector2(-healthBar.size.x * 0.5, _get_lowest_point().y + 40)
 	
 	chasisDmgTimer = Timer.new()
 	add_child(chasisDmgTimer)
@@ -46,9 +55,41 @@ func _ready() -> void:
 	
 	pass # Replace with function body.
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+#gets the lowest point on the Line2D (of the Chassis)
+func _get_lowest_point():
+	var lowestPoint: Vector2
+	
+	for x in get_children():
+		if x is Line2D:
+			for i in x.get_point_count():
+				if i == 0:
+					lowestPoint = x.points[i]
+				else:
+					if lowestPoint.y < x.points[i].y:
+						lowestPoint = x.points[i]
+			return lowestPoint
+			
+	return false
+	
+func _get_chassis_width() -> int:
+	var leftPoint: Vector2
+	var rightPoint: Vector2
+	
+	for x in get_children():
+		if x is Line2D:
+			for i in x.get_point_count():
+				if i == 0:
+					leftPoint = x.points[i]
+					rightPoint = x.points[i]
+				else:
+					if leftPoint.x > x.points[i].x:
+						leftPoint = x.points[i]
+					if rightPoint.x < x.points[i].x:
+						rightPoint = x.points[i]
+						
+			return rightPoint.x - leftPoint.x
+			
+	return false
 
 #If you press "up", you will get data for the cars
 func _input(event: InputEvent) -> void:
