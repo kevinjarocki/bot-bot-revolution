@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cjed6qrx246nj"]
+
+[ext_resource type="Script" uid="uid://5fysmvx2ah8t" path="res://mechanicalParts/quick_return.gd" id="1_s3bke"]
+[ext_resource type="PackedScene" uid="uid://d0i3a0wjkau2k" path="res://mechanicalParts/gearScene.tscn" id="2_lwpgl"]
+[ext_resource type="Resource" uid="uid://cb4jxkbi3njo5" path="res://mechanicalParts/crankData.tres" id="3_hltj8"]
+[ext_resource type="Script" uid="uid://7s575tcrfuj" path="res://mechanicalParts/livePart.gd" id="4_hltj8"]
+[ext_resource type="Script" uid="uid://bkhxmnlrn5ghb" path="res://mechanicalParts/axle_pin.gd" id="5_e0ypi"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lwpgl"]
+radius = 15.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0crvv"]
+radius = 15.0
+
+[node name="QuickReturn" type="Node2D" unique_id=641755891]
+script = ExtResource("1_s3bke")
+
+[node name="Gear" parent="." unique_id=579158803 instance=ExtResource("2_lwpgl")]
+data = ExtResource("3_hltj8")
+
+[node name="gearDrawing" parent="Gear" index="0" unique_id=8637574]
+radius = 54.0
+teeth = 15
+
+[node name="crankArt" parent="Gear" index="3" unique_id=1467965794]
+visible = true
+position = Vector2(30, 0)
+
+[node name="ArmPivot" type="Marker2D" parent="." unique_id=1796691388]
+position = Vector2(0, 60)
+
+[node name="ArmTip" type="RigidBody2D" parent="." unique_id=1258479004]
+position = Vector2(0, 150)
+script = ExtResource("4_hltj8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArmTip" unique_id=1279401461]
+shape = SubResource("CircleShape2D_lwpgl")
+
+[node name="AxlePin" type="Node2D" parent="ArmTip" unique_id=1633200867]
+script = ExtResource("5_e0ypi")
+
+[node name="Area2D" type="Area2D" parent="ArmTip/AxlePin" unique_id=813564239]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArmTip/AxlePin/Area2D" unique_id=898551172]
+shape = SubResource("CircleShape2D_0crvv")
+
+[editable path="Gear"]

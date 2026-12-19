@@ -16,6 +16,7 @@
 [ext_resource type="Resource" uid="uid://b8rom7qviplvu" path="res://mechanicalParts/PreciseRevolutionCore.tres" id="10_78otk"]
 [ext_resource type="PackedScene" uid="uid://dx7ttsbf88ies" path="res://mechanicalParts/wheel.tscn" id="10_ryris"]
 [ext_resource type="AudioStream" uid="uid://4aiswoqi3dx" path="res://audio/sounds/purchaseFail.wav" id="14_vhdxi"]
+[ext_resource type="PackedScene" uid="uid://cjed6qrx246nj" path="res://mechanicalParts/quickReturn.tscn" id="15_ffjkj"]
 [ext_resource type="PackedScene" uid="uid://sy4d1tqadfs3" path="res://mechanicalParts/piston.tscn" id="17_vyqg5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ljcrk"]
@@ -285,6 +286,9 @@ position = Vector2(444, 307)
 
 [node name="Piston2" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=554257903 instance=ExtResource("17_vyqg5")]
 position = Vector2(645, 193)
+
+[node name="QuickReturn" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=641755891 instance=ExtResource("15_ffjkj")]
+position = Vector2(194, 132)
 
 [node name="DropTarget" type="Control" parent="EditingGrid" unique_id=1121654903]
 layout_mode = 2
