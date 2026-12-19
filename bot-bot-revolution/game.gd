@@ -8,8 +8,9 @@ const REFINED_REV_CORE := "Refined Rev Core"
 const PRECISE_REV_CORE := "Precise Rev Core"
 const WHEEL := "Wheel"
 const SAW := "Saw"
+const PISTON := "Piston"
 
-const ALL_PARTS: Array[String] = [GEAR, STARTER_REV_CORE, REFINED_REV_CORE, PRECISE_REV_CORE, WHEEL, SAW]
+const ALL_PARTS: Array[String] = [GEAR, STARTER_REV_CORE, REFINED_REV_CORE, PRECISE_REV_CORE, WHEEL, SAW, PISTON]
 # these are hidden from the parts menu instead of greyed out when a level gives none
 const HIDDEN_WHEN_UNAVAILABLE: Array[String] = [REFINED_REV_CORE, PRECISE_REV_CORE]
 
@@ -36,6 +37,7 @@ const LEVEL_4_PARTS := {
 	REFINED_REV_CORE: 2,
 	GEAR: 8,
 	WHEEL: 2,
+	PISTON: 1,
 }
 const LEVEL_5_PARTS := {
 	STARTER_REV_CORE: 1,
@@ -44,8 +46,19 @@ const LEVEL_5_PARTS := {
 	GEAR: 8,
 	WHEEL: 2,
 	SAW: 1,
+	PISTON: 1,
 }
 const LEVEL_6_PARTS := {
+	STARTER_REV_CORE: 1,
+	REFINED_REV_CORE: 1,
+	PRECISE_REV_CORE: 1,
+	GEAR: 8,
+	WHEEL: 2,
+	SAW: 1,
+	PISTON: 1,
+}
+
+const LEVEL_7_PARTS := {
 	STARTER_REV_CORE: 1,
 	REFINED_REV_CORE: 1,
 	PRECISE_REV_CORE: 1,
@@ -55,12 +68,13 @@ const LEVEL_6_PARTS := {
 }
 
 const LEVELS := {
-	1: {"name": "Level 1", "scene": "res://levels/level1.tscn", "parts": LEVEL_1_PARTS},
-	2: {"name": "Level 2", "scene": "res://levels/level2.tscn", "parts": LEVEL_2_PARTS},
-	3: {"name": "Level 3", "scene": "res://levels/Level3Hill.tscn", "parts": LEVEL_3_PARTS},
-	4: {"name": "Level 4", "scene": "res://levels/ObstacleCourse.tscn", "parts": LEVEL_4_PARTS},
-	5: {"name": "Level 5", "scene": "res://levels/level5.tscn", "parts": LEVEL_5_PARTS},
-	6: {"name": "Level 6", "scene": "res://levels/level4Attack.tscn", "parts": LEVEL_6_PARTS},
+	1: {"name": "Level 1 - Move", "scene": "res://levels/level1.tscn", "parts": LEVEL_1_PARTS},
+	2: {"name": "Level 2 - Climb", "scene": "res://levels/level2.tscn", "parts": LEVEL_2_PARTS},
+	3: {"name": "Level 3 - Race", "scene": "res://levels/Level3Hill.tscn", "parts": LEVEL_3_PARTS},
+	4: {"name": "Level 4 - Steer", "scene": "res://levels/ObstacleCourse.tscn", "parts": LEVEL_4_PARTS},
+	5: {"name": "Level 5 - Destroy", "scene": "res://levels/crateLvl.tscn", "parts": LEVEL_5_PARTS},
+	6: {"name": "Level 6 - Battle", "scene": "res://levels/level4Attack.tscn", "parts": LEVEL_6_PARTS},
+	7: {"name": "Level 7 - Hunt", "scene": "res://levels/level5.tscn", "parts": LEVEL_7_PARTS},
 }
 
 # Part name -> number of that part available in the current level.
