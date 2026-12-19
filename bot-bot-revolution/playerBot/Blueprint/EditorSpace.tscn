@@ -88,16 +88,20 @@ text = "Parts"
 label_settings = SubResource("LabelSettings_c762i")
 horizontal_alignment = 1
 
-[node name="GearEntry" type="VBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=224124615]
+[node name="GearPistonRow" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1650000009]
 layout_mode = 2
+
+[node name="GearEntry" type="VBoxContainer" parent="PanelContainer/VBoxContainer/GearPistonRow" unique_id=224124615]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="GearLabel" type="Label" parent="PanelContainer/VBoxContainer/GearEntry" unique_id=224124616]
+[node name="GearLabel" type="Label" parent="PanelContainer/VBoxContainer/GearPistonRow/GearEntry" unique_id=224124616]
 layout_mode = 2
 text = "Gear"
 horizontal_alignment = 1
 
-[node name="GearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/GearEntry" node_paths=PackedStringArray("name_label") unique_id=224124609]
+[node name="GearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/GearPistonRow/GearEntry" node_paths=PackedStringArray("name_label") unique_id=224124609]
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 stretch = true
@@ -107,22 +111,67 @@ part_gear_data = ExtResource("5_64ljf")
 part_name = "Gear"
 name_label = NodePath("../GearLabel")
 
-[node name="SubViewport" type="SubViewport" parent="PanelContainer/VBoxContainer/GearEntry/GearItem" unique_id=224124610]
+[node name="SubViewport" type="SubViewport" parent="PanelContainer/VBoxContainer/GearPistonRow/GearEntry/GearItem" unique_id=224124610]
 transparent_bg = true
 handle_input_locally = false
 gui_disable_input = true
-size = Vector2i(190, 72)
+size = Vector2i(93, 72)
 render_target_update_mode = 4
 
-[node name="Camera2D" type="Camera2D" parent="PanelContainer/VBoxContainer/GearEntry/GearItem/SubViewport" unique_id=224124611]
-offset = Vector2(26, 0)
+[node name="Camera2D" type="Camera2D" parent="PanelContainer/VBoxContainer/GearPistonRow/GearEntry/GearItem/SubViewport" unique_id=224124611]
 anchor_mode = 0
 zoom = Vector2(0.58, 0.58)
 
-[node name="SampleGear" type="Node2D" parent="PanelContainer/VBoxContainer/GearEntry/GearItem/SubViewport" unique_id=224124612]
-position = Vector2(78, 35)
+[node name="SampleGear" type="Node2D" parent="PanelContainer/VBoxContainer/GearPistonRow/GearEntry/GearItem/SubViewport" unique_id=224124612]
+position = Vector2(80, 62)
 script = ExtResource("8_geardraw")
 radius = 18.0
+tooth_texture = ExtResource("6_tooth")
+
+[node name="PistonEntry" type="VBoxContainer" parent="PanelContainer/VBoxContainer/GearPistonRow" unique_id=1650000001]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="PistonLabel" type="Label" parent="PanelContainer/VBoxContainer/GearPistonRow/PistonEntry" unique_id=1650000002]
+layout_mode = 2
+text = "Piston"
+horizontal_alignment = 1
+
+[node name="PistonItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/GearPistonRow/PistonEntry" node_paths=PackedStringArray("name_label") unique_id=1650000003]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+stretch = true
+script = ExtResource("3_item")
+part_scene = ExtResource("19_piston")
+part_name = "Piston"
+name_label = NodePath("../PistonLabel")
+
+[node name="SubViewport" type="SubViewport" parent="PanelContainer/VBoxContainer/GearPistonRow/PistonEntry/PistonItem" unique_id=1650000004]
+transparent_bg = true
+handle_input_locally = false
+gui_disable_input = true
+size = Vector2i(93, 72)
+render_target_update_mode = 4
+
+[node name="Camera2D" type="Camera2D" parent="PanelContainer/VBoxContainer/GearPistonRow/PistonEntry/PistonItem/SubViewport" unique_id=1650000005]
+anchor_mode = 0
+zoom = Vector2(0.42, 0.42)
+
+[node name="Rod" type="Line2D" parent="PanelContainer/VBoxContainer/GearPistonRow/PistonEntry/PistonItem/SubViewport" unique_id=1650000006]
+points = PackedVector2Array(50, 86, 160, 86)
+width = 14.0
+
+[node name="Head" type="Polygon2D" parent="PanelContainer/VBoxContainer/GearPistonRow/PistonEntry/PistonItem/SubViewport" unique_id=1650000007]
+position = Vector2(170, 86)
+color = Color(0.6, 0.6, 0.6, 1)
+polygon = PackedVector2Array(-14, -28, 14, -28, 14, 28, -14, 28)
+
+[node name="SampleGear" type="Node2D" parent="PanelContainer/VBoxContainer/GearPistonRow/PistonEntry/PistonItem/SubViewport" unique_id=1650000008]
+position = Vector2(50, 86)
+script = ExtResource("8_geardraw")
+radius = 36.0
+teeth = 10
 tooth_texture = ExtResource("6_tooth")
 
 [node name="StarterRevCoreEntry" type="VBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=224124617]
@@ -284,51 +333,6 @@ script = ExtResource("3_item")
 part_scene = ExtResource("18_saw")
 part_name = "Saw"
 name_label = NodePath("../SawLabel")
-
-[node name="PistonEntry" type="VBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1650000001]
-layout_mode = 2
-theme_override_constants/separation = 4
-
-[node name="PistonLabel" type="Label" parent="PanelContainer/VBoxContainer/PistonEntry" unique_id=1650000002]
-layout_mode = 2
-text = "Piston"
-horizontal_alignment = 1
-
-[node name="PistonItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/PistonEntry" node_paths=PackedStringArray("name_label") unique_id=1650000003]
-custom_minimum_size = Vector2(0, 56)
-layout_mode = 2
-stretch = true
-script = ExtResource("3_item")
-part_scene = ExtResource("19_piston")
-part_name = "Piston"
-name_label = NodePath("../PistonLabel")
-
-[node name="SubViewport" type="SubViewport" parent="PanelContainer/VBoxContainer/PistonEntry/PistonItem" unique_id=1650000004]
-transparent_bg = true
-handle_input_locally = false
-gui_disable_input = true
-size = Vector2i(190, 56)
-render_target_update_mode = 4
-
-[node name="Camera2D" type="Camera2D" parent="PanelContainer/VBoxContainer/PistonEntry/PistonItem/SubViewport" unique_id=1650000005]
-anchor_mode = 0
-zoom = Vector2(0.45, 0.45)
-
-[node name="Rod" type="Line2D" parent="PanelContainer/VBoxContainer/PistonEntry/PistonItem/SubViewport" unique_id=1650000006]
-points = PackedVector2Array(130, 62, 320, 62)
-width = 10.0
-
-[node name="Head" type="Polygon2D" parent="PanelContainer/VBoxContainer/PistonEntry/PistonItem/SubViewport" unique_id=1650000007]
-position = Vector2(330, 62)
-color = Color(0.6, 0.6, 0.6, 1)
-polygon = PackedVector2Array(-14, -28, 14, -28, 14, 28, -14, 28)
-
-[node name="SampleGear" type="Node2D" parent="PanelContainer/VBoxContainer/PistonEntry/PistonItem/SubViewport" unique_id=1650000008]
-position = Vector2(130, 62)
-script = ExtResource("8_geardraw")
-radius = 36.0
-teeth = 10
-tooth_texture = ExtResource("6_tooth")
 
 [node name="Control" type="Control" parent="PanelContainer/VBoxContainer" unique_id=1303148721]
 layout_mode = 2
