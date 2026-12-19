@@ -36,8 +36,15 @@ func _ready() -> void:
 	healthBar.size = Vector2(_get_chassis_width(), 30)
 	healthBar.max_value = maxHealth
 	healthBar.theme = load("res://main_theme.tres") as Theme
-	
-	add_child(healthBar)
+
+	if team==1:
+		healthBar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		healthBar.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		_get_Canvas().add_child(healthBar)
+		
+	else:
+		add_child(healthBar)
+		
 	healthBar.position = Vector2(-healthBar.size.x * 0.5, _get_lowest_point().y + 20)
 	
 	chasisDmgTimer = Timer.new()
@@ -124,3 +131,13 @@ func _on_body_entered(collidingNode):
 func _on_death():
 	killed.emit()
 	queue_free()
+
+func _get_Canvas() -> Node:
+	
+	for x in get_parent().get_children():
+		if x is CanvasLayer:
+			for i in x.get_children():
+				if i is PanelContainer:
+					return i
+	
+	return null

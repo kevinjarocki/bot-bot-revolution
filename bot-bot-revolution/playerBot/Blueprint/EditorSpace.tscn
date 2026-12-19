@@ -8,7 +8,6 @@
 [ext_resource type="Script" uid="uid://cdjkqonyo2box" path="res://playerBot/Blueprint/editing_grid.gd" id="4_grid"]
 [ext_resource type="Resource" uid="uid://dlrhrf7v1vq8i" path="res://mechanicalParts/40tooth.tres" id="5_64ljf"]
 [ext_resource type="Texture2D" uid="uid://cy5elq78facft" path="res://mechanicalParts/tooth.png" id="6_tooth"]
-[ext_resource type="Texture2D" uid="uid://5hh1m7a1ijnw" path="res://playerBot/Blueprint/dot.png" id="7_dot"]
 [ext_resource type="Script" uid="uid://dnwfipxv568ri" path="res://mechanicalParts/gear_drawing.gd" id="8_geardraw"]
 [ext_resource type="Resource" uid="uid://drw3nr1l1rnj0" path="res://mechanicalParts/StarterRevolutionCore.tres" id="8_vyqg5"]
 [ext_resource type="Script" uid="uid://ctut8vrg77jp7" path="res://playerBot/Blueprint/blueprint_delete_overlay.gd" id="9_delete"]
@@ -16,6 +15,7 @@
 [ext_resource type="Resource" uid="uid://b8rom7qviplvu" path="res://mechanicalParts/PreciseRevolutionCore.tres" id="10_78otk"]
 [ext_resource type="PackedScene" uid="uid://dx7ttsbf88ies" path="res://mechanicalParts/wheel.tscn" id="10_ryris"]
 [ext_resource type="Texture2D" uid="uid://dj73ovjdh51kp" path="res://mechanicalParts/wheel.png" id="11_ffjkj"]
+[ext_resource type="Texture2D" uid="uid://c51slfjxpf7o5" path="res://mechanicalParts/saw.png" id="13_ffjkj"]
 [ext_resource type="AudioStream" uid="uid://4aiswoqi3dx" path="res://audio/sounds/purchaseFail.wav" id="14_vhdxi"]
 [ext_resource type="PackedScene" uid="uid://cvw875c566862" path="res://mechanicalParts/saw.tscn" id="18_saw"]
 
@@ -96,7 +96,7 @@ layout_mode = 2
 text = "Gear"
 horizontal_alignment = 1
 
-[node name="GearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/GearEntry" node_paths=PackedStringArray("name_label") unique_id=224124609]
+[node name="GearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/GearEntry" unique_id=224124609 node_paths=PackedStringArray("name_label")]
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 stretch = true
@@ -133,7 +133,7 @@ layout_mode = 2
 text = "Starter Rev Core"
 horizontal_alignment = 1
 
-[node name="MotorizedGearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/StarterRevCoreEntry" node_paths=PackedStringArray("name_label") unique_id=224124619]
+[node name="MotorizedGearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/StarterRevCoreEntry" unique_id=224124619 node_paths=PackedStringArray("name_label")]
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 stretch = true
@@ -171,7 +171,7 @@ layout_mode = 2
 text = "Refined Rev Core"
 horizontal_alignment = 1
 
-[node name="MotorizedGearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/RefinedRevCore" node_paths=PackedStringArray("name_label") unique_id=1722389596]
+[node name="MotorizedGearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/RefinedRevCore" unique_id=1722389596 node_paths=PackedStringArray("name_label")]
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 stretch = true
@@ -209,7 +209,7 @@ layout_mode = 2
 text = "Precise Rev Core"
 horizontal_alignment = 1
 
-[node name="MotorizedGearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/PreciseRevCore" node_paths=PackedStringArray("name_label") unique_id=242750620]
+[node name="MotorizedGearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/PreciseRevCore" unique_id=242750620 node_paths=PackedStringArray("name_label")]
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 stretch = true
@@ -250,7 +250,7 @@ layout_mode = 2
 text = "Wheel"
 horizontal_alignment = 1
 
-[node name="WheelItem" type="TextureRect" parent="PanelContainer/VBoxContainer/WheelSawRow/WheelEntry" node_paths=PackedStringArray("name_label") unique_id=926310826]
+[node name="WheelItem" type="TextureRect" parent="PanelContainer/VBoxContainer/WheelSawRow/WheelEntry" unique_id=926310826 node_paths=PackedStringArray("name_label")]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -271,12 +271,11 @@ layout_mode = 2
 text = "Saw"
 horizontal_alignment = 1
 
-[node name="SawItem" type="TextureRect" parent="PanelContainer/VBoxContainer/WheelSawRow/SawEntry" node_paths=PackedStringArray("name_label") unique_id=926310827]
-self_modulate = Color(0.534375, 0.06936848, 0.09489699, 1)
+[node name="SawItem" type="TextureRect" parent="PanelContainer/VBoxContainer/WheelSawRow/SawEntry" unique_id=926310827 node_paths=PackedStringArray("name_label")]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_horizontal = 3
-texture = ExtResource("7_dot")
+texture = ExtResource("13_ffjkj")
 expand_mode = 1
 stretch_mode = 5
 script = ExtResource("3_item")

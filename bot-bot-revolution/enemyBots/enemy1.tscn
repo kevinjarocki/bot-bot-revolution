@@ -22,8 +22,6 @@ isMotorized = true
 metadata/_custom_type_script = "uid://b263y6gwqnv86"
 
 [node name="_RigidBody2D_14" type="RigidBody2D" unique_id=269101249]
-position = Vector2(-13450.182, 493391.3)
-rotation = -0.69544
 scale = Vector2(0.99999994, 0.99999994)
 physics_material_override = SubResource("PhysicsMaterial_ggvh0")
 linear_velocity = Vector2(-1.8822839, 9776.536)
@@ -66,9 +64,6 @@ rotation = -2.898746
 linear_velocity = Vector2(-1.8820134, 9776.537)
 angular_velocity = -19.711952
 isLive = true
-
-[node name="_Camera2D_13" type="Camera2D" parent="." unique_id=665032330]
-zoom = Vector2(0.5, 0.5)
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=488534459]
 offset_right = 4.0

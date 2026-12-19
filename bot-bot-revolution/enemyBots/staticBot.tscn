@@ -7,8 +7,6 @@
 friction = 0.1
 
 [node name="_RigidBody2D_10" type="RigidBody2D" unique_id=558740699]
-position = Vector2(848.25885, 3731.6875)
-rotation = -0.87343955
 mass = 0.09864498
 physics_material_override = SubResource("PhysicsMaterial_08wwu")
 gravity_scale = 0.0

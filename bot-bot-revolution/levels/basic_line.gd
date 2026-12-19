@@ -7,7 +7,6 @@ extends StaticBody2D
 func _ready() -> void:
 	var pointArray = Geometry2D.offset_polyline(visualNode.points,visualNode.width/2,Geometry2D.JOIN_MITER,Geometry2D.END_BUTT)
 	colNode.polygon = pointArray[0]
-	print(pointArray[0])
 	colNode.position = visualNode.position
 
 

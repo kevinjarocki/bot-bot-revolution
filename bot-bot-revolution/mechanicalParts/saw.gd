@@ -8,13 +8,14 @@ func _init() -> void:
 
 func _ready() -> void:
 	super()
+	$Sprite2D.texture = load("res://mechanicalParts/saw.png")
 	
 	timerNode = Timer.new()
 	add_child(timerNode)
 	timerNode.one_shot = true
 	
 	contact_monitor = true
-	max_contacts_reported = 5
+	max_contacts_reported = 8
 	body_entered.connect(_on_body_entered)
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
@@ -28,10 +29,12 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 				var rotationSpeed = 0
 				if get_parent() is Gear:
 					rotationSpeed = get_parent().toothRate
-					print("ToothRate " + str(get_parent().toothRate))
 				var translationSpeed = ((contactNode.linear_velocity - linear_velocity).length())
-				contactNode.currentHealth -= abs(damage * rotationSpeed * translationSpeed * 0.03)
-				print("translationSpeed " + str(translationSpeed))
+				
+				if translationSpeed > 40:
+					contactNode.currentHealth -= abs(damage * rotationSpeed * (translationSpeed*.03) * 0.03)
+				else:
+					contactNode.currentHealth -= abs(damage * rotationSpeed  * 0.03)
 				timerNode.start(0.1)
 		
 func _on_body_entered(contactNode):

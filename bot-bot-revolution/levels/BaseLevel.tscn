@@ -41,6 +41,12 @@ theme = ExtResource("2_vt8va")
 theme_override_constants/separation = 12
 script = ExtResource("7_motorsw")
 
+[node name="HealthBarLocator" type="PanelContainer" parent="CanvasLayer" unique_id=920208623]
+offset_left = 9.0
+offset_top = 608.0
+offset_right = 364.0
+offset_bottom = 640.0
+
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=204471874]
 repeat_size = Vector2(512, 512)
 repeat_times = 10

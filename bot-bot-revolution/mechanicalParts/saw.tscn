@@ -12,3 +12,6 @@ bounce = 0.05
 physics_material_override = SubResource("PhysicsMaterial_axoqb")
 script = ExtResource("2_mj7u7")
 damage = 10.0
+
+[node name="Sprite2D" parent="." index="0" unique_id=615673714]
+self_modulate = Color(1, 1, 1, 0.76862746)
