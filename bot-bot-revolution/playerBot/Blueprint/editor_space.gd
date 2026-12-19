@@ -455,6 +455,11 @@ func _on_level_4_pressed() -> void:
 		get_tree().change_scene_to_file("res://levels/level4Attack.tscn")
 	pass # Replace with function body.
 
+func _on_level_5_pressed() -> void:
+	if _pack_up_bot():
+		BotHolder.currentLevel = 5
+		get_tree().change_scene_to_file("res://levels/level5.tscn")
+	pass # Replace with function body.
 
 func _on_crank_slider_value_changed(value: float) -> void:
 	if is_instance_valid(selected_gear) and selected_gear.get_parent() is Piston:

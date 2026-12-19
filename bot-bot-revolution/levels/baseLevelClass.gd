@@ -16,6 +16,8 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 func _on_complete_body_entered(body: Node2D) -> void:
+	if body is Line2D:
+		return
 	print(body)
 	_level_complete()
 	pass # Replace with function body.

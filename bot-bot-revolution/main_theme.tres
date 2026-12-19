@@ -2,6 +2,12 @@
 
 [ext_resource type="FontFile" uid="uid://dtg0727s5ixgw" path="res://styles/Lekton-Regular.ttf" id="1_470mv"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0omi4"]
+bg_color = Color(0.71875, 0, 0.09739196, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_466ly"]
+bg_color = Color(0.07853905, 0.79296875, 0, 1)
+
 [resource]
 Button/constants/outline_size = 2
 Button/fonts/font = ExtResource("1_470mv")
@@ -9,6 +15,8 @@ Label/constants/outline_size = 8
 Label/fonts/font = ExtResource("1_470mv")
 ProgressBar/colors/font_color = Color(0.95, 0.95, 0.95, 1)
 ProgressBar/colors/font_outline_color = Color(0, 0, 0, 1)
-ProgressBar/constants/outline_size = 15
+ProgressBar/constants/outline_size = 10
 ProgressBar/font_sizes/font_size = 34
 ProgressBar/fonts/font = ExtResource("1_470mv")
+ProgressBar/styles/background = SubResource("StyleBoxFlat_0omi4")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_466ly")

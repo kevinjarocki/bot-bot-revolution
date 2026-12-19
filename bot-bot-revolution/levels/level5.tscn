@@ -1,0 +1,184 @@
+[gd_scene format=3 uid="uid://byqx3mmy6ope0"]
+
+[ext_resource type="PackedScene" uid="uid://dctlge0vtiurt" path="res://levels/BaseLevel.tscn" id="1_23uhd"]
+[ext_resource type="Script" uid="uid://bgerak5qnjgwy" path="res://levels/level_5.gd" id="2_bufqw"]
+[ext_resource type="Theme" uid="uid://na71u2kdmo3b" path="res://main_theme.tres" id="3_0dsjn"]
+[ext_resource type="Script" uid="uid://ch83f76yrh0rj" path="res://levels/basic_line.gd" id="4_ldkys"]
+[ext_resource type="Script" uid="uid://vgx53pon3w8g" path="res://levels/line_2d.gd" id="5_dm5g0"]
+
+[node name="Sandbox2" unique_id=907282274 instance=ExtResource("1_23uhd")]
+script = ExtResource("2_bufqw")
+
+[node name="Goal" type="Label" parent="CanvasLayer" parent_id_path=PackedInt32Array(1086882352) index="2" unique_id=185744349]
+offset_left = 974.0
+offset_top = 73.0
+offset_right = 1062.0
+offset_bottom = 96.0
+theme = ExtResource("3_0dsjn")
+text = "Destroyed: "
+
+[node name="Line2D" parent="basicLine4" parent_id_path=PackedInt32Array(699185854) index="0" unique_id=499386963]
+points = PackedVector2Array(897, 582, -2002, 582)
+
+[node name="basicLine5" type="StaticBody2D" parent="." index="3" unique_id=70131948]
+position = Vector2(425, 128)
+script = ExtResource("4_ldkys")
+
+[node name="Line2D" type="Line2D" parent="basicLine5" index="0" unique_id=1026496871]
+points = PackedVector2Array(1390, 382, 892, 583)
+width = 8.0
+script = ExtResource("5_dm5g0")
+jitterStrength = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine5" index="1" unique_id=931588410]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="basicLine7" type="StaticBody2D" parent="." index="4" unique_id=997720694]
+position = Vector2(425, 128)
+script = ExtResource("4_ldkys")
+
+[node name="Line2D" type="Line2D" parent="basicLine7" index="0" unique_id=442380552]
+points = PackedVector2Array(1390, 382, 1731, 620)
+width = 8.0
+script = ExtResource("5_dm5g0")
+jitterStrength = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine7" index="1" unique_id=1684091717]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="basicLine8" type="StaticBody2D" parent="." index="5" unique_id=931996535]
+position = Vector2(425, 128)
+script = ExtResource("4_ldkys")
+
+[node name="Line2D" type="Line2D" parent="basicLine8" index="0" unique_id=846634222]
+points = PackedVector2Array(1311, 801, 2505, 1022)
+width = 8.0
+script = ExtResource("5_dm5g0")
+jitterStrength = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine8" index="1" unique_id=1888120413]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="basicLine9" type="StaticBody2D" parent="." index="6" unique_id=602211155]
+position = Vector2(425, 128)
+script = ExtResource("4_ldkys")
+
+[node name="Line2D" type="Line2D" parent="basicLine9" index="0" unique_id=555915228]
+points = PackedVector2Array(2312, 1324, 4669, 346)
+width = 8.0
+script = ExtResource("5_dm5g0")
+jitterStrength = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine9" index="1" unique_id=604782654]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="basicLine13" type="StaticBody2D" parent="." index="7" unique_id=2003778069]
+position = Vector2(425, 128)
+script = ExtResource("4_ldkys")
+
+[node name="Line2D" type="Line2D" parent="basicLine13" index="0" unique_id=834988082]
+points = PackedVector2Array(3746, 1762, 8024, -1112)
+width = 8.0
+script = ExtResource("5_dm5g0")
+jitterStrength = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine13" index="1" unique_id=1542588495]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="basicLine14" type="StaticBody2D" parent="." index="8" unique_id=1633160700]
+position = Vector2(425, 128)
+script = ExtResource("4_ldkys")
+
+[node name="Line2D" type="Line2D" parent="basicLine14" index="0" unique_id=1572660259]
+points = PackedVector2Array(3746, 1762, 3373, 885)
+width = 8.0
+script = ExtResource("5_dm5g0")
+jitterStrength = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine14" index="1" unique_id=2048773155]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="basicLine10" type="StaticBody2D" parent="." index="9" unique_id=65519074]
+position = Vector2(425, 128)
+script = ExtResource("4_ldkys")
+
+[node name="Line2D" type="Line2D" parent="basicLine10" index="0" unique_id=1521723679]
+points = PackedVector2Array(2338, 1397, 2202, 968)
+width = 8.0
+script = ExtResource("5_dm5g0")
+jitterStrength = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine10" index="1" unique_id=696873179]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="basicLine6" type="StaticBody2D" parent="." index="10" unique_id=280685358]
+position = Vector2(425, 128)
+script = ExtResource("4_ldkys")
+
+[node name="Line2D" type="Line2D" parent="basicLine6" index="0" unique_id=1771081923]
+points = PackedVector2Array(-1428, -321, -1428, 1020)
+width = 8.0
+script = ExtResource("5_dm5g0")
+jitterStrength = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine6" index="1" unique_id=1211215995]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="basicLine11" type="StaticBody2D" parent="." index="11" unique_id=1985490990]
+position = Vector2(425, 128)
+script = ExtResource("4_ldkys")
+
+[node name="Line2D" type="Line2D" parent="basicLine11" index="0" unique_id=463373047]
+points = PackedVector2Array(-1078, 1210, 1704, 1210)
+width = 8.0
+script = ExtResource("5_dm5g0")
+jitterStrength = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine11" index="1" unique_id=667973278]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="basicLine12" type="StaticBody2D" parent="." index="12" unique_id=1902755233]
+position = Vector2(425, 128)
+script = ExtResource("4_ldkys")
+
+[node name="Line2D" type="Line2D" parent="basicLine12" index="0" unique_id=27688524]
+points = PackedVector2Array(-1078, 1210, -1455, 1009)
+width = 8.0
+script = ExtResource("5_dm5g0")
+jitterStrength = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine12" index="1" unique_id=827028489]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="SpawnPoint" parent="." index="13" unique_id=1546390933]
+position = Vector2(-590, 264)
+
+[node name="SpawnPoint2" type="Marker2D" parent="." index="14" unique_id=127919906]
+position = Vector2(701, 633)
+
+[node name="SpawnPoint3" type="Marker2D" parent="." index="15" unique_id=9411361]
+position = Vector2(1901, 476)
+
+[node name="SpawnPoint4" type="Marker2D" parent="." index="16" unique_id=1131439377]
+position = Vector2(2695, 1032)
+
+[node name="SpawnPoint5" type="Marker2D" parent="." index="17" unique_id=488183072]
+position = Vector2(3929, 850)
+
+[node name="SpawnPoint6" type="Marker2D" parent="." index="18" unique_id=1027974969]
+position = Vector2(2812, 1330)
+
+[node name="SpawnPoint7" type="Marker2D" parent="." index="19" unique_id=1858484077]
+position = Vector2(-827, 1148)
+
+[node name="SpawnPoint8" type="Marker2D" parent="." index="20" unique_id=394399612]
+position = Vector2(-378, 1255)
+
+[node name="SpawnPoint9" type="Marker2D" parent="." index="21" unique_id=819395424]
+position = Vector2(682, 1269)
+
+[node name="SpawnPoint10" type="Marker2D" parent="." index="22" unique_id=1348201481]
+position = Vector2(5881, 561)
+
+[node name="Complete" parent="." index="23" unique_id=606329599]
+position = Vector2(-5705, -2132)
