@@ -5,8 +5,16 @@
 [ext_resource type="Script" uid="uid://b1wtxcdxdhdcv" path="res://levels/editor.gd" id="3_ma0iy"]
 [ext_resource type="Script" uid="uid://dtihif2u4ha0g" path="res://levels/motor_switches.gd" id="4_sgc8y"]
 [ext_resource type="Texture2D" uid="uid://c35hiqvenlx0d" path="res://levels/BlueprintNoiseTexture.tres" id="5_fxi37"]
+[ext_resource type="FontFile" uid="uid://dtg0727s5ixgw" path="res://styles/Lekton-Regular.ttf" id="5_ma0iy"]
+[ext_resource type="Script" uid="uid://dofht1tidyhw5" path="res://levels/label.gd" id="6_sgc8y"]
 [ext_resource type="PackedScene" uid="uid://c5q6jl243svgr" path="res://levels/basic_line.tscn" id="7_7du1q"]
 [ext_resource type="PackedScene" uid="uid://ds3nru74y1dlx" path="res://mechanicalParts/race_gates.tscn" id="8_nejw4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fxi37"]
+font = ExtResource("5_ma0iy")
+font_size = 30
+outline_size = 2
+outline_color = Color(0.124543816, 0.12812501, 0.12653944, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x6cm1"]
 size = Vector2(64, 64)
@@ -40,6 +48,27 @@ offset_top = 8.0
 theme = ExtResource("2_nejw4")
 theme_override_constants/separation = 12
 script = ExtResource("4_sgc8y")
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=865685930]
+custom_minimum_size = Vector2(300, 500)
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -210.0
+offset_right = 210.0
+offset_bottom = 31.0
+grow_horizontal = 2
+text = "Use the motor switches at the top of the screen to turn motors on and off"
+label_settings = SubResource("LabelSettings_fxi37")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+script = ExtResource("6_sgc8y")
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Label" unique_id=1022313028]
+wait_time = 7.0
+one_shot = true
+autostart = true
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=204471874]
 repeat_size = Vector2(512, 512)
@@ -95,6 +124,7 @@ scale = Vector2(2, 2)
 position = Vector2(-10, 422)
 points = PackedVector2Array(120, -177, 146, -90, 231, -13, 375, 20, 437, 37, 422, 63, 495, 89, 557, 99, 614, 111, 602, 131, 634, 164, 729, 179, 797, 185, 859, 188, 857, 216, 900, 253, 991, 270, 1087, 282, 1162, 288, 1257, 293, 1319, 279, 1403, 253, 1415, 192, 1418, 99, 1415, -14, 1655, -205)
 
+[connection signal="timeout" from="CanvasLayer/Label/Timer" to="CanvasLayer/Label" method="_on_timer_timeout"]
 [connection signal="body_entered" from="Complete" to="." method="_on_complete_body_entered"]
 
 [editable path="RaceGates"]
