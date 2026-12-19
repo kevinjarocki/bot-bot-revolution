@@ -103,6 +103,14 @@ func updateStrain():
 	var visualStrain = pow(strain, strainCurve)
 	$gearDrawing.modulate = Color.WHITE.lerp(Color.RED, visualStrain)
 	$gearDrawing.position = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * maxShake * visualStrain
+
+func setMotorized(on: bool) -> void:
+	data.isMotorized = on
+	if not on:
+		# strain only updates while motorized, so clear the leftover red/shake
+		#strain = -2.0
+		$gearDrawing.modulate = Color.WHITE
+		$gearDrawing.position = Vector2.ZERO
 	
 	
 #gears ride on the chassis, so wheel spin counts relative to it
