@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_1yg5j")
 isMotorized = true
-motorPower = 72000000.0
+motorPower = 720000000.0
 motorRpm = 80
 motorReversed = true
 metadata/_custom_type_script = "uid://b263y6gwqnv86"

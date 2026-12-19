@@ -278,10 +278,13 @@ physics_object_picking_first_only = true
 size = Vector2i(920, 430)
 render_target_update_mode = 4
 
-[node name="Blueprint" parent="EditingGrid/SubViewportContainer/SubViewport" unique_id=1702808960 instance=ExtResource("1_c5he3")]
+[node name="Blueprint" parent="EditingGrid/SubViewportContainer/SubViewport" unique_id=1702808960 groups=["blueprint"] instance=ExtResource("1_c5he3")]
 
 [node name="Piston" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=925559695 instance=ExtResource("17_vyqg5")]
 position = Vector2(444, 307)
+
+[node name="Piston2" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=554257903 instance=ExtResource("17_vyqg5")]
+position = Vector2(645, 193)
 
 [node name="DropTarget" type="Control" parent="EditingGrid" unique_id=1121654903]
 layout_mode = 2
@@ -375,6 +378,33 @@ min_value = 20.0
 max_value = 150.0
 value = 50.0
 
+[node name="RotationControls" type="VBoxContainer" parent="PartControlsWindow/MarginContainer/VBoxContainer" unique_id=443452252]
+visible = false
+layout_mode = 2
+
+[node name="RotationLabel" type="Label" parent="PartControlsWindow/MarginContainer/VBoxContainer/RotationControls" unique_id=1769490010]
+layout_mode = 2
+
+[node name="RotationSlider" type="HSlider" parent="PartControlsWindow/MarginContainer/VBoxContainer/RotationControls" unique_id=1297393547]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+max_value = 345.0
+step = 15.0
+
+[node name="CrankControls" type="HBoxContainer" parent="PartControlsWindow/MarginContainer/VBoxContainer" unique_id=1564029447]
+visible = false
+layout_mode = 2
+
+[node name="CrankSlider" type="HSlider" parent="PartControlsWindow/MarginContainer/VBoxContainer/CrankControls" unique_id=538495992]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 5.0
+max_value = 40.0
+value = 5.0
+
+[node name="CrankLabel" type="Label" parent="PartControlsWindow/MarginContainer/VBoxContainer/CrankControls" unique_id=1738521479]
+layout_mode = 2
+
 [node name="DeleteModeButton" type="Button" parent="." unique_id=180483402]
 layout_mode = 0
 offset_left = 875.0
@@ -448,6 +478,8 @@ text = "Select a level"
 [connection signal="value_changed" from="PartControlsWindow/MarginContainer/VBoxContainer/TeethSlider" to="." method="_on_part_teeth_slider_value_changed"]
 [connection signal="pressed" from="PartControlsWindow/MarginContainer/VBoxContainer/MotorControls/ReverseMotorButton" to="." method="_on_reverse_motor_button_pressed"]
 [connection signal="value_changed" from="PartControlsWindow/MarginContainer/VBoxContainer/WheelControls/RadiusSlider" to="." method="_on_wheel_radius_slider_value_changed"]
+[connection signal="value_changed" from="PartControlsWindow/MarginContainer/VBoxContainer/RotationControls/RotationSlider" to="." method="_on_rotation_slider_value_changed"]
+[connection signal="value_changed" from="PartControlsWindow/MarginContainer/VBoxContainer/CrankControls/CrankSlider" to="." method="_on_crank_slider_value_changed"]
 [connection signal="toggled" from="DeleteModeButton" to="." method="_on_delete_mode_button_toggled"]
 [connection signal="pressed" from="Launch" to="." method="_on_launch_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/Level1" to="." method="_on_level_1_pressed"]

@@ -62,6 +62,7 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
 		if part is Gear:
 			if part.spotIsFree(part.global_position):
 				placement_sound.play()
+				part.snapAfterSpawn()
 				placement_sound.stream = PLACEMENT_SOUNDS.pick_random()
 			else:
 				$AudioStreamPlayer2D.play()

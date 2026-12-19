@@ -2,6 +2,8 @@ extends RigidBody2D
 class_name LivePart
 
 @export var isLive := false # false in blueprint true in a level
+@export var damage := 0.0
+@export var health := 1.0
 
 var dragging := false
 signal selected
@@ -9,9 +11,9 @@ signal selected
 func _ready() -> void:
 	if isLive:
 		freeze = false
-		var spot = global_position
+		var spot = global_transform
 		top_level = true # stop following parent so physics can move me
-		global_position = spot
+		global_transform = spot
 	else:
 		freeze = true
 

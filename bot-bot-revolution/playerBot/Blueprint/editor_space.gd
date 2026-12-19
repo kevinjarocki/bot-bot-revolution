@@ -19,6 +19,15 @@ var line2Dnode: Line2D
 @onready var wheel_controls: VBoxContainer = $PartControlsWindow/MarginContainer/VBoxContainer/WheelControls
 @onready var wheel_radius_label: Label = $PartControlsWindow/MarginContainer/VBoxContainer/WheelControls/RadiusLabel
 @onready var wheel_radius_slider: HSlider = $PartControlsWindow/MarginContainer/VBoxContainer/WheelControls/RadiusSlider
+
+@onready var rotation_controls: VBoxContainer = $PartControlsWindow/MarginContainer/VBoxContainer/RotationControls
+@onready var rotation_label: Label = $PartControlsWindow/MarginContainer/VBoxContainer/RotationControls/RotationLabel
+@onready var rotation_slider: HSlider = $PartControlsWindow/MarginContainer/VBoxContainer/RotationControls/RotationSlider
+
+@onready var crank_controls: HBoxContainer = $PartControlsWindow/MarginContainer/VBoxContainer/CrankControls
+@onready var crank_label: Label = $PartControlsWindow/MarginContainer/VBoxContainer/CrankControls/CrankLabel
+@onready var crank_slider: HSlider = $PartControlsWindow/MarginContainer/VBoxContainer/CrankControls/CrankSlider
+
 var selected_gear: Gear
 var selected_gear_color: Color
 var selected_wheel: Wheel
@@ -89,10 +98,6 @@ func _on_blueprint_child_exiting(child: Node) -> void:
 		_select_gear(null)
 	elif child == selected_wheel:
 		_select_wheel(null)
-	if child is Gear:
-		var selection_handler := _on_gear_selected.bind(child)
-		if child.selected.is_connected(selection_handler):
-			child.selected.disconnect(selection_handler)
 
 func _on_blueprint_child_entered(child: Node) -> void:
 	if child is Gear:
@@ -154,6 +159,16 @@ func _update_part_controls() -> void:
 	teeth_slider.visible = has_gear
 	motor_controls.visible = has_gear and selected_gear.data.isMotorized
 	wheel_controls.visible = has_wheel
+	var has_piston := has_gear and selected_gear.get_parent() is Piston # gear built into a piston
+	rotation_controls.visible = has_piston
+	crank_controls.visible = has_piston
+	if has_piston:
+		var piston: Piston = selected_gear.get_parent()
+		rotation_label.text = "Rotation: %d" % int(piston.rotation_degrees)
+		rotation_slider.set_value_no_signal(piston.rotation_degrees)
+		crank_label.text = "Crank: %d px" % int(selected_gear.data.crankDistance)
+		crank_slider.max_value = selected_gear.get_node("gearDrawing").radius
+		crank_slider.set_value_no_signal(selected_gear.data.crankDistance)
 	if has_wheel:
 		part_controls_title.text = "Wheel"
 		wheel_radius_label.text = "Radius: %d px" % int(selected_wheel.radius)
@@ -187,7 +202,7 @@ func _update_motor_direction_label() -> void:
 		motor_direction_label.text = "Direction: Counterclockwise"
 
 func _on_reverse_motor_button_pressed() -> void:
-	if not is_instance_valid(selected_gear) or selected_gear.data == null or selected_gear.get_parent() != blueprintNode or selected_gear.is_queued_for_deletion():
+	if not is_instance_valid(selected_gear) or selected_gear.data == null or !blueprintNode.is_ancestor_of(selected_gear) or selected_gear.is_queued_for_deletion():
 		_select_gear(null)
 		return
 	var motor_data: gearData = selected_gear.data.duplicate()
@@ -206,7 +221,10 @@ func _on_part_teeth_slider_value_changed(value: float) -> void:
 func _on_part_controls_close_pressed() -> void:
 	_select_gear(null)
 	_select_wheel(null)
-
+func _on_rotation_slider_value_changed(value: float) -> void:
+	if is_instance_valid(selected_gear) and selected_gear.get_parent() is Piston:
+		selected_gear.get_parent().rotation_degrees = value
+	_update_part_controls()
 func _on_wheel_radius_slider_value_changed(value: float) -> void:
 	if not is_instance_valid(selected_wheel):
 		return
@@ -351,8 +369,8 @@ func _pack_up_bot():
 	var CollisionPolygon = CollisionPolygon2D.new()
 	CollisionPolygon.polygon = centered_points
 	
-	playerBotRigid.mass = 0
 	playerBotRigid.set_script(preload("res://playerBot/playerBotScript.gd"))
+	playerBotRigid.mass = .0001
 
 	playerBotRigid.add_child(CollisionPolygon)
 	var line2D = Line2D.new()
@@ -377,10 +395,11 @@ func _pack_up_bot():
 			
 			if x is Gear:
 				playerBotRigid.mass += x.data.teeth * toothWeight
+			
 				
 			for joint in x.find_children("*", "Joint2D", true, false):
-				if joint.node_a.is_empty(): # empty node a means bolt to chassis
-					joint.node_a = joint.get_path_to(playerBotRigid)
+				if joint.node_a.is_empty():
+					joint.node_a = joint.get_path_to(findMountBody(joint))
 			
 	##Change up the physics material of the mainChasis
 	var physicsMat = PhysicsMaterial.new()
@@ -423,3 +442,21 @@ func _on_level_4_pressed() -> void:
 		BotHolder.currentLevel = 4
 		get_tree().change_scene_to_file("res://levels/level4Attack.tscn")
 	pass # Replace with function body.
+
+
+func _on_crank_slider_value_changed(value: float) -> void:
+	if is_instance_valid(selected_gear) and selected_gear.get_parent() is Piston:
+		var updated_data: gearData = selected_gear.data.duplicate()
+		updated_data.crankDistance = value
+		selected_gear.data = updated_data
+		selected_gear.get_parent().applyCrank()
+	_update_part_controls()
+	
+func findMountBody(joint: Joint2D) -> RigidBody2D:
+	var ownBody = joint.get_node_or_null(joint.node_b)
+	var node = joint.get_parent()
+	while node!= null:
+		if node is RigidBody2D and node != ownBody: #skip the part the joint is holding (groove joint holding the piston head for example)
+			return node
+		node = node.get_parent()
+	return null
