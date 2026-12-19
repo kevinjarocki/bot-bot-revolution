@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://c35hiqvenlx0d" path="res://levels/BlueprintNoiseTexture.tres" id="4_greed"]
 [ext_resource type="Script" uid="uid://ch83f76yrh0rj" path="res://levels/basic_line.gd" id="5_2mnwc"]
 [ext_resource type="Script" uid="uid://vgx53pon3w8g" path="res://levels/line_2d.gd" id="6_j08x7"]
+[ext_resource type="Script" path="res://levels/motor_switches.gd" id="7_motorsw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x6cm1"]
 size = Vector2(64, 64)
@@ -32,6 +33,13 @@ offset_bottom = 65.0
 theme = ExtResource("2_vt8va")
 text = "Return to Editor"
 script = ExtResource("3_w37d0")
+
+[node name="MotorSwitches" type="HBoxContainer" parent="CanvasLayer" unique_id=1086882360]
+offset_left = 8.0
+offset_top = 8.0
+theme = ExtResource("2_vt8va")
+theme_override_constants/separation = 12
+script = ExtResource("7_motorsw")
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=204471874]
 repeat_size = Vector2(512, 512)
