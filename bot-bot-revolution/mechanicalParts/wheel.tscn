@@ -45,6 +45,7 @@ node_b = NodePath("..")
 
 [node name="gearFinder" type="Area2D" parent="." unique_id=1511969447]
 collision_layer = 0
+collision_mask = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="gearFinder" unique_id=421069995]
 shape = SubResource("CircleShape2D_nfgq8")

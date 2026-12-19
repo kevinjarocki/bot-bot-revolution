@@ -33,21 +33,29 @@ func onDropped() -> void:
 
 func boltToGearUnderMe():
 	var gearFound : Gear = null
+	var pinFound : AxlePin = null
 	for area in $gearFinder.get_overlapping_areas():
 		var areaParent = area.get_parent()
 		if areaParent is Gear:
 			gearFound = areaParent
+		elif areaParent is AxlePin and not is_ancestor_of(areaParent):
+			pinFound = areaParent
 	
 	if gearFound != null:
 		#make me a child of gearfound
 		reparent(gearFound)
 		position = Vector2.ZERO
 		$Audio/AudioStreamPlayer2D.play()
-		#if there was no gear found, and if my parent is a gear. We want from i was already parented to a gear, abut now ive just been moved off one, so we should break the parent child relationship
-	elif get_parent() is Gear:
-		reparent(get_parent().get_parent())
+	elif pinFound != null:
+		# axle pins (like the piston head) hold me on their body, so the build step pins me to it
+		reparent(pinFound.get_parent())
+		global_position = pinFound.global_position
+		$Audio/AudioStreamPlayer2D.play()
+		#if there was nothing found, and I was already bolted onto something, I've just been moved off it so break the parent child relationship
 	else:
-		pass
+		var blueprint = get_tree().get_first_node_in_group("blueprint")
+		if blueprint != null and get_parent() != blueprint:
+			reparent(blueprint)
 func boltAfterSpawn():
 	#janky 2 frame wait to fix ordering bug
 	await get_tree().physics_frame

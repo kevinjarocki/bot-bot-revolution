@@ -170,7 +170,7 @@ func _update_part_controls() -> void:
 		crank_slider.max_value = selected_gear.get_node("gearDrawing").radius
 		crank_slider.set_value_no_signal(selected_gear.data.crankDistance)
 	if has_wheel:
-		part_controls_title.text = "Wheel"
+		part_controls_title.text = "Saw" if selected_wheel is Saw else "Wheel"
 		wheel_radius_label.text = "Radius: %d px" % int(selected_wheel.radius)
 		wheel_radius_slider.set_value_no_signal(selected_wheel.radius)
 		return
