@@ -38,6 +38,7 @@ wait_time = 2.0
 one_shot = true
 
 [node name="Label" type="Label" parent="Gate1" unique_id=322697291]
+visible = false
 offset_left = -12.0
 offset_top = -57.0
 offset_right = 28.0

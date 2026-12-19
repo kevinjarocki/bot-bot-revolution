@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://ch83f76yrh0rj" path="res://levels/basic_line.gd" id="3_6tsbg"]
 [ext_resource type="Script" uid="uid://vgx53pon3w8g" path="res://levels/line_2d.gd" id="4_r3y3s"]
 
-[node name="Sandbox" unique_id=907282274 instance=ExtResource("1_bmoeb")]
+[node name="Sandbox2" unique_id=907282274 instance=ExtResource("1_bmoeb")]
 script = ExtResource("2_axoqb")
 
 [node name="Line2D" parent="basicLine4" parent_id_path=PackedInt32Array(699185854) index="0" unique_id=499386963]
