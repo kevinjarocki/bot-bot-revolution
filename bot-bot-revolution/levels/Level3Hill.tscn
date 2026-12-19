@@ -52,26 +52,26 @@ physics_material_override = SubResource("PhysicsMaterial_658kj")
 [node name="Line2D" parent="basicLine4" index="0" unique_id=499386963]
 points = PackedVector2Array(-637, 200, -1592, 148)
 
-[node name="basicLine6" type="StaticBody2D" parent="." index="3" unique_id=534424545]
+[node name="basicLine21" type="StaticBody2D" parent="." index="3" unique_id=534424545]
 position = Vector2(425, 128)
 physics_material_override = SubResource("PhysicsMaterial_658kj")
 script = ExtResource("2_gt7ya")
 
-[node name="Line2D" type="Line2D" parent="basicLine6" index="0" unique_id=790405813]
+[node name="Line2D" type="Line2D" parent="basicLine21" index="0" unique_id=790405813]
 points = PackedVector2Array(-1586, 138, -1727, -375)
 width = 8.0
 script = ExtResource("3_we4lp")
 jitterStrength = 1
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine6" index="1" unique_id=844825765]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine21" index="1" unique_id=844825765]
 polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
 
-[node name="basicLine5" type="StaticBody2D" parent="." index="4" unique_id=1578759100]
+[node name="basicLine22" type="StaticBody2D" parent="." index="4" unique_id=1578759100]
 position = Vector2(425, 128)
 physics_material_override = SubResource("PhysicsMaterial_h2wep")
 script = ExtResource("2_gt7ya")
 
-[node name="Line2D" type="Line2D" parent="basicLine5" index="0" unique_id=507646558]
+[node name="Line2D" type="Line2D" parent="basicLine22" index="0" unique_id=507646558]
 position = Vector2(10.391296, -11.71315)
 scale = Vector2(1.0217391, 1.0597609)
 points = PackedVector2Array(-118, 439, -635.57446, 200.71806)
@@ -79,105 +79,105 @@ width = 8.0
 script = ExtResource("3_we4lp")
 jitterStrength = 1
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine5" index="1" unique_id=2059335664]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine22" index="1" unique_id=2059335664]
 polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
 
-[node name="basicLine7" type="StaticBody2D" parent="." index="5" unique_id=1594262615]
+[node name="basicLine23" type="StaticBody2D" parent="." index="5" unique_id=1594262615]
 position = Vector2(425, 128)
 physics_material_override = SubResource("PhysicsMaterial_h2wep")
 script = ExtResource("2_gt7ya")
 
-[node name="Line2D" type="Line2D" parent="basicLine7" index="0" unique_id=889757379]
+[node name="Line2D" type="Line2D" parent="basicLine23" index="0" unique_id=889757379]
 points = PackedVector2Array(-114, 455, 530, 617)
 width = 8.0
 script = ExtResource("3_we4lp")
 jitterStrength = 1
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine7" index="1" unique_id=1982842140]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine23" index="1" unique_id=1982842140]
 polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
 
-[node name="basicLine8" type="StaticBody2D" parent="." index="6" unique_id=1666969668]
+[node name="basicLine24" type="StaticBody2D" parent="." index="6" unique_id=1666969668]
 position = Vector2(425, 128)
 physics_material_override = SubResource("PhysicsMaterial_h2wep")
 script = ExtResource("2_gt7ya")
 
-[node name="Line2D" type="Line2D" parent="basicLine8" index="0" unique_id=616717935]
+[node name="Line2D" type="Line2D" parent="basicLine24" index="0" unique_id=616717935]
 points = PackedVector2Array(1529, 703, 518, 613)
 width = 8.0
 script = ExtResource("3_we4lp")
 jitterStrength = 1
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine8" index="1" unique_id=1218317872]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine24" index="1" unique_id=1218317872]
 polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
 
-[node name="basicLine9" type="StaticBody2D" parent="." index="7" unique_id=830706872]
+[node name="basicLine25" type="StaticBody2D" parent="." index="7" unique_id=830706872]
 position = Vector2(425, 128)
 physics_material_override = SubResource("PhysicsMaterial_h2wep")
 script = ExtResource("2_gt7ya")
 
-[node name="Line2D" type="Line2D" parent="basicLine9" index="0" unique_id=1955603449]
+[node name="Line2D" type="Line2D" parent="basicLine25" index="0" unique_id=1955603449]
 points = PackedVector2Array(1515, 701, 2903, 711)
 width = 8.0
 script = ExtResource("3_we4lp")
 jitterStrength = 1
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine9" index="1" unique_id=1930710584]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine25" index="1" unique_id=1930710584]
 polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
 
-[node name="basicLine10" type="StaticBody2D" parent="." index="8" unique_id=1499114934]
+[node name="basicLine26" type="StaticBody2D" parent="." index="8" unique_id=1499114934]
 position = Vector2(425, 128)
 physics_material_override = SubResource("PhysicsMaterial_h2wep")
 script = ExtResource("2_gt7ya")
 
-[node name="Line2D" type="Line2D" parent="basicLine10" index="0" unique_id=1090889101]
+[node name="Line2D" type="Line2D" parent="basicLine26" index="0" unique_id=1090889101]
 points = PackedVector2Array(3369, 662, 2898, 712)
 width = 8.0
 script = ExtResource("3_we4lp")
 jitterStrength = 1
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine10" index="1" unique_id=2033346345]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine26" index="1" unique_id=2033346345]
 polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
 
-[node name="basicLine11" type="StaticBody2D" parent="." index="9" unique_id=478222908]
+[node name="basicLine27" type="StaticBody2D" parent="." index="9" unique_id=478222908]
 position = Vector2(425, 128)
 physics_material_override = SubResource("PhysicsMaterial_h2wep")
 script = ExtResource("2_gt7ya")
 
-[node name="Line2D" type="Line2D" parent="basicLine11" index="0" unique_id=761405218]
+[node name="Line2D" type="Line2D" parent="basicLine27" index="0" unique_id=761405218]
 points = PackedVector2Array(3365, 664, 3468, 770)
 width = 8.0
 script = ExtResource("3_we4lp")
 jitterStrength = 1
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine11" index="1" unique_id=2047274057]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine27" index="1" unique_id=2047274057]
 polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
 
-[node name="basicLine12" type="StaticBody2D" parent="." index="10" unique_id=1870314050]
+[node name="basicLine28" type="StaticBody2D" parent="." index="10" unique_id=1870314050]
 position = Vector2(425, 128)
 physics_material_override = SubResource("PhysicsMaterial_h2wep")
 script = ExtResource("2_gt7ya")
 
-[node name="Line2D" type="Line2D" parent="basicLine12" index="0" unique_id=1093125877]
+[node name="Line2D" type="Line2D" parent="basicLine28" index="0" unique_id=1093125877]
 points = PackedVector2Array(4704, 803, 3467, 771)
 width = 8.0
 script = ExtResource("3_we4lp")
 jitterStrength = 1
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine12" index="1" unique_id=1456776067]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine28" index="1" unique_id=1456776067]
 polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
 
-[node name="basicLine13" type="StaticBody2D" parent="." index="11" unique_id=2001780571]
+[node name="basicLine29" type="StaticBody2D" parent="." index="11" unique_id=2001780571]
 position = Vector2(425, 128)
 physics_material_override = SubResource("PhysicsMaterial_h2wep")
 script = ExtResource("2_gt7ya")
 
-[node name="Line2D" type="Line2D" parent="basicLine13" index="0" unique_id=491389018]
+[node name="Line2D" type="Line2D" parent="basicLine29" index="0" unique_id=491389018]
 points = PackedVector2Array(4700, 807, 5336, -1033)
 width = 8.0
 script = ExtResource("3_we4lp")
 jitterStrength = 1
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine13" index="1" unique_id=1407386226]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine29" index="1" unique_id=1407386226]
 polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
 
 [node name="SpawnPoint" parent="." index="12" unique_id=1546390933]

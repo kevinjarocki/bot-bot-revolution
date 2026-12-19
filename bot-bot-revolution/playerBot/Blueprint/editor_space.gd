@@ -492,7 +492,7 @@ func _on_launch_pressed() -> void:
 func _on_level_1_pressed() -> void:
 	if _pack_up_bot("res://levels/level1.tscn"):
 		BotHolder.currentLevel = 1
-		get_tree().change_scene_to_file("res://levels/level1.tscn")
+		get_tree().change_scene_to_file("res://levels/ObstacleCourse.tscn")
 	pass # Replace with function body.
 
 func _on_level_2_pressed() -> void:
