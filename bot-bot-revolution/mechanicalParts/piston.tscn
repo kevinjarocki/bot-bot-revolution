@@ -66,7 +66,6 @@ shape = SubResource("RectangleShape2D_ts7bl")
 node_b = NodePath("../GrooveJoint2D/PistonHeadRigid2D")
 length = 130.0
 rest_length = 130.0
-stiffness = 64.0
-damping = 0.02
+damping = 0.01
 
 [editable path="Gear"]
