@@ -31,7 +31,7 @@ visible = true
 position = Vector2(30, 0)
 
 [node name="GrooveJoint2D" type="GrooveJoint2D" parent="." unique_id=1437251600]
-position = Vector2(0, 100)
+position = Vector2(0, 150)
 node_b = NodePath("PistonHeadRigid2D")
 length = 200.0
 initial_offset = 30.0
