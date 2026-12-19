@@ -5,9 +5,13 @@
 [ext_resource type="Resource" uid="uid://cb4jxkbi3njo5" path="res://mechanicalParts/crankData.tres" id="2_rlcxi"]
 [ext_resource type="Texture2D" uid="uid://5hh1m7a1ijnw" path="res://playerBot/Blueprint/dot.png" id="4_owg2q"]
 [ext_resource type="Script" uid="uid://7s575tcrfuj" path="res://mechanicalParts/livePart.gd" id="4_ts7bl"]
+[ext_resource type="Script" uid="uid://bkhxmnlrn5ghb" path="res://mechanicalParts/axle_pin.gd" id="6_syp7s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h11vp"]
 size = Vector2(50, 27)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_syp7s"]
+radius = 15.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ts7bl"]
 size = Vector2(20, 131)
@@ -42,6 +46,16 @@ shape = SubResource("RectangleShape2D_h11vp")
 scale = Vector2(1.26, 0.545)
 texture = ExtResource("4_owg2q")
 
+[node name="AxlePin" type="Node2D" parent="GrooveJoint2D/PistonHeadRigid2D" unique_id=2067903729]
+script = ExtResource("6_syp7s")
+
+[node name="Area2D" type="Area2D" parent="GrooveJoint2D/PistonHeadRigid2D/AxlePin" unique_id=1140654966]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GrooveJoint2D/PistonHeadRigid2D/AxlePin/Area2D" unique_id=1560275001]
+shape = SubResource("CircleShape2D_syp7s")
+
 [node name="RigidBody2D" type="RigidBody2D" parent="GrooveJoint2D" unique_id=1345691745]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GrooveJoint2D/RigidBody2D" unique_id=2034343959]
@@ -53,6 +67,6 @@ node_b = NodePath("../GrooveJoint2D/PistonHeadRigid2D")
 length = 130.0
 rest_length = 130.0
 stiffness = 64.0
-damping = 0.01
+damping = 0.02
 
 [editable path="Gear"]

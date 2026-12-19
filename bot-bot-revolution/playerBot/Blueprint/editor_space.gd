@@ -98,10 +98,6 @@ func _on_blueprint_child_exiting(child: Node) -> void:
 		_select_gear(null)
 	elif child == selected_wheel:
 		_select_wheel(null)
-	if child is Gear:
-		var selection_handler := _on_gear_selected.bind(child)
-		if child.selected.is_connected(selection_handler):
-			child.selected.disconnect(selection_handler)
 
 func _on_blueprint_child_entered(child: Node) -> void:
 	if child is Gear:
@@ -206,7 +202,7 @@ func _update_motor_direction_label() -> void:
 		motor_direction_label.text = "Direction: Counterclockwise"
 
 func _on_reverse_motor_button_pressed() -> void:
-	if not is_instance_valid(selected_gear) or selected_gear.data == null or selected_gear.get_parent() != blueprintNode or selected_gear.is_queued_for_deletion():
+	if not is_instance_valid(selected_gear) or selected_gear.data == null or !blueprintNode.is_ancestor_of(selected_gear) or selected_gear.is_queued_for_deletion():
 		_select_gear(null)
 		return
 	var motor_data: gearData = selected_gear.data.duplicate()
@@ -373,7 +369,7 @@ func _pack_up_bot():
 	var CollisionPolygon = CollisionPolygon2D.new()
 	CollisionPolygon.polygon = centered_points
 	
-	playerBotRigid.mass = 0
+	playerBotRigid.mass = .0001
 
 	playerBotRigid.add_child(CollisionPolygon)
 	var line2D = Line2D.new()
@@ -398,10 +394,11 @@ func _pack_up_bot():
 			
 			if x is Gear:
 				playerBotRigid.mass += x.data.teeth * toothWeight
+			
 				
 			for joint in x.find_children("*", "Joint2D", true, false):
-				if joint.node_a.is_empty(): # empty node a means bolt to chassis
-					joint.node_a = joint.get_path_to(playerBotRigid)
+				if joint.node_a.is_empty():
+					joint.node_a = joint.get_path_to(findMountBody(joint))
 			
 	##Change up the physics material of the mainChasis
 	var physicsMat = PhysicsMaterial.new()
@@ -453,3 +450,12 @@ func _on_crank_slider_value_changed(value: float) -> void:
 		selected_gear.data = updated_data
 		selected_gear.get_parent().applyCrank()
 	_update_part_controls()
+	
+func findMountBody(joint: Joint2D) -> RigidBody2D:
+	var ownBody = joint.get_node_or_null(joint.node_b)
+	var node = joint.get_parent()
+	while node!= null:
+		if node is RigidBody2D and node != ownBody: #skip the part the joint is holding (groove joint holding the piston head for example)
+			return node
+		node = node.get_parent()
+	return null

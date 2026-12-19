@@ -1,4 +1,5 @@
 extends Node2D
+class_name AxlePin
 @export var axleRadius = 5.0
 @export var axleColour = Color.WHITE
 
