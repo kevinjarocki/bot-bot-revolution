@@ -27,7 +27,7 @@ func _get_drag_data(_at_position: Vector2) -> Variant:
 	preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	preview.size = Vector2(96, 96)
 	preview.position = -preview.size / 2.0
-	preview.modulate = Color(1, 1, 1, 0.75)
+	preview.modulate = self_modulate * Color(1, 1, 1, 0.75)
 
 	var holder := Control.new()
 	holder.add_child(preview)
