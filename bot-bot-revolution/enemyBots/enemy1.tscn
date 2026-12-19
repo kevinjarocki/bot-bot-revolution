@@ -1,8 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://r7wlqfx2aesq"]
 
-[ext_resource type="PackedScene" path="res://mechanicalParts/gearScene.tscn" id="1_du6tf"]
-[ext_resource type="Script" path="res://mechanicalParts/gearData.gd" id="2_fhlgw"]
-[ext_resource type="PackedScene" path="res://mechanicalParts/wheel.tscn" id="3_e1pdt"]
+[ext_resource type="PackedScene" uid="uid://d0i3a0wjkau2k" path="res://mechanicalParts/gearScene.tscn" id="1_du6tf"]
+[ext_resource type="Script" uid="uid://blemg3lp1s6d0" path="res://enemyBots/enemyBotScript1.gd" id="1_fhlgw"]
+[ext_resource type="Script" uid="uid://b263y6gwqnv86" path="res://mechanicalParts/gearData.gd" id="2_fhlgw"]
+[ext_resource type="PackedScene" uid="uid://dx7ttsbf88ies" path="res://mechanicalParts/wheel.tscn" id="3_e1pdt"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ggvh0"]
 friction = 0.1
@@ -11,16 +12,12 @@ friction = 0.1
 script = ExtResource("2_fhlgw")
 teeth = 7
 isMotorized = true
-motorSpeed = -200.0
-motorTorque = 1e+18
 metadata/_custom_type_script = "uid://b263y6gwqnv86"
 
 [sub_resource type="Resource" id="Resource_c1c1i"]
 script = ExtResource("2_fhlgw")
 teeth = 7
 isMotorized = true
-motorSpeed = -200.0
-motorTorque = 1e+18
 metadata/_custom_type_script = "uid://b263y6gwqnv86"
 
 [node name="_RigidBody2D_14" type="RigidBody2D" unique_id=269101249]
@@ -30,6 +27,7 @@ scale = Vector2(0.99999994, 0.99999994)
 physics_material_override = SubResource("PhysicsMaterial_ggvh0")
 linear_velocity = Vector2(-1.8822839, 9776.536)
 angular_velocity = 1.0980234e-05
+script = ExtResource("1_fhlgw")
 
 [node name="_CollisionPolygon2D_11" type="CollisionPolygon2D" parent="." unique_id=1590245087]
 polygon = PackedVector2Array(-122.399994, 60, 141.6, 48, 117.600006, -84, -14.399994, -84, -122.399994, 60)
@@ -38,12 +36,10 @@ polygon = PackedVector2Array(-122.399994, 60, 141.6, 48, 117.600006, -84, -14.39
 points = PackedVector2Array(-122.399994, 60, 141.6, 48, 117.600006, -84, -14.399994, -84, -122.399994, 60)
 
 [node name="40ToothGear" parent="." unique_id=579158803 instance=ExtResource("1_du6tf")]
-process_physics_priority = -1
 position = Vector2(21.600006, -24)
 rotation = 1009.9432
 
 [node name="RevolutionCore" parent="." unique_id=901144910 instance=ExtResource("1_du6tf")]
-process_physics_priority = -1
 position = Vector2(-26.399994, 48)
 rotation = -1438.5491
 meshModifier = 6
@@ -58,7 +54,6 @@ angular_velocity = -19.711952
 isLive = true
 
 [node name="RevolutionCore2" parent="." unique_id=2141493607 instance=ExtResource("1_du6tf")]
-process_physics_priority = -1
 position = Vector2(81.600006, 36)
 rotation = -1441.6938
 data = SubResource("Resource_c1c1i")

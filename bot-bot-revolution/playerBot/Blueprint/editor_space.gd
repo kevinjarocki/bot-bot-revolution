@@ -369,6 +369,7 @@ func _pack_up_bot():
 	var CollisionPolygon = CollisionPolygon2D.new()
 	CollisionPolygon.polygon = centered_points
 	
+	playerBotRigid.set_script(preload("res://playerBot/playerBotScript.gd"))
 	playerBotRigid.mass = .0001
 
 	playerBotRigid.add_child(CollisionPolygon)
