@@ -1,20 +1,49 @@
-[gd_scene format=3 uid="uid://bif3fp4sjm6dj"]
+[gd_scene format=3 uid="uid://d04wp31kgyq4h"]
 
 [ext_resource type="PackedScene" uid="uid://dctlge0vtiurt" path="res://levels/BaseLevel.tscn" id="1_qyb5k"]
+[ext_resource type="FontFile" uid="uid://dtg0727s5ixgw" path="res://styles/Lekton-Regular.ttf" id="2_g1dg4"]
 [ext_resource type="Script" uid="uid://ch83f76yrh0rj" path="res://levels/basic_line.gd" id="2_py88r"]
 [ext_resource type="Script" uid="uid://vgx53pon3w8g" path="res://levels/line_2d.gd" id="3_g1dg4"]
+[ext_resource type="Script" uid="uid://dofht1tidyhw5" path="res://levels/label.gd" id="3_s1bpp"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_76ugp"]
+font = ExtResource("2_g1dg4")
+font_size = 30
+outline_size = 2
+outline_color = Color(0.124543816, 0.12812501, 0.12653944, 1)
 
 [node name="Sandbox2" unique_id=907282274 instance=ExtResource("1_qyb5k")]
 
+[node name="Label" type="Label" parent="CanvasLayer" parent_id_path=PackedInt32Array(1086882352) index="2" unique_id=406639102]
+custom_minimum_size = Vector2(300, 500)
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -210.0
+offset_right = 210.0
+offset_bottom = 31.0
+grow_horizontal = 2
+text = "Now learn to climb. Like riding your bike, lower, slower gearing helps with torque"
+label_settings = SubResource("LabelSettings_76ugp")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+script = ExtResource("3_s1bpp")
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Label" index="0" unique_id=1905265597]
+wait_time = 7.0
+one_shot = true
+autostart = true
+
 [node name="Line2D" parent="basicLine4" parent_id_path=PackedInt32Array(699185854) index="0" unique_id=499386963]
-points = PackedVector2Array(1032, 149, -587, 225)
+points = PackedVector2Array(-190, 231, -587, 225)
 
 [node name="basicLine5" type="StaticBody2D" parent="." index="3" unique_id=460857564]
 position = Vector2(425, 128)
 script = ExtResource("2_py88r")
 
 [node name="Line2D" type="Line2D" parent="basicLine5" index="0" unique_id=1319810807]
-points = PackedVector2Array(-545, 238, -1209, -577)
+points = PackedVector2Array(-579, 226, -1209, -577)
 width = 8.0
 script = ExtResource("3_g1dg4")
 jitterStrength = 1
@@ -27,7 +56,7 @@ position = Vector2(425, 128)
 script = ExtResource("2_py88r")
 
 [node name="Line2D" type="Line2D" parent="basicLine6" index="0" unique_id=494895023]
-points = PackedVector2Array(2555, 568, 1028, 149)
+points = PackedVector2Array(387, 98, -190, 234)
 width = 8.0
 script = ExtResource("3_g1dg4")
 jitterStrength = 1
@@ -35,5 +64,52 @@ jitterStrength = 1
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine6" index="1" unique_id=1485961721]
 polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
 
-[node name="Complete" parent="." index="6" unique_id=606329599]
-position = Vector2(2819, 543)
+[node name="basicLine7" type="StaticBody2D" parent="." index="5" unique_id=759479609]
+position = Vector2(425, 128)
+script = ExtResource("2_py88r")
+
+[node name="Line2D" type="Line2D" parent="basicLine7" index="0" unique_id=445750420]
+position = Vector2(-34, 24)
+points = PackedVector2Array(941, -211, 413, 79)
+width = 8.0
+script = ExtResource("3_g1dg4")
+jitterStrength = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine7" index="1" unique_id=484863101]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="basicLine8" type="StaticBody2D" parent="." index="6" unique_id=965837973]
+position = Vector2(425, 128)
+script = ExtResource("2_py88r")
+
+[node name="Line2D" type="Line2D" parent="basicLine8" index="0" unique_id=1621330989]
+points = PackedVector2Array(1356, -614, 907, -187)
+width = 8.0
+script = ExtResource("3_g1dg4")
+jitterStrength = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine8" index="1" unique_id=1331778195]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="basicLine9" type="StaticBody2D" parent="." index="7" unique_id=2138769588]
+position = Vector2(425, 128)
+script = ExtResource("2_py88r")
+
+[node name="Line2D" type="Line2D" parent="basicLine9" index="0" unique_id=1641604695]
+position = Vector2(272, -436.00003)
+scale = Vector2(0.8648649, 0.62747526)
+points = PackedVector2Array(1327.3748, -1078.927, 1255.6873, -280.48907)
+width = 8.0
+script = ExtResource("3_g1dg4")
+jitterStrength = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine9" index="1" unique_id=1877481429]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="SpawnPoint" parent="." index="8" unique_id=1546390933]
+position = Vector2(109, 116)
+
+[node name="Complete" parent="." index="9" unique_id=606329599]
+position = Vector2(1233, -187)
+
+[connection signal="timeout" from="CanvasLayer/Label/Timer" to="CanvasLayer/Label" method="_on_timer_timeout"]
