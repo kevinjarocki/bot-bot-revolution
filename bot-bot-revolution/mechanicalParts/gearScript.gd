@@ -59,7 +59,8 @@ func _physics_process(delta: float) -> void:
 			pass  # blocked, gear stays on its last good dot
 	#moving according to toothRate always. toothRate is a resultant. We set toothrate either by motors or by 
 	if stalledFrame >= Engine.get_physics_frames() -1:
-		print("joseph stalin")
+		#print("joseph stalin")
+		pass
 	else:
 		rotate(toothRate/data.teeth*TAU*delta)
 	#start of the chain, motors drive themselves
@@ -157,7 +158,8 @@ func stallGear():
 func driveGear(dir: int, driver: Gear, lead: Gear):
 	var frame = Engine.get_physics_frames()
 	if stalledFrame == frame:
-		print("no drivin we stall")
+		#print("no drivin we stall")
+		pass
 	#already reached this frame: a loop of gears must agree on direction or it jams
 	elif drivenFrame == frame:
 		if direction == dir:

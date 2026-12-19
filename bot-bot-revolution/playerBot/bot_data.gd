@@ -11,9 +11,10 @@ var team: int
 var damageMult = 3
 
 var currentHealth: int = 10:
+	
 	set(value):
-		label.text = str(currentHealth)
 		currentHealth = clampi(value, 0, maxHealth)
+		label.text = str(currentHealth)
 		if currentHealth <= 0:
 			_on_death()
 
@@ -27,6 +28,7 @@ var chasisDmgTime: float = 1
 func _ready() -> void:
 	
 	label = Label.new()
+	label.position += Vector2(-35, 50)
 	label.scale = Vector2(10, 10)
 	label.text = str(currentHealth)
 	add_child(label)
@@ -35,7 +37,6 @@ func _ready() -> void:
 	add_child(chasisDmgTimer)
 	chasisDmgTimer.one_shot = true
 	
-	
 	#For collision monitoring
 	contact_monitor = true
 	max_contacts_reported = 5
@@ -43,31 +44,18 @@ func _ready() -> void:
 	
 	currentHealth = maxHealth
 	
-
 	pass # Replace with function body.
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
 
-#Chasis on chasis action
-func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
-	if chasisDmgTimer.is_stopped():
-		for x in state.get_contact_count():
-			var collider = state.get_contact_collider_object(x)
-			if collider is StaticBody2D:
-				continue
-			
-			var opponentSpeed = state.get_contact_collider_velocity_at_position(x)
-			
-			print("Team " + str(team))
-			print(" And opponents: " + str(opponentSpeed.length()))
-
-			if "damageMult" in collider:
-				take_damage(collider.damageMult * opponentSpeed.length() * 0.01)
-				#state.get_contact_impulse()
-
-			pass
+#If you press "up", you will get data for the cars
+func _input(event: InputEvent) -> void:
+	if Input.is_action_pressed("ui_up"):
+		print("Team: " + str(team))
+		print(linear_velocity.length())
+		print(angular_velocity)
 
 #currently not much but we can add sound or something to this
 func take_damage(dmgTaken):
@@ -75,10 +63,18 @@ func take_damage(dmgTaken):
 	currentHealth -= dmgTaken
 	pass
 
+#If you have some sort of speed, you exert damage on other element
 func _on_body_entered(collidingNode):
-	#print("HIT!: " + str(collidingNode))
-	#if "team" in collidingNode:
-	#	print("Hit parent: " + str(collidingNode.team))
+	if chasisDmgTimer.is_stopped():
+		if "currentHealth" in collidingNode:
+			if linear_velocity.length() >= 50 or angular_velocity >= 0.2:
+				var rel_linear_speed = (collidingNode.linear_velocity - linear_velocity).length()
+				var rel_angular_speed = absf(collidingNode.angular_velocity - angular_velocity)
+
+				var effective_speed = rel_linear_speed + rel_angular_speed * .1
+				
+				collidingNode.take_damage(effective_speed)
+			
 	#elif "team" in collidingNode.get_parent():
 	#	print("Hit Child: " + str(collidingNode.get_parent().team))
 	#else:
@@ -87,5 +83,5 @@ func _on_body_entered(collidingNode):
 	pass
 
 func _on_death():
-	queue_free()
 	killed.emit()
+	queue_free()

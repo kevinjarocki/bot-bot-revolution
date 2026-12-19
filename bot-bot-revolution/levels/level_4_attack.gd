@@ -10,6 +10,7 @@ func _ready() -> void:
 			x.queue_free()
 	add_child(inst)
 	inst.position = $SpawnPoint2.position
+	inst.killed.connect(_on_complete_body_entered.bind(inst))
 	
 	playerBotInst = BotHolder.playerBot.duplicate()
 	playerBotInst.position = $SpawnPoint.position
