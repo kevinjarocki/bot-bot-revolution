@@ -50,7 +50,7 @@ autostart = true
 physics_material_override = SubResource("PhysicsMaterial_658kj")
 
 [node name="Line2D" parent="basicLine4" index="0" unique_id=499386963]
-points = PackedVector2Array(-637, 200, -1592, 148)
+points = PackedVector2Array(-639, 208, -1592, 148)
 
 [node name="basicLine21" type="StaticBody2D" parent="." index="3" unique_id=534424545]
 position = Vector2(425, 128)
@@ -74,7 +74,7 @@ script = ExtResource("2_gt7ya")
 [node name="Line2D" type="Line2D" parent="basicLine22" index="0" unique_id=507646558]
 position = Vector2(10.391296, -11.71315)
 scale = Vector2(1.0217391, 1.0597609)
-points = PackedVector2Array(-118, 439, -635.57446, 200.71806)
+points = PackedVector2Array(-118, 439, -642.42554, 212.98497)
 width = 8.0
 script = ExtResource("3_we4lp")
 jitterStrength = 1
