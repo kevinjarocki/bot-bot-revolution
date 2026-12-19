@@ -15,7 +15,6 @@
 [ext_resource type="Resource" uid="uid://i6dajctfbfh8" path="res://mechanicalParts/RefinedRevolutionCore.tres" id="9_ffjkj"]
 [ext_resource type="Resource" uid="uid://b8rom7qviplvu" path="res://mechanicalParts/PreciseRevolutionCore.tres" id="10_78otk"]
 [ext_resource type="PackedScene" uid="uid://dx7ttsbf88ies" path="res://mechanicalParts/wheel.tscn" id="10_ryris"]
-[ext_resource type="PackedScene" uid="uid://cvw875c566862" path="res://mechanicalParts/saw.tscn" id="14_ffjkj"]
 [ext_resource type="AudioStream" uid="uid://4aiswoqi3dx" path="res://audio/sounds/purchaseFail.wav" id="14_vhdxi"]
 [ext_resource type="PackedScene" uid="uid://sy4d1tqadfs3" path="res://mechanicalParts/piston.tscn" id="17_vyqg5"]
 [ext_resource type="PackedScene" uid="uid://cvw875c566862" path="res://mechanicalParts/saw.tscn" id="18_saw"]
@@ -297,7 +296,7 @@ render_target_update_mode = 4
 
 [node name="Blueprint" parent="EditingGrid/SubViewportContainer/SubViewport" unique_id=1702808960 groups=["blueprint"] instance=ExtResource("1_c5he3")]
 
-[node name="Saw" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=1376154193 instance=ExtResource("14_ffjkj")]
+[node name="Saw" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=1376154193 instance=ExtResource("18_saw")]
 position = Vector2(448, 131)
 
 [node name="Piston" parent="EditingGrid/SubViewportContainer/SubViewport/Blueprint" unique_id=925559695 instance=ExtResource("17_vyqg5")]

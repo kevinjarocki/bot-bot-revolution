@@ -8,6 +8,8 @@ var firstWall = true
 var first2DNode: Line2D
 var line2Dnode: Line2D
 
+var blueprintBlockingRect: ColorRect
+
 @onready var blueprintNode: Node2D = $EditingGrid/SubViewportContainer/SubViewport/Blueprint
 @onready var part_controls_window: PanelContainer = $PartControlsWindow
 @onready var part_controls_title: Label = $PartControlsWindow/MarginContainer/VBoxContainer/TitleBar/TitleLabel
@@ -37,6 +39,13 @@ var selected_wheel_color: Color
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
+	#Settings for the blocking element to prevent you from moving the gears/wheels etc. while drawing lines
+	blueprintBlockingRect = ColorRect.new()
+	blueprintBlockingRect.color = Color(0,0,0,0)
+	blueprintBlockingRect.mouse_filter = Control.MOUSE_FILTER_STOP
+	blueprintBlockingRect.position = $EditingGrid.position
+	blueprintBlockingRect.size = $EditingGrid.size
 	
 	#Level selection stuff
 	BotHolder.currentLevel = null
@@ -117,6 +126,7 @@ func _on_gear_selected(gear: Gear) -> void:
 	_select_gear(gear)
 
 func _on_wheel_selected(wheel: Wheel) -> void:
+	print(wallToggleBtn.button_pressed)
 	if wallToggleBtn.button_pressed or $DeleteOverlay.delete_mode:
 		return
 	_select_wheel(wheel)
@@ -304,6 +314,7 @@ func _make_chasis_line(tempPos):
 #When you toggle the walls button
 func _on_wall_button_toggled(toggled_on: bool) -> void:
 	if toggled_on:
+		add_child(blueprintBlockingRect)
 		_select_gear(null)
 		_select_wheel(null)
 		$DeleteModeButton.button_pressed = false
@@ -312,8 +323,9 @@ func _on_wall_button_toggled(toggled_on: bool) -> void:
 		$WallsTooltip.visible = true
 		wallToggleBtn.text = "Click nodes to place exterior walls for your bot"
 		
-	if !toggled_on:
 		
+	if !toggled_on:
+		remove_child(blueprintBlockingRect)
 		if line2Dnode.points.size() <= 2:
 			line2Dnode.clear_points()
 		elif line2Dnode.points[0] != line2Dnode.points[-1]:
