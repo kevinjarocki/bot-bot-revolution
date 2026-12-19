@@ -1,20 +1,52 @@
-[gd_scene format=3 uid="uid://cgmnnuut68pcl"]
+[gd_scene format=3 uid="uid://ct6mgbvk2as34"]
 
 [ext_resource type="PackedScene" uid="uid://dctlge0vtiurt" path="res://levels/BaseLevel.tscn" id="1_sjb42"]
 [ext_resource type="Script" uid="uid://ch83f76yrh0rj" path="res://levels/basic_line.gd" id="2_b3oru"]
+[ext_resource type="FontFile" uid="uid://dtg0727s5ixgw" path="res://styles/Lekton-Regular.ttf" id="2_ua5ty"]
+[ext_resource type="Script" uid="uid://dofht1tidyhw5" path="res://levels/label.gd" id="3_61w3m"]
 [ext_resource type="Script" uid="uid://vgx53pon3w8g" path="res://levels/line_2d.gd" id="3_ua5ty"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_b3oru"]
+font = ExtResource("2_ua5ty")
 
 [node name="Sandbox2" unique_id=907282274 instance=ExtResource("1_sjb42")]
 
+[node name="Label" type="Label" parent="CanvasLayer" parent_id_path=PackedInt32Array(1086882352) index="2" unique_id=1886574830]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -112.0
+offset_top = -11.5
+offset_right = 112.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Move right to get to the end"
+label_settings = SubResource("LabelSettings_b3oru")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_61w3m")
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Label" index="0" unique_id=1319178186]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[node name="TextureRect" parent="Parallax2D" parent_id_path=PackedInt32Array(204471874) index="0" unique_id=940981046]
+offset_right = 4126.0
+offset_bottom = 512.0
+
 [node name="Line2D" parent="basicLine4" parent_id_path=PackedInt32Array(699185854) index="0" unique_id=499386963]
-points = PackedVector2Array(1022, 348, -437, 270)
+points = PackedVector2Array(2184, 360, -427, 355)
 
 [node name="basicLine5" type="StaticBody2D" parent="." index="3" unique_id=1286182686]
 position = Vector2(425, 128)
 script = ExtResource("2_b3oru")
 
 [node name="Line2D" type="Line2D" parent="basicLine5" index="0" unique_id=224563263]
-points = PackedVector2Array(1019, 349, 1367, -246)
+points = PackedVector2Array(2200, 364, 2374, -226)
 width = 8.0
 script = ExtResource("3_ua5ty")
 jitterStrength = 1
@@ -27,7 +59,7 @@ position = Vector2(425, 128)
 script = ExtResource("2_b3oru")
 
 [node name="Line2D" type="Line2D" parent="basicLine6" index="0" unique_id=571195837]
-points = PackedVector2Array(-736, -886, -432, 268)
+points = PackedVector2Array(-736, -886, -427, 355)
 width = 8.0
 script = ExtResource("3_ua5ty")
 jitterStrength = 1
@@ -36,11 +68,15 @@ jitterStrength = 1
 polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
 
 [node name="SpawnPoint" parent="." index="5" unique_id=1546390933]
-position = Vector2(371, -210)
+position = Vector2(347, 126)
 
 [node name="Complete" parent="." index="6" unique_id=606329599]
 position = Vector2(1275, 383)
 
 [node name="TextureRect" parent="Complete" index="1" unique_id=477299275]
-offset_right = 64.0
-offset_bottom = 64.0
+offset_left = 1193.0
+offset_top = -4.0
+offset_right = 1257.0
+offset_bottom = 60.0
+
+[connection signal="timeout" from="CanvasLayer/Label/Timer" to="CanvasLayer/Label" method="_on_timer_timeout"]
