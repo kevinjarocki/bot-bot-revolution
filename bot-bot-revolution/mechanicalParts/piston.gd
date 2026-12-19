@@ -2,6 +2,8 @@ extends Node2D
 class_name Piston
 var pistonHead: RigidBody2D
 var dragging := false
+@export var springStiffness := 2000.0
+
 
 
 # Called when the node enters the scene tree for the first time.
@@ -16,6 +18,7 @@ func applyCrank():
 	var crank = $Gear.data.crankDistance
 	var groove = $GrooveJoint2D
 	var spring = $DampedSpringJoint2D
+	spring.stiffness = springStiffness
 	# all geometry from crank distance
 	groove.length = crank * 2
 	groove.initial_offset = crank # head rests mid slot
