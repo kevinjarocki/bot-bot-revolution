@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 BackgroundMusic="*res://mainMenu/background_music.tscn"
 BotHolder="*uid://cdfyo4l37ytdm"
 Settings="*uid://boctjcfgoi84o"
+Game="*res://game.gd"
 
 [display]
 

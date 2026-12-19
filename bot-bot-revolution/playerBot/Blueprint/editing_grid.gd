@@ -58,6 +58,8 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
 
 	if part:
 		part.position = drop_pos
+		if data.get("part_name", "") != "":
+			part.set_meta(Game.PART_META, data["part_name"])
 		blueprint.add_child(part, true)
 		if part is Gear:
 			if part.spotIsFree(part.global_position):

@@ -35,7 +35,10 @@ var selected_gear_color: Color
 var selected_wheel: Wheel
 var selected_wheel_color: Color
 
-@onready var levelNodes = [$VBoxContainer/HBoxContainer/Level1, $VBoxContainer/HBoxContainer/Level2, $VBoxContainer/HBoxContainer/Level3, $VBoxContainer/HBoxContainer/Level4, $VBoxContainer/HBoxContainer/Level5, $VBoxContainer/HBoxContainer/Level6]
+@onready var part_items: Array[Node] = $PanelContainer/VBoxContainer.find_children("*", "MenuPartItem", true, false)
+@onready var level_label: Label = $VBoxContainer/HBoxContainer/LevelLabel
+@onready var status_label: Label = $VBoxContainer/Label
+var part_refresh_queued := false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -47,10 +50,9 @@ func _ready() -> void:
 	blueprintBlockingRect.position = $EditingGrid.position
 	blueprintBlockingRect.size = $EditingGrid.size
 	
-	#Level selection stuff
-	BotHolder.currentLevel = null
-	for x in BotHolder.completedLevels:
-		levelNodes[x-1].modulate = Color.PALE_GREEN
+	#Level info
+	if Game.has_part_limits():
+		level_label.text = Game.LEVELS[BotHolder.currentLevel]["name"]
 	
 	#If Bot already made
 	if BotHolder.playerBot != null:
@@ -95,20 +97,60 @@ func _ready() -> void:
 	for child in blueprintNode.get_children():
 		_on_blueprint_child_entered(child)
 	_update_part_controls()
-	pass # Replace with function body.
+	_refresh_part_counts()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
 
+# Part name -> how many of that part are in the blueprint (including ones snapped onto other parts)
+func _count_placed_parts() -> Dictionary:
+	var counts := {}
+	_count_parts_under(blueprintNode, counts)
+	return counts
+
+func _count_parts_under(node: Node, counts: Dictionary) -> void:
+	for child in node.get_children():
+		if child.is_queued_for_deletion():
+			continue
+		var part_name: String = child.get_meta(Game.PART_META, "")
+		if part_name != "":
+			counts[part_name] = counts.get(part_name, 0) + 1
+		_count_parts_under(child, counts)
+
+# Deferred so parts that are mid-removal are already gone when counting
+func _queue_part_refresh() -> void:
+	if not part_refresh_queued:
+		part_refresh_queued = true
+		_refresh_part_counts.call_deferred()
+
+func _refresh_part_counts() -> void:
+	part_refresh_queued = false
+	var counts := _count_placed_parts()
+	for item in part_items:
+		item.update_availability(counts.get(item.part_name, 0))
+
+# Parts the bot has more of than the current level allows
+func _get_over_limit_parts() -> Array[String]:
+	var over: Array[String] = []
+	if not Game.has_part_limits():
+		return over
+	var counts := _count_placed_parts()
+	for part_name in counts:
+		if counts[part_name] > Game.get_part_limit(part_name):
+			over.append(part_name)
+	return over
+
 func _on_blueprint_child_exiting(child: Node) -> void:
+	_queue_part_refresh()
 	if child == selected_gear:
 		_select_gear(null)
 	elif child == selected_wheel:
 		_select_wheel(null)
 
 func _on_blueprint_child_entered(child: Node) -> void:
+	_queue_part_refresh()
 	if child is Gear:
 		var selection_handler := _on_gear_selected.bind(child)
 		if not child.selected.is_connected(selection_handler):
@@ -426,40 +468,26 @@ func _pack_up_bot():
 	BotHolder.playerBot = playerBotRigid
 	return true
 
-#You press top right button and now we create the bot and send it over to the next scene
+#You press top right button and now we create the bot and send it over to the selected level (or the sandbox if none)
 func _on_launch_pressed() -> void:
-	if _pack_up_bot():
-		get_tree().change_scene_to_file("res://levels/sandbox.tscn")
-	pass # Replace with function body.
+	var over_limit := _get_over_limit_parts()
+	if not over_limit.is_empty():
+		status_label.text = "Too many parts for this level: " + ", ".join(over_limit)
+		$EditingGrid/DropTarget/AudioStreamPlayer2D.play()
+		return
+	if not _pack_up_bot():
+		status_label.text = "Place walls around your bot before sending it"
+		return
+	var level_scene := Game.get_level_scene(BotHolder.currentLevel)
+	if level_scene == "":
+		level_scene = "res://levels/sandbox.tscn"
+	get_tree().change_scene_to_file(level_scene)
 
-func _on_level_1_pressed() -> void:
-	if _pack_up_bot():
-		BotHolder.currentLevel = 1
-		get_tree().change_scene_to_file("res://levels/level1.tscn")
-	pass # Replace with function body.
-
-func _on_level_2_pressed() -> void:
-	if _pack_up_bot():
-		BotHolder.currentLevel = 2
-		get_tree().change_scene_to_file("res://levels/level2.tscn")
-	pass # Replace with function body.
-
-func _on_level_3_pressed() -> void:
-	if _pack_up_bot():
-		BotHolder.currentLevel = 3
-		get_tree().change_scene_to_file("res://levels/Level3Hill.tscn")
-
-func _on_level_4_pressed() -> void:
-	if _pack_up_bot():
-		BotHolder.currentLevel = 4
-		get_tree().change_scene_to_file("res://levels/level4Attack.tscn")
-	pass # Replace with function body.
-
-func _on_level_5_pressed() -> void:
-	if _pack_up_bot():
-		BotHolder.currentLevel = 5
-		get_tree().change_scene_to_file("res://levels/level5.tscn")
-	pass # Replace with function body.
+func _on_change_level_pressed() -> void:
+	#Keep the bot for the next level. Without walls there is nothing to keep
+	if not _pack_up_bot():
+		BotHolder.playerBot = null
+	get_tree().change_scene_to_file("res://levelSelect/LevelSelect.tscn")
 
 func _on_crank_slider_value_changed(value: float) -> void:
 	if is_instance_valid(selected_gear) and selected_gear.get_parent() is Piston:

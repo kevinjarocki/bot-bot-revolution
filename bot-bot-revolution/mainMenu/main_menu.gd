@@ -33,7 +33,7 @@ func _on_btn_play_pressed() -> void:
 	var sound = sound_scene.instantiate()
 	get_tree().root.add_child(sound)
 	sound.play()
-	get_tree().change_scene_to_file("res://playerBot/Blueprint/EditorSpace.tscn")
+	get_tree().change_scene_to_file("res://levelSelect/LevelSelect.tscn")
 
 func _on_btn_quit_pressed() -> void:
 	var sound = sound_scene.instantiate()
@@ -47,4 +47,5 @@ func _on_btnsandbox_pressed() -> void:
 	var sound = sound_scene.instantiate()
 	get_tree().root.add_child(sound)
 	sound.play()
+	Game.clear_level()
 	get_tree().change_scene_to_file("res://levels/sandbox.tscn")

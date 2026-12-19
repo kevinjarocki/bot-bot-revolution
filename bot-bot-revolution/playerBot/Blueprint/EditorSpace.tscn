@@ -95,13 +95,15 @@ layout_mode = 2
 text = "Gear"
 horizontal_alignment = 1
 
-[node name="GearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/GearEntry" unique_id=224124609]
+[node name="GearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/GearEntry" node_paths=PackedStringArray("name_label") unique_id=224124609]
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 stretch = true
 script = ExtResource("3_item")
 part_scene = ExtResource("2_rtmrw")
 part_gear_data = ExtResource("5_64ljf")
+part_name = "Gear"
+name_label = NodePath("../GearLabel")
 
 [node name="SubViewport" type="SubViewport" parent="PanelContainer/VBoxContainer/GearEntry/GearItem" unique_id=224124610]
 transparent_bg = true
@@ -130,13 +132,15 @@ layout_mode = 2
 text = "Starter Rev Core"
 horizontal_alignment = 1
 
-[node name="MotorizedGearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/StarterRevCoreEntry" unique_id=224124619]
+[node name="MotorizedGearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/StarterRevCoreEntry" node_paths=PackedStringArray("name_label") unique_id=224124619]
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 stretch = true
 script = ExtResource("3_item")
 part_scene = ExtResource("2_rtmrw")
 part_gear_data = ExtResource("8_vyqg5")
+part_name = "Starter Rev Core"
+name_label = NodePath("../MotorizedGearLabel")
 
 [node name="SubViewport" type="SubViewport" parent="PanelContainer/VBoxContainer/StarterRevCoreEntry/MotorizedGearItem" unique_id=224124620]
 transparent_bg = true
@@ -166,13 +170,15 @@ layout_mode = 2
 text = "Refined Rev Core"
 horizontal_alignment = 1
 
-[node name="MotorizedGearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/RefinedRevCore" unique_id=1722389596]
+[node name="MotorizedGearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/RefinedRevCore" node_paths=PackedStringArray("name_label") unique_id=1722389596]
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 stretch = true
 script = ExtResource("3_item")
 part_scene = ExtResource("2_rtmrw")
 part_gear_data = ExtResource("9_ffjkj")
+part_name = "Refined Rev Core"
+name_label = NodePath("../MotorizedGearLabel")
 
 [node name="SubViewport" type="SubViewport" parent="PanelContainer/VBoxContainer/RefinedRevCore/MotorizedGearItem" unique_id=1066533409]
 transparent_bg = true
@@ -202,13 +208,15 @@ layout_mode = 2
 text = "Precise Rev Core"
 horizontal_alignment = 1
 
-[node name="MotorizedGearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/PreciseRevCore" unique_id=242750620]
+[node name="MotorizedGearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/PreciseRevCore" node_paths=PackedStringArray("name_label") unique_id=242750620]
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 stretch = true
 script = ExtResource("3_item")
 part_scene = ExtResource("2_rtmrw")
 part_gear_data = ExtResource("10_78otk")
+part_name = "Precise Rev Core"
+name_label = NodePath("../MotorizedGearLabel")
 
 [node name="SubViewport" type="SubViewport" parent="PanelContainer/VBoxContainer/PreciseRevCore/MotorizedGearItem" unique_id=1319823706]
 transparent_bg = true
@@ -232,7 +240,16 @@ tooth_texture = ExtResource("6_tooth")
 [node name="WheelSawRow" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=926310828]
 layout_mode = 2
 
-[node name="WheelItem" type="TextureRect" parent="PanelContainer/VBoxContainer/WheelSawRow" unique_id=926310826]
+[node name="WheelEntry" type="VBoxContainer" parent="PanelContainer/VBoxContainer/WheelSawRow" unique_id=926310829]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="WheelLabel" type="Label" parent="PanelContainer/VBoxContainer/WheelSawRow/WheelEntry" unique_id=926310830]
+layout_mode = 2
+text = "Wheel"
+horizontal_alignment = 1
+
+[node name="WheelItem" type="TextureRect" parent="PanelContainer/VBoxContainer/WheelSawRow/WheelEntry" node_paths=PackedStringArray("name_label") unique_id=926310826]
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -241,8 +258,19 @@ expand_mode = 1
 stretch_mode = 5
 script = ExtResource("3_item")
 part_scene = ExtResource("10_ryris")
+part_name = "Wheel"
+name_label = NodePath("../WheelLabel")
 
-[node name="SawItem" type="TextureRect" parent="PanelContainer/VBoxContainer/WheelSawRow" unique_id=926310827]
+[node name="SawEntry" type="VBoxContainer" parent="PanelContainer/VBoxContainer/WheelSawRow" unique_id=926310831]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SawLabel" type="Label" parent="PanelContainer/VBoxContainer/WheelSawRow/SawEntry" unique_id=926310832]
+layout_mode = 2
+text = "Saw"
+horizontal_alignment = 1
+
+[node name="SawItem" type="TextureRect" parent="PanelContainer/VBoxContainer/WheelSawRow/SawEntry" node_paths=PackedStringArray("name_label") unique_id=926310827]
 self_modulate = Color(0.534375, 0.06936848, 0.09489699, 1)
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
@@ -252,6 +280,8 @@ expand_mode = 1
 stretch_mode = 5
 script = ExtResource("3_item")
 part_scene = ExtResource("18_saw")
+part_name = "Saw"
+name_label = NodePath("../SawLabel")
 
 [node name="Control" type="Control" parent="PanelContainer/VBoxContainer" unique_id=1303148721]
 layout_mode = 2
@@ -454,33 +484,19 @@ offset_bottom = 48.0
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=594313522]
 layout_mode = 2
 
-[node name="Level1" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=66002417]
+[node name="ChangeLevelButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=66002417]
 layout_mode = 2
-text = "Level 1"
+tooltip_text = "Go back to the level select screen. Your bot is kept."
+text = "Change Level"
 
-[node name="Level2" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=959283619]
+[node name="LevelLabel" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=959283619]
 layout_mode = 2
-text = "Level 2"
-
-[node name="Level3" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=737703381]
-layout_mode = 2
-text = "Level 3"
-
-[node name="Level4" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1781040289]
-layout_mode = 2
-text = "Level 4"
-
-[node name="Level5" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1537968092]
-layout_mode = 2
-text = "Level 5"
-
-[node name="Level6" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=672349671]
-layout_mode = 2
-text = "Level 6"
+text = "Sandbox"
+label_settings = SubResource("LabelSettings_b280r")
 
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=860286033]
 layout_mode = 2
-text = "Select a level"
+text = "Build your bot, then press \"Send it\""
 
 [connection signal="toggled" from="PanelContainer/VBoxContainer/WallButton" to="." method="_on_wall_button_toggled"]
 [connection signal="pressed" from="PartControlsWindow/MarginContainer/VBoxContainer/TitleBar/CloseButton" to="." method="_on_part_controls_close_pressed"]
@@ -491,8 +507,4 @@ text = "Select a level"
 [connection signal="value_changed" from="PartControlsWindow/MarginContainer/VBoxContainer/CrankControls/CrankSlider" to="." method="_on_crank_slider_value_changed"]
 [connection signal="toggled" from="DeleteModeButton" to="." method="_on_delete_mode_button_toggled"]
 [connection signal="pressed" from="Launch" to="." method="_on_launch_pressed"]
-[connection signal="pressed" from="VBoxContainer/HBoxContainer/Level1" to="." method="_on_level_1_pressed"]
-[connection signal="pressed" from="VBoxContainer/HBoxContainer/Level2" to="." method="_on_level_2_pressed"]
-[connection signal="pressed" from="VBoxContainer/HBoxContainer/Level3" to="." method="_on_level_3_pressed"]
-[connection signal="pressed" from="VBoxContainer/HBoxContainer/Level4" to="." method="_on_level_4_pressed"]
-[connection signal="pressed" from="VBoxContainer/HBoxContainer/Level5" to="." method="_on_level_5_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/ChangeLevelButton" to="." method="_on_change_level_pressed"]
