@@ -15,7 +15,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if !$Timer.is_stopped():
 		time = timeLimit - $Timer.time_left
-		$Gate2/Label.text = str(round($Timer.time_left))
+		$Gate2/Label.text = "%.1f" % $Timer.time_left
 
 
 func _on_area_2d_body_enteredSTART(body: Node2D) -> void:
