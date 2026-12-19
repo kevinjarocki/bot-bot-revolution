@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://dctlge0vtiurt"]
 
-[ext_resource type="Script" uid="uid://igtmixsfrdl0" path="res://levels/sandbox.gd" id="1_x6cm1"]
+[ext_resource type="Script" uid="uid://igtmixsfrdl0" path="res://levels/baseLevelClass.gd" id="1_x6cm1"]
 [ext_resource type="Theme" uid="uid://na71u2kdmo3b" path="res://main_theme.tres" id="2_vt8va"]
 [ext_resource type="Script" uid="uid://b1wtxcdxdhdcv" path="res://levels/editor.gd" id="3_w37d0"]
 [ext_resource type="Texture2D" uid="uid://c35hiqvenlx0d" path="res://levels/BlueprintNoiseTexture.tres" id="4_greed"]
 [ext_resource type="Script" uid="uid://ch83f76yrh0rj" path="res://levels/basic_line.gd" id="5_2mnwc"]
 [ext_resource type="Script" uid="uid://vgx53pon3w8g" path="res://levels/line_2d.gd" id="6_j08x7"]
-[ext_resource type="Script" path="res://levels/motor_switches.gd" id="7_motorsw"]
+[ext_resource type="Script" uid="uid://dtihif2u4ha0g" path="res://levels/motor_switches.gd" id="7_motorsw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x6cm1"]
 size = Vector2(64, 64)

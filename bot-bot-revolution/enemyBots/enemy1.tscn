@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://blemg3lp1s6d0" path="res://enemyBots/enemyBotScript1.gd" id="1_fhlgw"]
 [ext_resource type="Script" uid="uid://b263y6gwqnv86" path="res://mechanicalParts/gearData.gd" id="2_fhlgw"]
 [ext_resource type="PackedScene" uid="uid://dx7ttsbf88ies" path="res://mechanicalParts/wheel.tscn" id="3_e1pdt"]
+[ext_resource type="Theme" uid="uid://na71u2kdmo3b" path="res://main_theme.tres" id="5_e1pdt"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ggvh0"]
 friction = 0.1
@@ -28,6 +29,8 @@ physics_material_override = SubResource("PhysicsMaterial_ggvh0")
 linear_velocity = Vector2(-1.8822839, 9776.536)
 angular_velocity = 1.0980234e-05
 script = ExtResource("1_fhlgw")
+bot_name = null
+maxHealth = null
 
 [node name="_CollisionPolygon2D_11" type="CollisionPolygon2D" parent="." unique_id=1590245087]
 polygon = PackedVector2Array(-122.399994, 60, 141.6, 48, 117.600006, -84, -14.399994, -84, -122.399994, 60)
@@ -68,3 +71,8 @@ isLive = true
 
 [node name="_Camera2D_13" type="Camera2D" parent="." unique_id=665032330]
 zoom = Vector2(0.5, 0.5)
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=488534459]
+offset_right = 4.0
+offset_bottom = 27.0
+theme = ExtResource("5_e1pdt")

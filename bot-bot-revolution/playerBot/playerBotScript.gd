@@ -3,7 +3,6 @@ extends BotBody
 
 func _init() -> void:
 	team = 1
-	damageMult = 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
