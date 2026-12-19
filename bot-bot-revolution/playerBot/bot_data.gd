@@ -19,10 +19,8 @@ var currentHealth: int = 10:
 		currentHealth = clampi(value, 0, maxHealth)
 		if healthBar != null:
 			healthBar.value = currentHealth
-			#healthBar.modulate
 		if currentHealth <= 0:
 			_on_death()
-
 
 var healthBar: ProgressBar
 
@@ -40,7 +38,7 @@ func _ready() -> void:
 	healthBar.theme = load("res://main_theme.tres") as Theme
 	
 	add_child(healthBar)
-	healthBar.position = Vector2(-healthBar.size.x * 0.5, _get_lowest_point().y + 40)
+	healthBar.position = Vector2(-healthBar.size.x * 0.5, _get_lowest_point().y + 20)
 	
 	chasisDmgTimer = Timer.new()
 	add_child(chasisDmgTimer)

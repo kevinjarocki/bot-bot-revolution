@@ -1,3 +1,35 @@
-[gd_scene format=3 uid="uid://dfjgfmjl46c5b"]
+[gd_scene format=3 uid="uid://c2vlhjry5wrpu"]
 
-[node name="StaticBot" type="Node2D" unique_id=266854110]
+[ext_resource type="Script" uid="uid://blemg3lp1s6d0" path="res://enemyBots/enemyBotScript1.gd" id="1_g3jmu"]
+[ext_resource type="Theme" uid="uid://na71u2kdmo3b" path="res://main_theme.tres" id="2_03tar"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_08wwu"]
+friction = 0.1
+
+[node name="_RigidBody2D_10" type="RigidBody2D" unique_id=558740699]
+position = Vector2(848.25885, 3731.6875)
+rotation = -0.87343955
+mass = 0.09864498
+physics_material_override = SubResource("PhysicsMaterial_08wwu")
+gravity_scale = 0.0
+contact_monitor = true
+max_contacts_reported = 5
+script = ExtResource("1_g3jmu")
+
+[node name="_CollisionPolygon2D_7" type="CollisionPolygon2D" parent="." unique_id=593226883]
+polygon = PackedVector2Array(-24, -28.799988, -24, 43.200012, 36, 43.200012, 36, -28.799988, -24, -28.799988)
+
+[node name="_Line2D_8" type="Line2D" parent="." unique_id=849726066]
+points = PackedVector2Array(-24, -28.799988, -24, 43.200012, 36, 43.200012, 36, -28.799988, -24, -28.799988)
+
+[node name="_ProgressBar_11" type="ProgressBar" parent="." unique_id=742785625]
+offset_left = -30.0
+offset_top = 63.200012
+offset_right = 30.0
+offset_bottom = 98.20001
+theme = ExtResource("2_03tar")
+max_value = 10000.0
+value = 10000.0
+
+[node name="_Timer_12" type="Timer" parent="." unique_id=680602387]
+one_shot = true

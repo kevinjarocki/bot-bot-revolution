@@ -20,7 +20,7 @@ gradient = SubResource("Gradient_vt8va")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
-[node name="Sandbox" type="Node2D" unique_id=907282274]
+[node name="Sandbox2" type="Node2D" unique_id=907282274]
 script = ExtResource("1_x6cm1")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1086882352]
