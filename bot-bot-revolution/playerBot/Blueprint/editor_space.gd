@@ -66,7 +66,6 @@ func _ready() -> void:
 	
 	pass # Replace with function body.
 
-
 func _draw_Bot():
 	
 	#If Bot already made
