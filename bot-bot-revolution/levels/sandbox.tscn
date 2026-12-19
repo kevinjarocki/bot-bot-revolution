@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://vgx53pon3w8g" path="res://levels/line_2d.gd" id="2_whpuv"]
 [ext_resource type="Theme" uid="uid://na71u2kdmo3b" path="res://main_theme.tres" id="4_0glgv"]
 [ext_resource type="Script" uid="uid://b1wtxcdxdhdcv" path="res://levels/editor.gd" id="5_gck8l"]
+[ext_resource type="Script" path="res://levels/motor_switches.gd" id="7_motorsw"]
 
 [node name="Sandbox" type="Node2D" unique_id=907282274]
 script = ExtResource("1_0glgv")
@@ -20,6 +21,13 @@ offset_bottom = 65.0
 theme = ExtResource("4_0glgv")
 text = "Return to Editor"
 script = ExtResource("5_gck8l")
+
+[node name="MotorSwitches" type="HBoxContainer" parent="CanvasLayer" unique_id=1086882360]
+offset_left = 8.0
+offset_top = 8.0
+theme = ExtResource("4_0glgv")
+theme_override_constants/separation = 12
+script = ExtResource("7_motorsw")
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=204471874]
 repeat_size = Vector2(512, 512)
