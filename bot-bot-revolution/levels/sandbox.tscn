@@ -175,3 +175,7 @@ polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=1546390933]
 position = Vector2(231, -119)
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1464980075]
+offset_right = 4.0
+offset_bottom = 27.0

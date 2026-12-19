@@ -18,15 +18,20 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
-	var speed = angular_velocity
+	
 	if timerNode.is_stopped():
 		for x in state.get_contact_count():
 			var contactNode = state.get_contact_collider_object(x)
 			
 			#Triggers when saw contacts Chassis
 			if ( contactNode is BotBody ) and (!contactNode.is_ancestor_of(self)):
-				contactNode.currentHealth -= damage * speed * int(radius*0.1)
-				print("Angular velocity " + str(state.angular_velocity))
+				var rotationSpeed = 0
+				if get_parent() is Gear:
+					rotationSpeed = get_parent().toothRate
+					print("ToothRate " + str(get_parent().toothRate))
+				var translationSpeed = ((contactNode.linear_velocity - linear_velocity).length())
+				contactNode.currentHealth -= abs(damage * rotationSpeed * translationSpeed * 0.03)
+				print("translationSpeed " + str(translationSpeed))
 				timerNode.start(0.1)
 		
 func _on_body_entered(contactNode):
