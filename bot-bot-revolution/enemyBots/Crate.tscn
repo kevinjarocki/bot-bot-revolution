@@ -8,12 +8,13 @@ friction = 0.1
 
 [node name="_RigidBody2D_10" type="RigidBody2D" unique_id=558740699]
 position = Vector2(-5, -48)
-mass = 0.09864498
+mass = 100.0
 physics_material_override = SubResource("PhysicsMaterial_08wwu")
-gravity_scale = 0.0
+gravity_scale = 0.2
 contact_monitor = true
 max_contacts_reported = 5
 script = ExtResource("1_n7spm")
+maxHealth = 4000
 
 [node name="_CollisionPolygon2D_7" type="CollisionPolygon2D" parent="." unique_id=593226883]
 polygon = PackedVector2Array(-70, -91, -67, 42, 78, 42, 75, -90)
