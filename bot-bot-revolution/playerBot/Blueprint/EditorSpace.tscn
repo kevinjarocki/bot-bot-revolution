@@ -57,6 +57,13 @@ corner_detail = 5
 
 [sub_resource type="Theme" id="Theme_c5he3"]
 
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_470mv"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_mj7u7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_as1oc"]
+bg_color = Color(0.22952737, 0.4038998, 0.6, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_b280r"]
 font_size = 20
 
@@ -496,23 +503,35 @@ value = 5.0
 [node name="CrankLabel" type="Label" parent="PartControlsWindow/MarginContainer/VBoxContainer/CrankControls" unique_id=1738521479]
 layout_mode = 2
 
-[node name="DeleteModeButton" type="Button" parent="." unique_id=180483402]
-layout_mode = 0
-offset_left = 875.0
-offset_top = 5.0
-offset_right = 1031.0
-offset_bottom = 63.0
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=893537607]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 676.0
+offset_top = 22.0
+offset_right = 1130.0
+offset_bottom = 62.0
+grow_horizontal = 0
+
+[node name="DeleteModeButton" type="Button" parent="HBoxContainer" unique_id=180483402]
+layout_mode = 2
 tooltip_text = "Click a blueprint part or its red X to delete it."
 toggle_mode = true
 text = "Delete Mode"
 
-[node name="Launch" type="Button" parent="." unique_id=812370798]
-layout_mode = 0
-offset_left = 1043.0
-offset_top = 5.0
-offset_right = 1151.0
-offset_bottom = 63.0
-text = "Send it"
+[node name="VSeparator" type="VSeparator" parent="HBoxContainer" unique_id=1382572986]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxLine_470mv")
+
+[node name="Launch" type="Button" parent="HBoxContainer" unique_id=812370798]
+material = SubResource("CanvasItemMaterial_mj7u7")
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme = ExtResource("1_n367u")
+theme_override_styles/normal = SubResource("StyleBoxFlat_as1oc")
+text = "Start Level"
 
 [node name="WallsTooltip" type="Label" parent="." unique_id=528221465]
 visible = false
@@ -564,6 +583,6 @@ offset = Vector2(0, -139)
 [connection signal="value_changed" from="PartControlsWindow/MarginContainer/VBoxContainer/WheelControls/RadiusSlider" to="." method="_on_wheel_radius_slider_value_changed"]
 [connection signal="value_changed" from="PartControlsWindow/MarginContainer/VBoxContainer/RotationControls/RotationSlider" to="." method="_on_rotation_slider_value_changed"]
 [connection signal="value_changed" from="PartControlsWindow/MarginContainer/VBoxContainer/CrankControls/CrankSlider" to="." method="_on_crank_slider_value_changed"]
-[connection signal="toggled" from="DeleteModeButton" to="." method="_on_delete_mode_button_toggled"]
-[connection signal="pressed" from="Launch" to="." method="_on_launch_pressed"]
+[connection signal="toggled" from="HBoxContainer/DeleteModeButton" to="." method="_on_delete_mode_button_toggled"]
+[connection signal="pressed" from="HBoxContainer/Launch" to="." method="_on_launch_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/ChangeLevelButton" to="." method="_on_change_level_pressed"]

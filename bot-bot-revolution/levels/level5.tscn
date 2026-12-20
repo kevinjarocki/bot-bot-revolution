@@ -18,14 +18,14 @@ theme = ExtResource("3_0dsjn")
 text = "Destroyed: "
 
 [node name="Line2D" parent="basicLine4" parent_id_path=PackedInt32Array(699185854) index="0" unique_id=499386963]
-points = PackedVector2Array(897, 582, -2002, 582)
+points = PackedVector2Array(897, 582, -1196, 446, -2002, 582)
 
 [node name="basicLine5" type="StaticBody2D" parent="." index="3" unique_id=70131948]
 position = Vector2(425, 128)
 script = ExtResource("4_ldkys")
 
 [node name="Line2D" type="Line2D" parent="basicLine5" index="0" unique_id=1026496871]
-points = PackedVector2Array(1390, 382, 892, 583)
+points = PackedVector2Array(1396, 424, 1248, 486, 1075, 544, 892, 583)
 width = 8.0
 script = ExtResource("5_dm5g0")
 jitterStrength = 1
@@ -38,7 +38,7 @@ position = Vector2(425, 128)
 script = ExtResource("4_ldkys")
 
 [node name="Line2D" type="Line2D" parent="basicLine7" index="0" unique_id=442380552]
-points = PackedVector2Array(1390, 382, 1731, 620)
+points = PackedVector2Array(1401, 424, 1502, 436, 1612, 499, 1731, 620)
 width = 8.0
 script = ExtResource("5_dm5g0")
 jitterStrength = 1
@@ -51,7 +51,7 @@ position = Vector2(425, 128)
 script = ExtResource("4_ldkys")
 
 [node name="Line2D" type="Line2D" parent="basicLine8" index="0" unique_id=846634222]
-points = PackedVector2Array(1311, 801, 2505, 1022)
+points = PackedVector2Array(1321, 836, 1494, 830, 1768, 846, 1962, 915, 2154, 973, 2312, 1001, 2530, 988)
 width = 8.0
 script = ExtResource("5_dm5g0")
 jitterStrength = 1
@@ -64,7 +64,7 @@ position = Vector2(425, 128)
 script = ExtResource("4_ldkys")
 
 [node name="Line2D" type="Line2D" parent="basicLine9" index="0" unique_id=555915228]
-points = PackedVector2Array(2312, 1324, 4669, 346)
+points = PackedVector2Array(2557, 1177, 2864, 1068, 3220, 999, 3621, 785, 3827, 744, 4098, 591, 4328, 546, 4486.279, 453.1676, 4669, 346)
 width = 8.0
 script = ExtResource("5_dm5g0")
 jitterStrength = 1
@@ -77,7 +77,7 @@ position = Vector2(425, 128)
 script = ExtResource("4_ldkys")
 
 [node name="Line2D" type="Line2D" parent="basicLine13" index="0" unique_id=834988082]
-points = PackedVector2Array(3746, 1762, 8024, -1112)
+points = PackedVector2Array(3746, 1762, 4286, 1371, 4609, 1198, 4867, 1003, 5076, 896, 5993, 285, 6037, -9, 5998, -287, 8024, -1112)
 width = 8.0
 script = ExtResource("5_dm5g0")
 jitterStrength = 1
@@ -90,7 +90,7 @@ position = Vector2(425, 128)
 script = ExtResource("4_ldkys")
 
 [node name="Line2D" type="Line2D" parent="basicLine14" index="0" unique_id=1572660259]
-points = PackedVector2Array(3746, 1762, 3373, 885)
+points = PackedVector2Array(3746, 1762, 3237, 1613, 2837, 1563, 2495, 1469, 2331, 1376)
 width = 8.0
 script = ExtResource("5_dm5g0")
 jitterStrength = 1
@@ -103,7 +103,7 @@ position = Vector2(425, 128)
 script = ExtResource("4_ldkys")
 
 [node name="Line2D" type="Line2D" parent="basicLine10" index="0" unique_id=1521723679]
-points = PackedVector2Array(2338, 1397, 2202, 968)
+points = PackedVector2Array(2349, 1389, 2292, 1340, 2249, 1301, 2120, 1251, 1912, 1212, 1689, 1212)
 width = 8.0
 script = ExtResource("5_dm5g0")
 jitterStrength = 1
@@ -142,7 +142,7 @@ position = Vector2(425, 128)
 script = ExtResource("4_ldkys")
 
 [node name="Line2D" type="Line2D" parent="basicLine12" index="0" unique_id=27688524]
-points = PackedVector2Array(-1078, 1210, -1455, 1009)
+points = PackedVector2Array(-1078, 1210, -1241, 1183, -1382, 1095, -1432, 962)
 width = 8.0
 script = ExtResource("5_dm5g0")
 jitterStrength = 1
