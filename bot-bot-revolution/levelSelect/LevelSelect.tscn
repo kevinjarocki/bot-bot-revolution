@@ -2,8 +2,22 @@
 
 [ext_resource type="Theme" uid="uid://na71u2kdmo3b" path="res://main_theme.tres" id="1_theme"]
 [ext_resource type="Script" uid="uid://bd3j8pb1q5miw" path="res://levelSelect/level_select.gd" id="2_script"]
+[ext_resource type="FontFile" uid="uid://dtg0727s5ixgw" path="res://styles/Lekton-Regular.ttf" id="3_wp80m"]
+
+[sub_resource type="Gradient" id="Gradient_tjrlb"]
+offsets = PackedFloat32Array(0, 0.4511628)
+colors = PackedColorArray(0.8557075, 0.9575537, 1, 1, 0.037804425, 0.5392803, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_4tboo"]
+frequency = 0.0476
+fractal_gain = 1.215
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_k2vh7"]
+noise = SubResource("FastNoiseLite_4tboo")
+color_ramp = SubResource("Gradient_tjrlb")
 
 [sub_resource type="LabelSettings" id="LabelSettings_title"]
+font = ExtResource("3_wp80m")
 font_size = 40
 outline_size = 5
 outline_color = Color(0, 0, 0, 1)
@@ -18,15 +32,17 @@ grow_vertical = 2
 theme = ExtResource("1_theme")
 script = ExtResource("2_script")
 
-[node name="Background" type="ColorRect" parent="." unique_id=2113762706]
+[node name="Background2" type="TextureRect" parent="." unique_id=1548763559]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
 mouse_filter = 2
-color = Color(0.1794, 0.21298333, 0.26, 1)
+texture = SubResource("NoiseTexture2D_k2vh7")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=737456428]
 layout_mode = 1
@@ -57,6 +73,7 @@ theme_override_constants/v_separation = 12
 columns = 3
 
 [node name="BackButton" type="Button" parent="VBoxContainer" unique_id=19657922]
+custom_minimum_size = Vector2(80, 35)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Back"
