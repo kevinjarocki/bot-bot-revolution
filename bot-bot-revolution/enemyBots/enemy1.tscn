@@ -22,10 +22,7 @@ isMotorized = true
 metadata/_custom_type_script = "uid://b263y6gwqnv86"
 
 [node name="_RigidBody2D_14" type="RigidBody2D" unique_id=269101249]
-scale = Vector2(0.99999994, 0.99999994)
 physics_material_override = SubResource("PhysicsMaterial_ggvh0")
-linear_velocity = Vector2(-1.8822839, 9776.536)
-angular_velocity = 1.0980234e-05
 script = ExtResource("1_fhlgw")
 
 [node name="_CollisionPolygon2D_11" type="CollisionPolygon2D" parent="." unique_id=1590245087]

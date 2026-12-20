@@ -67,6 +67,9 @@ text = "Back to Main Menu"
 [node name="_RigidBody2D_309" parent="." unique_id=596955612 instance=ExtResource("3_k6eke")]
 position = Vector2(230, 489)
 
+[node name="Wheel" parent="_RigidBody2D_309/Gear2" parent_id_path=PackedInt32Array(596955612, 52444002) index="8" unique_id=1921837718]
+position = Vector2(-148, 67)
+
 [node name="_RigidBody2D_126" parent="." unique_id=674760259 instance=ExtResource("4_jnnbf")]
 position = Vector2(161, 246)
 
@@ -77,3 +80,5 @@ position = Vector2(836.99963, 442.99997)
 position = Vector2(832.9999, 193)
 
 [connection signal="pressed" from="btnBack" to="." method="_on_btn_back_pressed"]
+
+[editable path="_RigidBody2D_309"]
