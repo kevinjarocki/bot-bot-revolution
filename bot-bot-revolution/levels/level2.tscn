@@ -23,7 +23,9 @@ offset_top = 7.0
 offset_right = 152.0
 offset_bottom = 170.0
 grow_horizontal = 2
-text = "Now learn to climb. Like riding your bike, lower, slower gearing helps with torque"
+text = "Now learn to climb. 
+Like riding your bike, 
+lower, slower gearing helps with torque"
 label_settings = SubResource("LabelSettings_76ugp")
 horizontal_alignment = 1
 autowrap_mode = 2

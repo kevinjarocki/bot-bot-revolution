@@ -58,6 +58,17 @@ corner_detail = 5
 
 [sub_resource type="Theme" id="Theme_c5he3"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7rb4a"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.29301494, 0.58473504, 0.76862746, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_470mv"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_mj7u7"]
@@ -498,6 +509,7 @@ text = "Direction: Clockwise"
 [node name="ReverseMotorButton" type="Button" parent="PartControlsWindow/MarginContainer/VBoxContainer/MotorControls" unique_id=919402558]
 layout_mode = 2
 tooltip_text = "Reverse the selected motor's spin direction."
+theme_override_styles/normal = SubResource("StyleBoxFlat_7rb4a")
 text = "Reverse Direction"
 
 [node name="WheelControls" type="VBoxContainer" parent="PartControlsWindow/MarginContainer/VBoxContainer" unique_id=513667280]
@@ -542,6 +554,20 @@ value = 5.0
 [node name="CrankLabel" type="Label" parent="PartControlsWindow/MarginContainer/VBoxContainer/CrankControls" unique_id=1738521479]
 layout_mode = 2
 
+[node name="PivotControls" type="HBoxContainer" parent="PartControlsWindow/MarginContainer/VBoxContainer" unique_id=125241270]
+visible = false
+layout_mode = 2
+
+[node name="PivotSlider" type="HSlider" parent="PartControlsWindow/MarginContainer/VBoxContainer/PivotControls" unique_id=1868157785]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 15.0
+max_value = 240.0
+value = 60.0
+
+[node name="PivotLabel" type="Label" parent="PartControlsWindow/MarginContainer/VBoxContainer/PivotControls" unique_id=391222386]
+layout_mode = 2
+
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=893537607]
 layout_mode = 1
 anchors_preset = 1
@@ -555,7 +581,7 @@ grow_horizontal = 0
 
 [node name="DeleteModeButton" type="Button" parent="HBoxContainer" unique_id=180483402]
 layout_mode = 2
-tooltip_text = "Click a blueprint part or its red X to delete it."
+tooltip_text = "Click parts (x)  to delete"
 toggle_mode = true
 text = "Delete Mode"
 
@@ -596,7 +622,7 @@ layout_mode = 2
 
 [node name="ChangeLevelButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=66002417]
 layout_mode = 2
-tooltip_text = "Go back to the level select screen. Your bot is kept."
+tooltip_text = "Return to level select"
 text = "Change Level"
 
 [node name="LevelLabel" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=959283619]
@@ -606,8 +632,11 @@ label_settings = SubResource("LabelSettings_b280r")
 
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=860286033]
 layout_mode = 2
-text = "Build your bot, then press \"Send it\""
-autowrap_mode = 3
+text = "Heres where you create your Bots
+Power with a motor
+Use gears to move that motion around
+Paint a chassis/frame around your bot 
+Make sure your axles are inside the chassis"
 
 [node name="Brush" type="Sprite2D" parent="." unique_id=1367566328]
 visible = false
@@ -623,6 +652,7 @@ offset = Vector2(0, -139)
 [connection signal="value_changed" from="PartControlsWindow/MarginContainer/VBoxContainer/WheelControls/RadiusSlider" to="." method="_on_wheel_radius_slider_value_changed"]
 [connection signal="value_changed" from="PartControlsWindow/MarginContainer/VBoxContainer/RotationControls/RotationSlider" to="." method="_on_rotation_slider_value_changed"]
 [connection signal="value_changed" from="PartControlsWindow/MarginContainer/VBoxContainer/CrankControls/CrankSlider" to="." method="_on_crank_slider_value_changed"]
+[connection signal="value_changed" from="PartControlsWindow/MarginContainer/VBoxContainer/PivotControls/PivotSlider" to="." method="_on_pivot_slider_value_changed"]
 [connection signal="toggled" from="HBoxContainer/DeleteModeButton" to="." method="_on_delete_mode_button_toggled"]
 [connection signal="pressed" from="HBoxContainer/Launch" to="." method="_on_launch_pressed"]
 [connection signal="pressed" from="VBoxContainer/HBoxContainer/ChangeLevelButton" to="." method="_on_change_level_pressed"]

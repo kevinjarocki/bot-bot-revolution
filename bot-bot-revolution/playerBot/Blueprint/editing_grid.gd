@@ -14,6 +14,7 @@ const PLACEMENT_SOUNDS := [
 @onready var viewport: SubViewport = $"../SubViewportContainer/SubViewport"
 @onready var blueprint: Node2D = $"../SubViewportContainer/SubViewport/Blueprint"
 @onready var placement_sound: AudioStreamPlayer = $PlacementSound
+@export var gearSearchSteps := 12 # how many grid dots out to look for a free spot
 
 
 func _notification(what: int) -> void:
@@ -63,14 +64,33 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
 			part.set_meta(Game.PART_META, data["part_name"])
 		blueprint.add_child(part, true)
 		if part is Gear:
-			if part.spotIsFree(part.global_position):
+			var freeSpot = findFreeSpot(part, part.global_position)
+			if freeSpot == null: # nothing free nearby
+				$AudioStreamPlayer2D.play()
+				part.queue_free()
+			else:
+				part.global_position = freeSpot
 				placement_sound.play()
 				part.snapAfterSpawn()
 				placement_sound.stream = PLACEMENT_SOUNDS.pick_random()
-			else:
-				$AudioStreamPlayer2D.play()
-				part.queue_free()
 		elif part is Wheel:
 			part.boltAfterSpawn()
 		
-		
+func findFreeSpot(gear: Gear, startSpot: Vector2):
+	if gear.spotIsFree(startSpot):
+		return startSpot
+	var blueprintArea := Rect2(Vector2.ZERO, Vector2(viewport.size))
+	var bestSpot = null
+	var bestDistance := INF
+	for x in range(-gearSearchSteps, gearSearchSteps + 1):
+		for y in range(-gearSearchSteps, gearSearchSteps + 1):
+			var spot := startSpot + Vector2(x, y) * Settings.SNAP_SIZE
+			var distance := startSpot.distance_to(spot)
+			if distance >= bestDistance: # already have a closer one skip the physics check
+				continue
+			if not blueprintArea.has_point(spot): # off the blueprint
+				continue
+			if gear.spotIsFree(spot):
+				bestSpot = spot
+				bestDistance = distance
+	return bestSpot
