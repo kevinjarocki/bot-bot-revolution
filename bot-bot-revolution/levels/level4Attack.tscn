@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dctlge0vtiurt" path="res://levels/BaseLevel.tscn" id="1_bmoeb"]
 [ext_resource type="Script" uid="uid://chmb5wful3ggp" path="res://levels/level_4_attack.gd" id="2_axoqb"]
+[ext_resource type="PackedScene" uid="uid://c88pievm8sj7j" path="res://enemyBots/PlowAndShred.tscn" id="3_6tsbg"]
 [ext_resource type="FontFile" uid="uid://dtg0727s5ixgw" path="res://styles/Lekton-Regular.ttf" id="3_r3y3s"]
 [ext_resource type="Script" uid="uid://dofht1tidyhw5" path="res://levels/label.gd" id="4_ee2ck"]
 
@@ -13,6 +14,7 @@ outline_color = Color(0.124543816, 0.12812501, 0.12653944, 1)
 
 [node name="Sandbox2" unique_id=907282274 instance=ExtResource("1_bmoeb")]
 script = ExtResource("2_axoqb")
+enemyScene = ExtResource("3_6tsbg")
 
 [node name="Label" type="Label" parent="CanvasLayer" parent_id_path=PackedInt32Array(1086882352) index="3" unique_id=1125723321]
 custom_minimum_size = Vector2(300, 300)
@@ -42,10 +44,10 @@ position = Vector2(0, 0)
 points = PackedVector2Array(1250.9442, -1148.4286, 1368.4949, -762.8393, 1339.3501, -255.91074, 1205.2839, -53.67859, 867.2042, -40.196472, 806, -64, 743.82446, -50.982178, 265.84952, -61.767883, 163, -78, 56.978394, -61.767883, -313.16074, -83.339294, -374, -92, -434.59744, -83.339294, -885.37054, -48.285767, -1008.75024, -299.0536, -1034.9806, -797.8929, -989.3203, -1097.1964)
 
 [node name="SpawnPoint" parent="." index="3" unique_id=1546390933]
-position = Vector2(-632, -188)
+position = Vector2(-649, -236)
 
 [node name="SpawnPoint2" type="Marker2D" parent="." index="4" unique_id=1188585277]
-position = Vector2(946, -158)
+position = Vector2(948, -218)
 
 [node name="Complete" parent="." index="5" unique_id=606329599]
 position = Vector2(2209, 614)
