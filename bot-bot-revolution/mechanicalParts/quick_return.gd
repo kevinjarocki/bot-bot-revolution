@@ -5,8 +5,7 @@ class_name QuickReturn
 
 @export var pivotRatio := 2.0
 @export var armRatio := 3.4
-@export var twistStiffness := 720000.0
-@export var twistDamping := 10000.0
+@export var armSnap := 100.0 # how hard the arm chases the crank. over 150 can explode
 
 var armLength := 0.0
 var dragging = false
@@ -52,7 +51,16 @@ func twistArm(target: float, targetSpin: float) -> void:
 	var spinError = targetSpin - arm.angular_velocity
 	if chassis is RigidBody2D:
 		spinError += chassis.angular_velocity
-	var twist = wrapf(target - arm.global_rotation, -PI, PI) * twistStiffness + spinError * twistDamping
+	# arm and chassis twist against each other so use their shared inertia
+	var invSum = PhysicsServer2D.body_get_direct_state(arm.get_rid()).inverse_inertia
+	if chassis is RigidBody2D:
+		invSum += PhysicsServer2D.body_get_direct_state(chassis.get_rid()).inverse_inertia
+	var armInertia = 0.0
+	if invSum > 0.0:
+		armInertia = 1.0 / invSum
+	var angleError = wrapf(target - arm.global_rotation, -PI, PI)
+	# spring and damper scaled by inertia so arm mass and length cant make it explode
+	var twist = (angleError * armSnap * armSnap + spinError * 2.0 * armSnap) * armInertia
 	arm.apply_torque(twist)
 	if chassis is RigidBody2D:
 		chassis.apply_torque(-twist)
@@ -62,7 +70,6 @@ func _draw() -> void:
 
 func applyCrank():
 	var crank = $Gear.data.crankDistance
-	$Arm.position = Vector2(0,crank*pivotRatio)
 	armLength = crank * pivotRatio * armRatio
 	
 	if arm.freeze:

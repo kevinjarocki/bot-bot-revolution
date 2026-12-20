@@ -31,6 +31,8 @@ var chasisDmgTime: float = 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	#allow pass through of your own parts. Remove this here if we dont like it
+	ignoreOwnParts()
 	
 	healthBar = ProgressBar.new()
 	healthBar.size = Vector2(_get_chassis_width(), 30)
@@ -141,3 +143,11 @@ func _get_Canvas() -> Node:
 					return i
 	
 	return null
+# my own parts pass through each other like they sit on different layers
+func ignoreOwnParts() -> void:
+	var myBodies = find_children("*", "PhysicsBody2D", true, false)
+	myBodies.append(self)
+	for body in myBodies:
+		for other in myBodies:
+			if body != other:
+				body.add_collision_exception_with(other)

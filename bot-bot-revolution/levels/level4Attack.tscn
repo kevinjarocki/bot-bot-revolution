@@ -2,59 +2,51 @@
 
 [ext_resource type="PackedScene" uid="uid://dctlge0vtiurt" path="res://levels/BaseLevel.tscn" id="1_bmoeb"]
 [ext_resource type="Script" uid="uid://chmb5wful3ggp" path="res://levels/level_4_attack.gd" id="2_axoqb"]
-[ext_resource type="Script" uid="uid://ch83f76yrh0rj" path="res://levels/basic_line.gd" id="3_6tsbg"]
-[ext_resource type="Script" uid="uid://vgx53pon3w8g" path="res://levels/line_2d.gd" id="4_r3y3s"]
+[ext_resource type="FontFile" uid="uid://dtg0727s5ixgw" path="res://styles/Lekton-Regular.ttf" id="3_r3y3s"]
+[ext_resource type="Script" uid="uid://dofht1tidyhw5" path="res://levels/label.gd" id="4_ee2ck"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1fjn1"]
+font = ExtResource("3_r3y3s")
+font_size = 30
+outline_size = 2
+outline_color = Color(0.124543816, 0.12812501, 0.12653944, 1)
 
 [node name="Sandbox2" unique_id=907282274 instance=ExtResource("1_bmoeb")]
 script = ExtResource("2_axoqb")
 
+[node name="Label" type="Label" parent="CanvasLayer" parent_id_path=PackedInt32Array(1086882352) index="3" unique_id=1125723321]
+custom_minimum_size = Vector2(300, 300)
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -210.0
+offset_right = 210.0
+offset_bottom = -1744.0
+grow_horizontal = 2
+text = "Kill or be Killed"
+label_settings = SubResource("LabelSettings_1fjn1")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+script = ExtResource("4_ee2ck")
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Label" index="0" unique_id=374168929]
+wait_time = 7.0
+one_shot = true
+autostart = true
+
 [node name="Line2D" parent="basicLine4" parent_id_path=PackedInt32Array(699185854) index="0" unique_id=499386963]
-points = PackedVector2Array(-54, 197, -890, 332)
+position = Vector2(1.3497314, 118.90729)
+scale = Vector2(1.0293428, 0.37086093)
+points = PackedVector2Array(1250.9442, -1148.4286, 1368.4949, -762.8393, 1339.3501, -255.91074, 1205.2839, -53.67859, 867.2042, -40.196472, 807.9431, -88.73218, 743.82446, -50.982178, 265.84952, -61.767883, 160.92819, -137.26788, 56.978394, -61.767883, -313.16074, -83.339294, -372.42184, -107.60718, -434.59744, -83.339294, -885.37054, -48.285767, -1008.75024, -299.0536, -1034.9806, -797.8929, -989.3203, -1097.1964)
 
-[node name="basicLine7" type="StaticBody2D" parent="." index="3" unique_id=45336406]
-position = Vector2(425, 128)
-script = ExtResource("3_6tsbg")
+[node name="SpawnPoint" parent="." index="3" unique_id=1546390933]
+position = Vector2(-134, 105)
 
-[node name="Line2D" type="Line2D" parent="basicLine7" index="0" unique_id=236433598]
-points = PackedVector2Array(-917, -704, -890, 332)
-width = 8.0
-script = ExtResource("4_r3y3s")
-jitterStrength = 1
+[node name="SpawnPoint2" type="Marker2D" parent="." index="4" unique_id=1188585277]
+position = Vector2(1116, 123)
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine7" index="1" unique_id=1663043808]
-polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+[node name="Complete" parent="." index="5" unique_id=606329599]
+position = Vector2(2209, 614)
 
-[node name="basicLine5" type="StaticBody2D" parent="." index="4" unique_id=512081530]
-position = Vector2(425, 128)
-script = ExtResource("3_6tsbg")
-
-[node name="Line2D" type="Line2D" parent="basicLine5" index="0" unique_id=1010368753]
-points = PackedVector2Array(-54, 197, 1096, 304)
-width = 8.0
-script = ExtResource("4_r3y3s")
-jitterStrength = 1
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine5" index="1" unique_id=1533039747]
-polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
-
-[node name="basicLine6" type="StaticBody2D" parent="." index="5" unique_id=181855902]
-position = Vector2(425, 128)
-script = ExtResource("3_6tsbg")
-
-[node name="Line2D" type="Line2D" parent="basicLine6" index="0" unique_id=796222435]
-points = PackedVector2Array(1102, -659, 1096, 304)
-width = 8.0
-script = ExtResource("4_r3y3s")
-jitterStrength = 1
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine6" index="1" unique_id=1234703367]
-polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
-
-[node name="SpawnPoint" parent="." index="6" unique_id=1546390933]
-position = Vector2(21, -121)
-
-[node name="SpawnPoint2" type="Marker2D" parent="." index="7" unique_id=1188585277]
-position = Vector2(970, -39)
-
-[node name="Complete" parent="." index="8" unique_id=606329599]
-position = Vector2(2791, 695)
+[connection signal="timeout" from="CanvasLayer/Label/Timer" to="CanvasLayer/Label" method="_on_timer_timeout"]

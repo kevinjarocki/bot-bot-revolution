@@ -15,13 +15,13 @@ outline_color = Color(0.124543816, 0.12812501, 0.12653944, 1)
 [node name="Sandbox3" unique_id=907282274 instance=ExtResource("1_gejl2")]
 
 [node name="Label" type="Label" parent="CanvasLayer" parent_id_path=PackedInt32Array(1086882352) index="3" unique_id=2057677405]
-custom_minimum_size = Vector2(300, 500)
+custom_minimum_size = Vector2(300, 300)
 anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -210.0
 offset_right = 210.0
-offset_bottom = 31.0
+offset_bottom = -1744.0
 grow_horizontal = 2
 text = "Use the motor switches at the top of the screen to turn motors on and off"
 label_settings = SubResource("LabelSettings_07gta")

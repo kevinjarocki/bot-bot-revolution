@@ -1,9 +1,38 @@
 [gd_scene format=3 uid="uid://cl0t7j0a8i5xj"]
 
 [ext_resource type="PackedScene" uid="uid://dctlge0vtiurt" path="res://levels/BaseLevel.tscn" id="1_bv0bo"]
+[ext_resource type="FontFile" uid="uid://dtg0727s5ixgw" path="res://styles/Lekton-Regular.ttf" id="2_dnh2n"]
+[ext_resource type="Script" uid="uid://dofht1tidyhw5" path="res://levels/label.gd" id="3_d0ow1"]
 [ext_resource type="PackedScene" uid="uid://duscy3b8e778o" path="res://enemyBots/Crate.tscn" id="8_e3n85"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_vx2v3"]
+font = ExtResource("2_dnh2n")
+font_size = 30
+outline_size = 2
+outline_color = Color(0.124543816, 0.12812501, 0.12653944, 1)
+
 [node name="Sandbox3" unique_id=907282274 instance=ExtResource("1_bv0bo")]
+
+[node name="Label" type="Label" parent="CanvasLayer" parent_id_path=PackedInt32Array(1086882352) index="3" unique_id=1594660755]
+custom_minimum_size = Vector2(300, 300)
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -210.0
+offset_right = 210.0
+offset_bottom = -1744.0
+grow_horizontal = 2
+text = "Bash the Crate"
+label_settings = SubResource("LabelSettings_vx2v3")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+script = ExtResource("3_d0ow1")
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Label" index="0" unique_id=1801499025]
+wait_time = 7.0
+one_shot = true
+autostart = true
 
 [node name="Line2D" parent="basicLine4" parent_id_path=PackedInt32Array(699185854) index="0" unique_id=499386963]
 points = PackedVector2Array(-810, -221, -719, 59, 341, 52, 1499, 71, 1584, -306)
@@ -16,3 +45,5 @@ position = Vector2(632, 117)
 rotation = -0.027540445
 mass = 1000.0
 bot_name = "crate"
+
+[connection signal="timeout" from="CanvasLayer/Label/Timer" to="CanvasLayer/Label" method="_on_timer_timeout"]

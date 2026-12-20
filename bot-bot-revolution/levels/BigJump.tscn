@@ -1,8 +1,37 @@
 [gd_scene format=3 uid="uid://bgmsvbcxngiy5"]
 
 [ext_resource type="PackedScene" uid="uid://dctlge0vtiurt" path="res://levels/BaseLevel.tscn" id="1_byohs"]
+[ext_resource type="FontFile" uid="uid://dtg0727s5ixgw" path="res://styles/Lekton-Regular.ttf" id="2_a4cug"]
+[ext_resource type="Script" uid="uid://dofht1tidyhw5" path="res://levels/label.gd" id="3_kto6x"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_3p6s5"]
+font = ExtResource("2_a4cug")
+font_size = 30
+outline_size = 2
+outline_color = Color(0.124543816, 0.12812501, 0.12653944, 1)
 
 [node name="Sandbox2" unique_id=907282274 instance=ExtResource("1_byohs")]
+
+[node name="Label" type="Label" parent="CanvasLayer" parent_id_path=PackedInt32Array(1086882352) index="3" unique_id=1385884267]
+custom_minimum_size = Vector2(300, 300)
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -210.0
+offset_right = 210.0
+offset_bottom = -1744.0
+grow_horizontal = 2
+text = "Full Send. Trust Me"
+label_settings = SubResource("LabelSettings_3p6s5")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+script = ExtResource("3_kto6x")
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Label" index="0" unique_id=886161274]
+wait_time = 7.0
+one_shot = true
+autostart = true
 
 [node name="basicLine4" parent="." index="2" unique_id=699185854]
 scale = Vector2(4, 4)
@@ -15,3 +44,5 @@ position = Vector2(-3056, -121)
 
 [node name="Complete" parent="." index="4" unique_id=606329599]
 position = Vector2(10616, 4755)
+
+[connection signal="timeout" from="CanvasLayer/Label/Timer" to="CanvasLayer/Label" method="_on_timer_timeout"]
