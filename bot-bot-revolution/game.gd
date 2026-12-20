@@ -85,9 +85,9 @@ const LEVEL_8_PARTS := {
 
 const LEVELS := {
 	1: {"name": "Level 1 - Move", "scene": "res://levels/level1.tscn", "parts": LEVEL_1_PARTS, "help": "Drag a motor from the left into the blueprint, the motor can accept a wheel; or drag in some more gears to mesh with the motor. Drag wheels onto gears and then enclose at least the axle of every gear in a chassis body by painting it's outer walls."},
-	2: {"name": "Level 2 - Climb", "scene": "res://levels/level2.tscn", "parts": LEVEL_2_PARTS, "help": "Helpful tip for this one: A small motor with a large gear wheel leads to a slow but powerful car; a large motor with a small gear wheel leads to a weak but fast car"},
+	2: {"name": "Level 2 - Climb", "scene": "res://levels/level2.tscn", "parts": LEVEL_2_PARTS, "help": "A small motor is slow but powerful; a large motor is fast but weak. Try changing the teeth counts."},
 	3: {"name": "Level 3 - Race", "scene": "res://levels/Level3Hill.tscn", "parts": LEVEL_3_PARTS, "help": ""},
-	4: {"name": "Level 4 - Steer", "scene": "res://levels/ObstacleCourse.tscn", "parts": LEVEL_4_PARTS, "help": "Incase you missed it, in game motors can be activated and deactivated in the top left of the screen. Try flipping the direction of one motor."},
+	4: {"name": "Level 4 - Steer", "scene": "res://levels/ObstacleCourse.tscn", "parts": LEVEL_4_PARTS, "help": "In case you missed it, in game motors can be activated and deactivated in the top left of the screen. Try flipping the direction of one motor."},
 	5: {"name": "Level 5 - Destroy", "scene": "res://levels/crateLvl.tscn", "parts": LEVEL_5_PARTS, "help": ""},
 	6: {"name": "Level 6 - Battle", "scene": "res://levels/level4Attack.tscn", "parts": LEVEL_6_PARTS, "help": ""},
 	7: {"name": "Level 7 - Hunt", "scene": "res://levels/level5.tscn", "parts": LEVEL_7_PARTS, "help": ""},

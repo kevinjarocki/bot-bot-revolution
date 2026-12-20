@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://b6iat3vkbr5og"]
+
+[ext_resource type="Theme" uid="uid://na71u2kdmo3b" path="res://main_theme.tres" id="1_gs473"]
+[ext_resource type="Script" uid="uid://donvue5mdkawf" path="res://Examples/Example.gd" id="2_mr6ap"]
+[ext_resource type="VideoStream" uid="uid://dl5vgaxfxlv8f" path="res://Examples/clip1_0S1LCehT.ogv" id="3_p04ja"]
+
+[sub_resource type="Gradient" id="Gradient_tjrlb"]
+offsets = PackedFloat32Array(0, 0.4511628)
+colors = PackedColorArray(0.8557075, 0.9575537, 1, 1, 0.037804425, 0.5392803, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_4tboo"]
+frequency = 0.0476
+fractal_gain = 1.215
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_osowc"]
+noise = SubResource("FastNoiseLite_4tboo")
+color_ramp = SubResource("Gradient_tjrlb")
+
+[sub_resource type="LabelSettings" id="LabelSettings_470mv"]
+font_size = 32
+outline_size = 11
+outline_color = Color(0, 0, 0, 1)
+
+[node name="VideoExamples" type="Control" unique_id=1994138077]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_gs473")
+script = ExtResource("2_mr6ap")
+
+[node name="Background" type="TextureRect" parent="." unique_id=717396146]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+mouse_filter = 2
+texture = SubResource("NoiseTexture2D_osowc")
+
+[node name="Label" type="Label" parent="." unique_id=326025890]
+layout_mode = 0
+offset_left = 430.0
+offset_top = 14.0
+offset_right = 718.0
+offset_bottom = 46.0
+text = "Bot Bot Revolution"
+label_settings = SubResource("LabelSettings_470mv")
+
+[node name="btnBack" type="Button" parent="." unique_id=1825762646]
+layout_mode = 0
+offset_left = 931.0
+offset_top = 13.0
+offset_right = 1143.0
+offset_bottom = 92.0
+theme_override_font_sizes/font_size = 24
+text = "Back to Main Menu"
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1481581810]
+layout_mode = 0
+offset_left = 110.99999
+offset_top = 87.99999
+offset_right = 1279.0
+offset_bottom = 818.0
+scale = Vector2(0.7, 0.7)
+stream = ExtResource("3_p04ja")
+autoplay = true
+loop = true
+
+[connection signal="pressed" from="btnBack" to="." method="_on_btn_back_pressed"]

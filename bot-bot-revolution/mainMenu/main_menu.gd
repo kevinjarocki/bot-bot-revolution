@@ -25,7 +25,10 @@ func _on_ui_button_mouse_entered() -> void:
 
 
 func _on_btn_info_pressed() -> void:
-	$InfoPanel.visible = !$InfoPanel.visible
+	var sound = sound_scene.instantiate()
+	get_tree().root.add_child(sound)
+	sound.play()
+	get_tree().change_scene_to_file("res://Examples/videoExampleScene.tscn")
 	pass # Replace with function body.
 
 
