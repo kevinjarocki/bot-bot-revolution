@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://biagbupbodyhu"]
+
+[ext_resource type="PackedScene" uid="uid://d0i3a0wjkau2k" path="res://mechanicalParts/gearScene.tscn" id="2_px35j"]
+[ext_resource type="Script" uid="uid://b263y6gwqnv86" path="res://mechanicalParts/gearData.gd" id="3_x37xo"]
+[ext_resource type="PackedScene" uid="uid://dx7ttsbf88ies" path="res://mechanicalParts/wheel.tscn" id="4_e22k3"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_nchiw"]
+friction = 0.1
+
+[sub_resource type="Resource" id="Resource_dw2im"]
+script = ExtResource("3_x37xo")
+teeth = 9
+metadata/_custom_type_script = "uid://b263y6gwqnv86"
+
+[sub_resource type="Resource" id="Resource_kni5u"]
+script = ExtResource("3_x37xo")
+teeth = 19
+isMotorized = true
+motorPower = 720000000.0
+motorRpm = 80
+motorReversed = true
+metadata/_custom_type_script = "uid://b263y6gwqnv86"
+
+[sub_resource type="Resource" id="Resource_y2yf6"]
+script = ExtResource("3_x37xo")
+metadata/_custom_type_script = "uid://b263y6gwqnv86"
+
+[node name="_RigidBody2D_126" type="RigidBody2D" unique_id=674760259]
+physics_material_override = SubResource("PhysicsMaterial_nchiw")
+gravity_scale = 0.0
+max_contacts_reported = 5
+
+[node name="_CollisionPolygon2D_116" type="CollisionPolygon2D" parent="." unique_id=1499289415]
+polygon = PackedVector2Array(-65.09091, -67.27272, -77.09091, -67.27272, -89.09091, -67.27272, -101.09091, -67.27272, -101.09091, -55.27272, -101.09091, -43.27272, -101.09091, -31.27272, -101.09091, -19.27272, -89.09091, -19.27272, -77.09091, -19.27272, -65.09091, -19.27272, -65.09091, -7.2727203, -53.09091, -7.2727203, -53.09091, 4.7272797, -41.09091, 4.7272797, -41.09091, 16.72728, -41.09091, 28.72728, -29.090912, 28.72728, -17.090912, 28.72728, -17.090912, 40.72728, -5.090912, 40.72728, -5.090912, 52.72728, 6.909088, 52.72728, 18.909088, 52.72728, 30.909088, 52.72728, 42.90909, 52.72728, 342.9091, 52.72728, 342.9091, 16.72728, 210.90909, 16.72728, 186.90909, -19.27272, 186.90909, 16.72728, 30.909088, 16.72728, -65.09091, -67.27272)
+
+[node name="_Line2D_117" type="Line2D" parent="." unique_id=883905211]
+points = PackedVector2Array(-65.09091, -67.27272, -77.09091, -67.27272, -89.09091, -67.27272, -101.09091, -67.27272, -101.09091, -55.27272, -101.09091, -43.27272, -101.09091, -31.27272, -101.09091, -19.27272, -89.09091, -19.27272, -77.09091, -19.27272, -65.09091, -19.27272, -65.09091, -7.2727203, -53.09091, -7.2727203, -53.09091, 4.7272797, -41.09091, 4.7272797, -41.09091, 16.72728, -41.09091, 28.72728, -29.090912, 28.72728, -17.090912, 28.72728, -17.090912, 40.72728, -5.090912, 40.72728, -5.090912, 52.72728, 6.909088, 52.72728, 18.909088, 52.72728, 30.909088, 52.72728, 42.90909, 52.72728, 342.9091, 52.72728, 342.9091, 16.72728, 210.90909, 16.72728, 186.90909, -19.27272, 186.90909, 16.72728, 30.909088, 16.72728, -65.09091, -67.27272)
+
+[node name="Gear" parent="." unique_id=579158803 instance=ExtResource("2_px35j")]
+position = Vector2(18.909088, 40.72728)
+rotation = 189.22939
+data = SubResource("Resource_dw2im")
+metadata/part_name = "Gear"
+
+[node name="Wheel" parent="Gear" unique_id=1376154193 instance=ExtResource("4_e22k3")]
+top_level = true
+position = Vector2(18.999998, 41)
+rotation = -0.0038058164
+scale = Vector2(0.99999994, 0.99999994)
+inertia = 13302.35
+linear_velocity = Vector2(1.5639236, -0.42863438)
+angular_velocity = 15.9387045
+isLive = true
+metadata/part_name = "Wheel"
+
+[node name="Gear2" parent="." unique_id=286429252 instance=ExtResource("2_px35j")]
+position = Vector2(-77.09091, -43.27272)
+rotation = -86.077446
+data = SubResource("Resource_kni5u")
+metadata/part_name = "Precise Rev Core"
+
+[node name="Gear3" parent="." unique_id=1711743224 instance=ExtResource("2_px35j")]
+position = Vector2(306.9091, 40.72728)
+data = SubResource("Resource_y2yf6")
+metadata/part_name = "Gear"
+
+[node name="Wheel" parent="Gear3" unique_id=2063726769 instance=ExtResource("4_e22k3")]
+top_level = true
+position = Vector2(307, 41.000004)
+rotation = -2.8705695
+linear_velocity = Vector2(0.80951124, -1.2704971)
+angular_velocity = -3.9706163e-05
+isLive = true
+metadata/part_name = "Wheel"

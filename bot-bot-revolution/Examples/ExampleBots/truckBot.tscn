@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://glbk1xij6dot"]
+
+[ext_resource type="PackedScene" uid="uid://d0i3a0wjkau2k" path="res://mechanicalParts/gearScene.tscn" id="2_vq03e"]
+[ext_resource type="Script" uid="uid://b263y6gwqnv86" path="res://mechanicalParts/gearData.gd" id="3_25fs3"]
+[ext_resource type="PackedScene" uid="uid://dx7ttsbf88ies" path="res://mechanicalParts/wheel.tscn" id="4_duy4v"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_55vqc"]
+friction = 0.1
+
+[sub_resource type="Resource" id="Resource_ti2vb"]
+script = ExtResource("3_25fs3")
+metadata/_custom_type_script = "uid://b263y6gwqnv86"
+
+[sub_resource type="Resource" id="Resource_yitok"]
+script = ExtResource("3_25fs3")
+metadata/_custom_type_script = "uid://b263y6gwqnv86"
+
+[sub_resource type="Resource" id="Resource_f4t23"]
+script = ExtResource("3_25fs3")
+isMotorized = true
+motorPower = 4500000.0
+motorReversed = true
+metadata/_custom_type_script = "uid://b263y6gwqnv86"
+
+[node name="_RigidBody2D_77" type="RigidBody2D" unique_id=1938609953]
+physics_material_override = SubResource("PhysicsMaterial_55vqc")
+gravity_scale = 0.0
+max_contacts_reported = 5
+
+[node name="_CollisionPolygon2D_69" type="CollisionPolygon2D" parent="." unique_id=1102084495]
+polygon = PackedVector2Array(-228.85715, 70.28572, -108.85715, 70.28572, -96.85715, 82.28572, -84.85715, 70.28572, 59.142853, 70.28572, 71.14285, 82.28572, 83.14285, 70.28572, 107.14285, 70.28572, 107.14285, 58.28572, 107.14285, 46.28572, 107.14285, 34.28572, 107.14285, 22.28572, 107.14285, 10.285721, 95.14285, 10.285721, 83.14285, 10.285721, 71.14285, 10.285721, 71.14285, -1.7142792, 71.14285, -13.714279, 71.14285, -25.71428, 59.142853, -25.71428, 47.142853, -25.71428, 35.142853, -25.71428, 35.142853, -37.71428, 35.142853, -49.71428, 35.142853, -61.71428, 23.142853, -61.71428, 11.142853, -61.71428, -0.8571472, -61.71428, -12.857147, -61.71428, -24.857147, -61.71428, -36.857147, -61.71428, -48.857147, -61.71428, -60.857147, -61.71428, -60.857147, -49.71428, -60.857147, -37.71428, -60.857147, -25.71428, -60.857147, -13.714279, -60.857147, -1.7142792, -60.857147, 10.285721, -72.85715, 10.285721, -228.85715, 10.285721, -228.85715, 70.28572)
+
+[node name="_Line2D_70" type="Line2D" parent="." unique_id=1265905870]
+points = PackedVector2Array(-228.85715, 70.28572, -108.85715, 70.28572, -96.85715, 82.28572, -84.85715, 70.28572, 59.142853, 70.28572, 71.14285, 82.28572, 83.14285, 70.28572, 107.14285, 70.28572, 107.14285, 58.28572, 107.14285, 46.28572, 107.14285, 34.28572, 107.14285, 22.28572, 107.14285, 10.285721, 95.14285, 10.285721, 83.14285, 10.285721, 71.14285, 10.285721, 71.14285, -1.7142792, 71.14285, -13.714279, 71.14285, -25.71428, 59.142853, -25.71428, 47.142853, -25.71428, 35.142853, -25.71428, 35.142853, -37.71428, 35.142853, -49.71428, 35.142853, -61.71428, 23.142853, -61.71428, 11.142853, -61.71428, -0.8571472, -61.71428, -12.857147, -61.71428, -24.857147, -61.71428, -36.857147, -61.71428, -48.857147, -61.71428, -60.857147, -61.71428, -60.857147, -49.71428, -60.857147, -37.71428, -60.857147, -25.71428, -60.857147, -13.714279, -60.857147, -1.7142792, -60.857147, 10.285721, -72.85715, 10.285721, -228.85715, 10.285721, -228.85715, 70.28572)
+
+[node name="Gear" parent="." unique_id=579158803 instance=ExtResource("2_vq03e")]
+position = Vector2(-96.85715, 70.28572)
+rotation = 32.63715
+data = SubResource("Resource_ti2vb")
+metadata/part_name = "Gear"
+
+[node name="Wheel" parent="Gear" unique_id=1376154193 instance=ExtResource("4_duy4v")]
+top_level = true
+position = Vector2(1745.7258, 433.62283)
+rotation = 1.243062
+inertia = 1921.4349
+linear_velocity = Vector2(178.54869, 0.34175378)
+angular_velocity = 3.5709724
+isLive = true
+metadata/part_name = "Wheel"
+
+[node name="Gear2" parent="." unique_id=1732518579 instance=ExtResource("2_vq03e")]
+position = Vector2(71.14285, 70.28572)
+rotation = 30.681072
+data = SubResource("Resource_yitok")
+metadata/part_name = "Gear"
+
+[node name="Wheel" parent="Gear2" unique_id=1108321419 instance=ExtResource("4_duy4v")]
+top_level = true
+position = Vector2(1913.7257, 433.8944)
+rotation = 2.9258382
+inertia = 1921.4349
+linear_velocity = Vector2(178.5479, 0.34175253)
+angular_velocity = 3.5709724
+isLive = true
+metadata/part_name = "Wheel"
+
+[node name="Gear3" parent="." unique_id=1775244200 instance=ExtResource("2_vq03e")]
+position = Vector2(-12.857147, 22.28572)
+rotation = -30.229202
+data = SubResource("Resource_f4t23")
+metadata/part_name = "Starter Rev Core"

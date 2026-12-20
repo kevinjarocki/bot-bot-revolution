@@ -66,9 +66,9 @@ label_settings = SubResource("LabelSettings_470mv")
 layout_mode = 2
 text = "Play"
 
-[node name="btnsandbox" type="Button" parent="VBoxContainer" unique_id=398341454]
+[node name="btnExamples" type="Button" parent="VBoxContainer" unique_id=398341454]
 layout_mode = 2
-text = "Enter Sandbox"
+text = "See Build Examples"
 
 [node name="btnInfo" type="Button" parent="VBoxContainer" unique_id=1229398656]
 layout_mode = 2
@@ -80,6 +80,7 @@ layout_mode = 2
 text = "Quit"
 
 [node name="InfoPanel" type="Label" parent="." unique_id=1559138192]
+visible = false
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 16.0
@@ -88,6 +89,6 @@ In here you design a bot to traverse various obstacles and fight other bots
 Add various mechanical parts (mainly gears) to a motor to convert the motor's constant revolutions into desirable movements."
 
 [connection signal="pressed" from="VBoxContainer/btnPlay" to="." method="_on_btn_play_pressed"]
-[connection signal="pressed" from="VBoxContainer/btnsandbox" to="." method="_on_btnsandbox_pressed"]
+[connection signal="pressed" from="VBoxContainer/btnExamples" to="." method="_on_btnsandbox_pressed"]
 [connection signal="pressed" from="VBoxContainer/btnInfo" to="." method="_on_btn_info_pressed"]
 [connection signal="pressed" from="VBoxContainer/btnQuit" to="." method="_on_btn_quit_pressed"]
