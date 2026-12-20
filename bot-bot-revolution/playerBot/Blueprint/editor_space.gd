@@ -41,7 +41,7 @@ var selected_wheel_color: Color
 @onready var status_label: Label = $VBoxContainer/Label
 var part_refresh_queued := false
 var level_scene := Game.get_level_scene(BotHolder.currentLevel)
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
 	#Settings for the blocking element to prevent you from moving the gears/wheels etc. while drawing lines
 	blueprintBlockingRect = ColorRect.new()
@@ -351,12 +351,11 @@ func _make_chasis_line(tempPos):
 	
 	#If the new point will intersect, all previous segments (except for most recent segment)
 	elif line2Dnode.points.size() >= 3 and _intersection_checker(tempPos) != null:
-		print("homo")
+		
 		if _intersection_checker(tempPos) == tempPos:
-			print("wowee")
 			_make_chasis_line(line2Dnode.points[0])
+			
 		else:
-			print("burb")
 			line2Dnode.clear_points()
 			firstWall = true
 	
