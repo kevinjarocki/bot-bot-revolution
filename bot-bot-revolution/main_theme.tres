@@ -9,14 +9,15 @@ bg_color = Color(0.71875, 0, 0.09739196, 1)
 bg_color = Color(0.07853905, 0.79296875, 0, 1)
 
 [resource]
-Button/constants/outline_size = 2
+default_font = ExtResource("1_470mv")
+Button/constants/outline_size = 6
 Button/fonts/font = ExtResource("1_470mv")
 Label/constants/outline_size = 8
 Label/fonts/font = ExtResource("1_470mv")
 ProgressBar/colors/font_color = Color(0.95, 0.95, 0.95, 1)
 ProgressBar/colors/font_outline_color = Color(0, 0, 0, 1)
 ProgressBar/constants/outline_size = 10
-ProgressBar/font_sizes/font_size = 34
+ProgressBar/font_sizes/font_size = 50
 ProgressBar/fonts/font = ExtResource("1_470mv")
 ProgressBar/styles/background = SubResource("StyleBoxFlat_0omi4")
 ProgressBar/styles/fill = SubResource("StyleBoxFlat_466ly")

@@ -295,13 +295,14 @@ func _input(event):
 	
 	if $DeleteOverlay.delete_mode and event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
 		if !$EditingGrid.get_global_rect().has_point(get_global_mouse_position()):
-			$DeleteModeButton.button_pressed = false
+			$HBoxContainer/DeleteModeButton.button_pressed = false
 		return
 	
 	elif $DeleteOverlay.delete_mode:
 		return
 	
-	$Brush.position = event.position
+	if event is InputEventMouse:
+		$Brush.position = event.position
 	
 	#if event is InputEventMouseButton and ((event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT) or (event.pressed)):
 	if event is InputEventMouse and event.button_mask == 1:
@@ -375,7 +376,7 @@ func _on_wall_button_toggled(toggled_on: bool) -> void:
 		add_child(blueprintBlockingRect)
 		_select_gear(null)
 		_select_wheel(null)
-		$DeleteModeButton.button_pressed = false
+		$HBoxContainer/DeleteModeButton.button_pressed = false
 		firstWall = true
 		line2Dnode.clear_points()
 		$WallsTooltip.visible = true
@@ -441,7 +442,7 @@ func _pack_up_bot():
 		totalArea += absf( ( width.length() *  (offset - (line2Dnode.points[x] + (width/2))).length())/2 )
 	
 	#Create a temporary RigidBody/model of the player bot (and then at the end will transfer all this to the singleton)
-	$DeleteModeButton.button_pressed = false
+	$HBoxContainer/DeleteModeButton.button_pressed = false
 	var playerBotRigid = RigidBody2D.new()
 	var CollisionPolygon = CollisionPolygon2D.new()
 	CollisionPolygon.polygon = centered_points

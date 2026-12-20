@@ -7,7 +7,7 @@
 friction = 0.1
 
 [node name="_RigidBody2D_10" type="RigidBody2D" unique_id=558740699]
-mass = 0.09864498
+mass = 2.0
 physics_material_override = SubResource("PhysicsMaterial_08wwu")
 gravity_scale = 0.0
 contact_monitor = true
