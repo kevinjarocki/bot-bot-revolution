@@ -108,6 +108,7 @@ texture = SubResource("GradientTexture2D_8hd6v")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=654984716]
 stream = SubResource("AudioStreamRandomizer_byohs")
+pitch_scale = 1.26
 bus = &"Voice"
 
 [connection signal="body_entered" from="Complete" to="." method="_on_complete_body_entered"]
