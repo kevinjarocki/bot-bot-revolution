@@ -2,9 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://dctlge0vtiurt" path="res://levels/BaseLevel.tscn" id="1_13p11"]
 [ext_resource type="Script" uid="uid://ch83f76yrh0rj" path="res://levels/basic_line.gd" id="2_rebpn"]
+[ext_resource type="Script" uid="uid://b1koj33wc3lkp" path="res://levels/ski_jump.gd" id="2_s1pi8"]
 [ext_resource type="Script" uid="uid://vgx53pon3w8g" path="res://levels/line_2d.gd" id="3_s1pi8"]
 
-[node name="Sandbox3" unique_id=907282274 instance=ExtResource("1_13p11")]
+[node name="Sandbox4" unique_id=907282274 instance=ExtResource("1_13p11")]
+script = ExtResource("2_s1pi8")
 
 [node name="Parallax2D" parent="." index="1" unique_id=204471874]
 scroll_offset = Vector2(-1458, -89)
