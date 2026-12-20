@@ -32,6 +32,9 @@ var gameplayBlockingRect: ColorRect
 @onready var crank_controls: HBoxContainer = $PartControlsWindow/MarginContainer/VBoxContainer/CrankControls
 @onready var crank_label: Label = $PartControlsWindow/MarginContainer/VBoxContainer/CrankControls/CrankLabel
 @onready var crank_slider: HSlider = $PartControlsWindow/MarginContainer/VBoxContainer/CrankControls/CrankSlider
+@onready var pivot_controls: HBoxContainer = $PartControlsWindow/MarginContainer/VBoxContainer/PivotControls
+@onready var pivot_label: Label = $PartControlsWindow/MarginContainer/VBoxContainer/PivotControls/PivotLabel
+@onready var pivot_slider: HSlider = $PartControlsWindow/MarginContainer/VBoxContainer/PivotControls/PivotSlider
 
 var selected_gear: Gear
 var selected_gear_color: Color
@@ -216,6 +219,15 @@ func _clear_selected_gear() -> void:
 		selected_gear.get_node("gearDrawing").self_modulate = selected_gear_color
 	selected_gear = null
 
+# parent of the selected gear if its a piston or quick return else null
+func _getCrankPart() -> Node2D:
+	if not is_instance_valid(selected_gear):
+		return null
+	var parent := selected_gear.get_parent()
+	if parent is Piston or parent is QuickReturn:
+		return parent as Node2D
+	return null
+
 func _update_part_controls() -> void:
 	var has_gear := is_instance_valid(selected_gear) and selected_gear.data != null
 	var has_wheel := is_instance_valid(selected_wheel)
@@ -227,16 +239,21 @@ func _update_part_controls() -> void:
 	teeth_slider.visible = has_gear
 	motor_controls.visible = has_gear and selected_gear.data.isMotorized
 	wheel_controls.visible = has_wheel
-	var has_piston := has_gear and selected_gear.get_parent() is Piston # gear built into a piston
-	rotation_controls.visible = has_piston
-	crank_controls.visible = has_piston
-	if has_piston:
-		var piston: Piston = selected_gear.get_parent()
-		rotation_label.text = "Rotation: %d" % int(piston.rotation_degrees)
-		rotation_slider.set_value_no_signal(piston.rotation_degrees)
+	var crankPart := _getCrankPart() # piston or quick return holding this gear
+	var hasCrankPart := has_gear and crankPart != null
+	rotation_controls.visible = hasCrankPart
+	crank_controls.visible = hasCrankPart
+	if hasCrankPart:
+		rotation_label.text = "Rotation: %d" % int(crankPart.rotation_degrees)
+		rotation_slider.set_value_no_signal(crankPart.rotation_degrees)
 		crank_label.text = "Crank: %d px" % int(selected_gear.data.crankDistance)
 		crank_slider.max_value = selected_gear.get_node("gearDrawing").radius
 		crank_slider.set_value_no_signal(selected_gear.data.crankDistance)
+	var isQuickReturn := crankPart is QuickReturn
+	pivot_controls.visible = isQuickReturn
+	if isQuickReturn:
+		pivot_label.text = "Pivot: %d px" % int(crankPart.pivotDistance)
+		pivot_slider.set_value_no_signal(crankPart.pivotDistance)
 	if has_wheel:
 		part_controls_title.text = "Saw" if selected_wheel is Saw else "Wheel"
 		wheel_radius_label.text = "Radius: %d px" % int(selected_wheel.radius)
@@ -248,6 +265,10 @@ func _update_part_controls() -> void:
 	part_controls_title.text = (
 		"Motorized Gear" if selected_gear.data.isMotorized else "Gear"
 	)
+	if crankPart is Piston:
+		part_controls_title.text = "Piston"
+	elif isQuickReturn:
+		part_controls_title.text = "Quick Return"
 	teeth_label.text = (
 		"Teeth: %d" % selected_gear.data.teeth
 	)
@@ -291,8 +312,9 @@ func _on_part_controls_close_pressed() -> void:
 	_select_wheel(null)
 	
 func _on_rotation_slider_value_changed(value: float) -> void:
-	if is_instance_valid(selected_gear) and selected_gear.get_parent() is Piston:
-		selected_gear.get_parent().rotation_degrees = value
+	var crankPart := _getCrankPart()
+	if crankPart != null:
+		crankPart.rotation_degrees = value
 	_update_part_controls()
 	
 func _on_wheel_radius_slider_value_changed(value: float) -> void:
@@ -571,11 +593,12 @@ func _on_change_level_pressed() -> void:
 	get_tree().change_scene_to_file("res://levelSelect/LevelSelect.tscn")
 
 func _on_crank_slider_value_changed(value: float) -> void:
-	if is_instance_valid(selected_gear) and selected_gear.get_parent() is Piston:
-		var updated_data: gearData = selected_gear.data.duplicate()
-		updated_data.crankDistance = value
-		selected_gear.data = updated_data
-		selected_gear.get_parent().applyCrank()
+	var crankPart := _getCrankPart()
+	if crankPart != null:
+		var updatedData: gearData = selected_gear.data.duplicate()
+		updatedData.crankDistance = value
+		selected_gear.data = updatedData
+		crankPart.applyCrank() # quick return also pushes its pivot out if needed
 	_update_part_controls()
 	
 func findMountBody(joint: Joint2D) -> RigidBody2D:
@@ -586,3 +609,11 @@ func findMountBody(joint: Joint2D) -> RigidBody2D:
 			return node
 		node = node.get_parent()
 	return null
+
+
+func _on_pivot_slider_value_changed(value: float) -> void:
+	var crankPart := _getCrankPart()
+	if crankPart is QuickReturn:
+		crankPart.pivotDistance = value
+		crankPart.applyCrank() # moves the pin and resizes the arm
+	_update_part_controls()
