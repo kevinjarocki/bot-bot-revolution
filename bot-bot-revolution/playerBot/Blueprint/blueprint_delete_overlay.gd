@@ -101,8 +101,8 @@ func _part_bounds(node: Node2D, part: Node2D) -> Rect2:
 func _gui_input(event: InputEvent) -> void:
 	if not delete_mode or not event is InputEventMouseButton:
 		return
-	if event.button_index != MOUSE_BUTTON_LEFT or not event.pressed:
-		return
+	#if event.button_index != MOUSE_BUTTON_LEFT or not event.pressed:
+	#	return
 	accept_event()
 	var viewport_position: Vector2 = event.position * Vector2(viewport.size) / size
 	var blueprint_position: Vector2 = viewport.canvas_transform.affine_inverse() * viewport_position
