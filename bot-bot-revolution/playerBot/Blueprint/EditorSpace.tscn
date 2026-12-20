@@ -19,6 +19,7 @@
 [ext_resource type="AudioStream" uid="uid://4aiswoqi3dx" path="res://audio/sounds/purchaseFail.wav" id="14_vhdxi"]
 [ext_resource type="PackedScene" uid="uid://cvw875c566862" path="res://mechanicalParts/saw.tscn" id="18_saw"]
 [ext_resource type="PackedScene" uid="uid://sy4d1tqadfs3" path="res://mechanicalParts/piston.tscn" id="19_piston"]
+[ext_resource type="Texture2D" uid="uid://d2oy77tnu0sg4" path="res://GameArt/brush.png" id="20_7kuvf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ljcrk"]
 bg_color = Color(0.24819998, 0.48106986, 0.73, 1)
@@ -548,6 +549,13 @@ label_settings = SubResource("LabelSettings_b280r")
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=860286033]
 layout_mode = 2
 text = "Build your bot, then press \"Send it\""
+
+[node name="Brush" type="Sprite2D" parent="." unique_id=1367566328]
+visible = false
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("20_7kuvf")
+centered = false
+offset = Vector2(0, -139)
 
 [connection signal="toggled" from="PanelContainer/VBoxContainer/WallButton" to="." method="_on_wall_button_toggled"]
 [connection signal="pressed" from="PartControlsWindow/MarginContainer/VBoxContainer/TitleBar/CloseButton" to="." method="_on_part_controls_close_pressed"]

@@ -300,7 +300,9 @@ func _input(event):
 	
 	elif $DeleteOverlay.delete_mode:
 		return
-
+	
+	$Brush.position = event.position
+	
 	#if event is InputEventMouseButton and ((event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT) or (event.pressed)):
 	if event is InputEventMouse and event.button_mask == 1:
 		#Wall placement logic
@@ -364,6 +366,7 @@ func _make_chasis_line(tempPos):
 #When you toggle the walls button
 func _on_wall_button_toggled(toggled_on: bool) -> void:
 	if toggled_on:
+		$Brush.visible = true
 		add_child(blueprintBlockingRect)
 		_select_gear(null)
 		_select_wheel(null)
@@ -374,6 +377,7 @@ func _on_wall_button_toggled(toggled_on: bool) -> void:
 		wallToggleBtn.text = "Click nodes to place exterior walls for your bot"
 		
 	if !toggled_on:
+		$Brush.visible = false
 		remove_child(blueprintBlockingRect)
 		if line2Dnode.points.size() <= 2:
 			line2Dnode.clear_points()
