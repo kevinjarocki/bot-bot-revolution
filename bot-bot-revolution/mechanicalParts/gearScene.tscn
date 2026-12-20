@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cy5elq78facft" path="res://mechanicalParts/tooth.png" id="4_d5up0"]
 [ext_resource type="Script" uid="uid://bkhxmnlrn5ghb" path="res://mechanicalParts/axle_pin.gd" id="6_4e3er"]
 [ext_resource type="AudioStream" uid="uid://cxnpdkr6824ja" path="res://audio/voice/motor.wav" id="7_21yso"]
+[ext_resource type="Texture2D" uid="uid://c3knb8njtdh1s" path="res://GameArt/gearDecal.png" id="8_03a7d"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_d5up0"]
 resource_local_to_scene = true
@@ -62,6 +63,11 @@ shape = SubResource("CircleShape2D_syp7s")
 stream = ExtResource("7_21yso")
 autoplay = true
 bus = &"Motors"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1035104931]
+position = Vector2(0.4843757, -13)
+scale = Vector2(0.43710938, 0.65000004)
+texture = ExtResource("8_03a7d")
 
 [connection signal="dropped" from="." to="." method="_on_dropped"]
 [connection signal="area_entered" from="meshArea" to="." method="_on_mesh_area_area_entered"]

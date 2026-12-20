@@ -54,7 +54,7 @@ polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
 position = Vector2(21, -121)
 
 [node name="SpawnPoint2" type="Marker2D" parent="." index="7" unique_id=1188585277]
-position = Vector2(1211, -110)
+position = Vector2(970, -39)
 
 [node name="Complete" parent="." index="8" unique_id=606329599]
 position = Vector2(2791, 695)

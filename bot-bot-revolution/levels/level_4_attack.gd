@@ -10,7 +10,7 @@ func _ready() -> void:
 		if x is Camera2D:
 			x.queue_free()
 	add_child(inst)
-	inst.position = $SpawnPoint2.position
+	inst.global_position = $SpawnPoint2.global_position
 	inst.killed.connect(_level_complete)
 	
 	super()
