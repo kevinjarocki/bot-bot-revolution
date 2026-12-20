@@ -323,7 +323,7 @@ text = "Saw"
 horizontal_alignment = 1
 
 [node name="SawItem" type="TextureRect" parent="PanelContainer/VBoxContainer/WheelSawRow/SawEntry" unique_id=926310827 node_paths=PackedStringArray("name_label")]
-self_modulate = Color(0.534375, 0.06936848, 0.09489699, 1)
+self_modulate = Color(1, 0.9466019, 0.94174755, 1)
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -342,7 +342,7 @@ size_flags_vertical = 3
 [node name="WallButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1843222686]
 layout_mode = 2
 toggle_mode = true
-text = "Wall Piece"
+text = "Paint a chassis"
 icon = SubResource("GradientTexture2D_pgmyc")
 autowrap_mode = 3
 
