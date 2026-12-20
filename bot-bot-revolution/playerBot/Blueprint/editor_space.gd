@@ -60,7 +60,7 @@ func _ready() -> void:
 	if Game.has_part_limits():
 		level_label.text = Game.LEVELS[BotHolder.currentLevel]["name"]
 	
-	status_label.text = Game.LEVELS[BotHolder.currentLevel]["help"]
+		status_label.text = Game.LEVELS[BotHolder.currentLevel]["help"]
 	
 	_draw_Bot()
 
@@ -302,12 +302,31 @@ func _on_reverse_motor_button_pressed() -> void:
 	_update_part_controls()
 
 func _on_part_teeth_slider_value_changed(value: float) -> void:
+	
 	if not is_instance_valid(selected_gear) or selected_gear.data == null:
 		return
-	var updated_data: gearData = selected_gear.data.duplicate()
-	updated_data.teeth = int(value)
-	selected_gear.data = updated_data
+	
+	var oldData : gearData = selected_gear.data
+	var newData : gearData = oldData.duplicate()
+	
+	newData.teeth = int(value) #gonna use in for loop needs to be int
+	selected_gear.data = newData
+	if newData.teeth <= oldData.teeth: #if we have less teeth than last iteration
+		_update_part_controls()
+		return
+	var drawing = selected_gear.get_node("gearDrawing")
+	var bluePrintArea := Rect2(Vector2.ZERO, Vector2($EditingGrid/SubViewportContainer/SubViewport.size))
+	
+	for toothCount in range(int(value),oldData.teeth, -1):
+		newData.teeth = toothCount
+		var outer = drawing.radius + drawing.tooth_size.y
+		var gearBox := Rect2(selected_gear.global_position - Vector2(outer, outer), Vector2(outer,outer)*2)# a box around the gear we will use for checks that the gear is still in the erditorspace
+		if selected_gear.spotIsFree(selected_gear.global_position) and bluePrintArea.encloses(gearBox):
+			_update_part_controls()
+			return
+	selected_gear.data = oldData
 	_update_part_controls()
+	
 
 func _on_part_controls_close_pressed() -> void:
 	_select_gear(null)
@@ -327,12 +346,32 @@ func _on_wheel_radius_slider_value_changed(value: float) -> void:
 
 func _input(event):
 	
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_WHEEL_UP:
+		if wheel_radius_slider.is_visible_in_tree():
+			wheel_radius_slider.value += 1
+		if teeth_slider.is_visible_in_tree():
+			teeth_slider.value += 1
+	
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+		if wheel_radius_slider.is_visible_in_tree():
+			wheel_radius_slider.value -= 1
+		if teeth_slider.is_visible_in_tree():
+			teeth_slider.value -= 1
+	
 	if $DeleteOverlay.delete_mode and event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
 		if !$EditingGrid.get_global_rect().has_point(get_global_mouse_position()) and !$HBoxContainer/DeleteModeButton.is_hovered():
 			$HBoxContainer/DeleteModeButton.button_pressed = false
 		return
 	
-	elif $DeleteOverlay.delete_mode:
+	if event is InputEventMouseButton and event.button_mask == 2 and event.pressed and not event.is_echo():
+		$HBoxContainer/DeleteModeButton.button_pressed = true
+		pass
+	
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and not event.pressed:
+		$HBoxContainer/DeleteModeButton.button_pressed = false
+		pass
+	
+	if $DeleteOverlay.delete_mode:
 		return
 	
 	if event is InputEventMouse:
@@ -360,7 +399,7 @@ func _input(event):
 			#If clicked outside of area, therefore, exit wall build mode
 			else:
 				wallToggleBtn.press()
-
+		
 func _make_chasis_line(tempPos):
 	#This "firstwall" is just to place a temporary visual at the location. This gets deleted after the second click is located and therefore a real wall is drawn
 	if firstWall:
@@ -426,11 +465,8 @@ func _on_wall_button_toggled(toggled_on: bool) -> void:
 		elif line2Dnode.points[0] != line2Dnode.points[-1]:
 			_make_chasis_line(line2Dnode.points[0])
 			
-			
 		wallToggleBtn.button_pressed = false
-		
-		
-		
+
 		#$WallsTooltip.visible = false
 	
 	pass # Replace with function body.
@@ -534,9 +570,9 @@ func _pack_up_bot():
 	BotHolder.playerBot = playerBotRigid
 	
 	_draw_Bot()
-	
+	return true
 	#Launch level
-	get_tree().change_scene_to_file(level_scene)
+	#get_tree().change_scene_to_file(level_scene)
 
 #You press top right button and now we create the bot and send it over to the selected level (or the sandbox if none)
 func _on_launch_pressed() -> void:
@@ -576,10 +612,42 @@ func findMountBody(joint: Joint2D) -> RigidBody2D:
 		node = node.get_parent()
 	return null
 
-
 func _on_pivot_slider_value_changed(value: float) -> void:
 	var crankPart := _getCrankPart()
 	if crankPart is QuickReturn:
 		crankPart.pivotDistance = value
 		crankPart.applyCrank() # moves the pin and resizes the arm
 	_update_part_controls()
+
+
+func _on_save_enemy_button_pressed() -> void:
+	saveEnemy($HBoxContainer/EnemyNameEdit.text)
+	
+func saveEnemy(enemyName : String) -> void:
+	if enemyName.is_empty() or line2Dnode.points.is_empty():
+		status_label.text = "Paint a chassis and give it a name first"
+		return
+	_pack_up_bot()
+	
+	var enemy: RigidBody2D = BotHolder.playerBot.duplicate()
+	enemy.set_script(preload("res://enemyBots/enemyBot.gd"))
+	enemy.name = enemyName
+	for node in enemy.find_children("*", "", true, false):
+		if node is Camera2D:
+			node.free() # enemies dont need your camera
+			continue
+		if node.owner == null:
+			node.owner = enemy # only owned nodes get saved
+		if node.scene_file_path != "":
+			enemy.set_editable_instance(node, true) # keeps joint node a inside wheel scenes
+		if node is Gear and node.data != null:
+			node.data.resource_local_to_scene = true # each enemy copy gets its own motor data
+	for node in enemy.find_children("*", "", true, false):
+		for connection in node.get_incoming_connections():
+			if connection.flags & CONNECT_PERSIST:
+				connection.signal.disconnect(connection.callable) # part scenes remake these when loaded
+	var scene := PackedScene.new()
+	scene.pack(enemy)
+	ResourceSaver.save(scene, "res://enemyBots/" + enemyName + ".tscn")
+	enemy.free() # the copy never entered the tree so free it ourselves
+	status_label.text = "Saved enemyBots/" + enemyName + ".tscn"

@@ -94,6 +94,17 @@ const LEVEL_9_PARTS := {
 	QUICK_RETURN: 4,
 }
 
+const PARTS_99 := {
+	STARTER_REV_CORE: 99,
+	REFINED_REV_CORE: 99,
+	PRECISE_REV_CORE: 99,
+	GEAR: 99,
+	WHEEL: 99,
+	SAW: 99,
+	PISTON: 99,
+	QUICK_RETURN: 99,
+}
+  
 const LEVEL_10_PARTS := {
 	STARTER_REV_CORE: 0,
 	REFINED_REV_CORE: 0,
@@ -115,7 +126,8 @@ const LEVELS := {
 	7: {"name": "Level 7 - Hunt", "scene": "res://levels/level5.tscn", "parts": LEVEL_7_PARTS, "help": ""},
 	8: {"name": "Level 8 - Leap", "scene": "res://levels/BigJump.tscn", "parts": LEVEL_8_PARTS, "help": ""},
 	9: {"name": "Level 9 - Hop Along", "scene": "res://levels/HopAlong.tscn", "parts": LEVEL_9_PARTS, "help": "Use pistons and quick returns to move the chasis to the finish line."},
-	10: {"name": "Level 10 - Whack Attack", "scene": "res://levels/WhackAttack.tscn", "parts": LEVEL_10_PARTS, "help": "Break the boxes using any tools provided, like whack-a-mole!"},
+	10: {"name": "Level 10 - Whack Attack", "scene": "res://levels/WhackAttack.tscn", "parts": LEVEL_9_PARTS, "help": "Break the boxes using any tools provided, like whack-a-mole!"},
+  	12: {"name": "Bonus Levels - SkiJump", "scene": "res://levels/SkiJump.tscn", "parts": PARTS_99, "help": ""},
 }
 
 # Part name -> number of that part available in the current level.

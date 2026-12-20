@@ -73,6 +73,15 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
 				placement_sound.play()
 				part.snapAfterSpawn()
 				placement_sound.stream = PLACEMENT_SOUNDS.pick_random()
+		elif part is Piston or part is QuickReturn:
+			var freeSpot = findFreeSpot(part.get_node("Gear"),part.global_position)
+			if freeSpot == null:
+				$AudioStreamPlayer2D.play()
+				part.queue_free()
+			else:
+				part.global_position = freeSpot
+				placement_sound.play()
+				placement_sound.stream = PLACEMENT_SOUNDS.pick_random()
 		elif part is Wheel:
 			part.boltAfterSpawn()
 		

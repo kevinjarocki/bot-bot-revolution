@@ -1,17 +1,15 @@
 extends baseLevel
 
+@export var enemyScene: PackedScene
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	
-	var inst = preload("res://enemyBots/enemy1.tscn")
-	inst = inst.instantiate()
-	for x in inst.get_children():
-		if x is Camera2D:
-			x.queue_free()
-	add_child(inst)
-	inst.global_position = $SpawnPoint2.global_position
-	inst.killed.connect(_level_complete)
-	
+	spawnEnemy()
 	super()
-	pass # Replace with function body.
+
+func spawnEnemy() -> void:
+	var enemy = enemyScene.instantiate()
+	for part in enemy.find_children("*", "LivePart", true, false):
+		part.isLive = true # saved in blueprint mode so wake the parts up
+	enemy.position = $SpawnPoint2.position # before add_child so wheels go live in the right spot
+	add_child(enemy)
+	enemy.killed.connect(_level_complete)
