@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://pwq3kcjgs8ad"]
+
+[ext_resource type="PackedScene" uid="uid://dctlge0vtiurt" path="res://levels/BaseLevel.tscn" id="1_13p11"]
+[ext_resource type="Script" uid="uid://ch83f76yrh0rj" path="res://levels/basic_line.gd" id="2_rebpn"]
+[ext_resource type="Script" uid="uid://vgx53pon3w8g" path="res://levels/line_2d.gd" id="3_s1pi8"]
+
+[node name="Sandbox3" unique_id=907282274 instance=ExtResource("1_13p11")]
+
+[node name="Parallax2D" parent="." index="1" unique_id=204471874]
+scroll_offset = Vector2(-1458, -89)
+
+[node name="Line2D" parent="basicLine4" parent_id_path=PackedInt32Array(699185854) index="0" unique_id=499386963]
+position = Vector2(358, 369)
+points = PackedVector2Array(11630, 6821, 11165.801, 6977.6704, 10745, 7244, 10182, 7561, 9670, 7792, 8963, 7890, 8345, 7774, 7763, 7604, 7002, 7175, 5459, 5800, 4412, 4754, 3226, 3637, 1795, 2380, 704, 1245, 303, 743, -374, 13, -6087, -96, -4846, -3829)
+
+[node name="basicLine5" type="StaticBody2D" parent="." index="3" unique_id=117066039]
+position = Vector2(425, 128)
+script = ExtResource("2_rebpn")
+
+[node name="Line2D" type="Line2D" parent="basicLine5" index="0" unique_id=1304037848]
+position = Vector2(358, 369)
+points = PackedVector2Array(9459, 7930, 130865, 7934)
+width = 8.0
+script = ExtResource("3_s1pi8")
+jitterStrength = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine5" index="1" unique_id=1708934359]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="SpawnPoint" parent="." index="4" unique_id=1546390933]
+position = Vector2(-3379, -267)
+
+[node name="Complete" parent="." index="5" unique_id=606329599]
+position = Vector2(11286.999, 8177)
+scale = Vector2(1000000000, 1)
+
+[node name="CollisionShape2D" parent="Complete" index="0" unique_id=168572362]
+position = Vector2(32, 207)
