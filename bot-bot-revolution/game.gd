@@ -94,6 +94,17 @@ const LEVEL_9_PARTS := {
 	QUICK_RETURN: 4,
 }
 
+const PARTS_99 := {
+	STARTER_REV_CORE: 99,
+	REFINED_REV_CORE: 99,
+	PRECISE_REV_CORE: 99,
+	GEAR: 99,
+	WHEEL: 99,
+	SAW: 99,
+	PISTON: 99,
+	QUICK_RETURN: 99,
+}
+
 const LEVELS := {
 	1: {"name": "Level 1 - Move", "scene": "res://levels/level1.tscn", "parts": LEVEL_1_PARTS, "help": "Drag a motor from the left into the blueprint, the motor can accept a wheel; or drag in some more gears to mesh with the motor. Drag wheels onto gears and then enclose at least the axle of every gear in a chassis body by painting it's outer walls."},
 	2: {"name": "Level 2 - Climb", "scene": "res://levels/level2.tscn", "parts": LEVEL_2_PARTS, "help": "A small motor is slow but powerful; a large motor is fast but weak. Try changing the teeth counts."},
@@ -104,6 +115,7 @@ const LEVELS := {
 	7: {"name": "Level 7 - Hunt", "scene": "res://levels/level5.tscn", "parts": LEVEL_7_PARTS, "help": ""},
 	8: {"name": "Level 8 - Leap", "scene": "res://levels/BigJump.tscn", "parts": LEVEL_8_PARTS, "help": ""},
 	9: {"name": "Level 9 - Hop Along", "scene": "res://levels/HopAlong.tscn", "parts": LEVEL_9_PARTS, "help": "Use pistons and quick returns to move the chasis to the finish line."},
+	12: {"name": "Bonus Levels - SkiJump", "scene": "res://levels/SkiJump.tscn", "parts": PARTS_99, "help": ""},
 }
 
 # Part name -> number of that part available in the current level.
