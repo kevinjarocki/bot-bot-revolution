@@ -46,6 +46,7 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
 			push_error("A dropped part scene must have a Node2D root.")
 			instance.queue_free()
 			return
+			
 		part = instance
 		if data.get("gear_data") is gearData and "data" in part:
 			part.data = data["gear_data"].duplicate()

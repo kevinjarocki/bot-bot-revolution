@@ -279,10 +279,12 @@ func _on_part_teeth_slider_value_changed(value: float) -> void:
 func _on_part_controls_close_pressed() -> void:
 	_select_gear(null)
 	_select_wheel(null)
+	
 func _on_rotation_slider_value_changed(value: float) -> void:
 	if is_instance_valid(selected_gear) and selected_gear.get_parent() is Piston:
 		selected_gear.get_parent().rotation_degrees = value
 	_update_part_controls()
+	
 func _on_wheel_radius_slider_value_changed(value: float) -> void:
 	if not is_instance_valid(selected_wheel):
 		return
@@ -298,9 +300,9 @@ func _input(event):
 	
 	elif $DeleteOverlay.delete_mode:
 		return
-		
-	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
-		
+
+	#if event is InputEventMouseButton and ((event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT) or (event.pressed)):
+	if event is InputEventMouse and event.button_mask == 1:
 		#Wall placement logic
 		if wallToggleBtn.button_pressed:
 			
@@ -524,6 +526,7 @@ func _confirmation_pressed(answer: bool):
 	else:
 		gameplayBlockingRect.queue_free()
 		pass
+		
 	pass
 
 #You press top right button and now we create the bot and send it over to the selected level (or the sandbox if none)
