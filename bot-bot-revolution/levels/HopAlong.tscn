@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bdeo4fp0nr621"]
+
+[ext_resource type="PackedScene" uid="uid://dctlge0vtiurt" path="res://levels/BaseLevel.tscn" id="1_82r01"]
+
+[node name="Sandbox3" unique_id=907282274 instance=ExtResource("1_82r01")]
+
+[node name="Line2D" parent="basicLine4" parent_id_path=PackedInt32Array(699185854) index="0" unique_id=499386963]
+position = Vector2(11, -769)
+points = PackedVector2Array(-1430.0007, 701.40466, -1877, 682, -1966, 680, -819, 721, -702, 734, -589, 746, -526, 770, -439, 773, -367, 763, -273, 743, -240, 688, -239, 657, -238, 612, -240, 580)
+
+[node name="SpawnPoint" parent="." index="3" unique_id=1546390933]
+position = Vector2(-1342, -172)
+
+[node name="TextureRect" parent="Complete" parent_id_path=PackedInt32Array(606329599) index="1" unique_id=477299275]
+offset_left = 5.0
+offset_top = -1.0
+offset_right = 69.0
+offset_bottom = 63.0
