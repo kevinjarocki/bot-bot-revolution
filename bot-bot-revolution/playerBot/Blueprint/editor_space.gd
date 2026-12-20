@@ -60,7 +60,7 @@ func _ready() -> void:
 	if Game.has_part_limits():
 		level_label.text = Game.LEVELS[BotHolder.currentLevel]["name"]
 	
-	status_label.text = Game.LEVELS[BotHolder.currentLevel]["help"]
+		status_label.text = Game.LEVELS[BotHolder.currentLevel]["help"]
 	
 	_draw_Bot()
 
@@ -302,12 +302,31 @@ func _on_reverse_motor_button_pressed() -> void:
 	_update_part_controls()
 
 func _on_part_teeth_slider_value_changed(value: float) -> void:
+	
 	if not is_instance_valid(selected_gear) or selected_gear.data == null:
 		return
-	var updated_data: gearData = selected_gear.data.duplicate()
-	updated_data.teeth = int(value)
-	selected_gear.data = updated_data
+	
+	var oldData : gearData = selected_gear.data
+	var newData : gearData = oldData.duplicate()
+	
+	newData.teeth = int(value) #gonna use in for loop needs to be int
+	selected_gear.data = newData
+	if newData.teeth <= oldData.teeth: #if we have less teeth than last iteration
+		_update_part_controls()
+		return
+	var drawing = selected_gear.get_node("gearDrawing")
+	var bluePrintArea := Rect2(Vector2.ZERO, Vector2($EditingGrid/SubViewportContainer/SubViewport.size))
+	
+	for toothCount in range(int(value),oldData.teeth, -1):
+		newData.teeth = toothCount
+		var outer = drawing.radius + drawing.tooth_size.y
+		var gearBox := Rect2(selected_gear.global_position - Vector2(outer, outer), Vector2(outer,outer)*2)# a box around the gear we will use for checks that the gear is still in the erditorspace
+		if selected_gear.spotIsFree(selected_gear.global_position) and bluePrintArea.encloses(gearBox):
+			_update_part_controls()
+			return
+	selected_gear.data = oldData
 	_update_part_controls()
+	
 
 func _on_part_controls_close_pressed() -> void:
 	_select_gear(null)
