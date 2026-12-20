@@ -4,7 +4,7 @@ extends baseLevel
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
-	var inst = preload("res://enemyBots/enemy1.tscn")
+	var inst = preload("res://enemyBots/PlowAndShred.tscn")
 	inst = inst.instantiate()
 	for x in inst.get_children():
 		if x is Camera2D:
