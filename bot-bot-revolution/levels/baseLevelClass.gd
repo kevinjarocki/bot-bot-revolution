@@ -53,8 +53,6 @@ func _level_complete():
 	$CanvasLayer/GameComplete.visible = true
 	$CanvasLayer/GameComplete/VBoxContainer/Timer.text = "Time to complete: %.2f" % timer
 	$CanvasLayer/GameComplete/VBoxContainer/Revolutions.text = "Completed with a total of " + str(revolutionCounter) + " revolutions"
-	$CanvasLayer/GameComplete/VBoxContainer/ExtraInfo.text = "You landed at a distance of %.2f m" % ((playerBotInst.position.x - 11630) / 100)
-	$CanvasLayer/GameComplete/VBoxContainer/ExtraInfo2.text = "That's pretty good! Over 10 m is good, over 20 m is great, over 50 m is a perfectly tuned machine"
 	if not BotHolder.completedLevels.has(BotHolder.currentLevel):
 		BotHolder.completedLevels.append(BotHolder.currentLevel)
 	
