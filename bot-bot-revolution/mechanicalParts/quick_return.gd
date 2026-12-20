@@ -28,7 +28,9 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	queue_redraw()
 	if dragging:
-		global_position = get_global_mouse_position().snapped(Settings.SNAP_SIZE)
+		var targetSpot = get_global_mouse_position().snapped(Settings.SNAP_SIZE)
+		if $Gear.spotIsFree(targetSpot):
+			global_position = targetSpot
 		
 	var target = armAngleFor($Gear.rotation)
 	if arm.freeze:
