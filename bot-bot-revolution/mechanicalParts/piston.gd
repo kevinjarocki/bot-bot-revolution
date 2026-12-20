@@ -42,7 +42,9 @@ func _draw() -> void:
 func _physics_process(delta: float) -> void:
 	queue_redraw()
 	if dragging:
-		global_position = get_global_mouse_position().snapped(Settings.SNAP_SIZE)
+		var targetSpot = get_global_mouse_position().snapped(Settings.SNAP_SIZE)
+		if $Gear.spotIsFree(targetSpot):
+			global_position = targetSpot
 	
 	var crankY = $Gear/crankArt.position.rotated($Gear.rotation).y # crank height relative to gear
 	$DampedSpringJoint2D.rest_length = $GrooveJoint2D.position.y + $GrooveJoint2D.length / 2 + crankY
