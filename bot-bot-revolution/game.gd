@@ -111,7 +111,7 @@ const LEVEL_10_PARTS := {
 	PRECISE_REV_CORE: 3,
 	GEAR: 4,
 	WHEEL: 2,
-	SAW: 0,
+	SAW: 2,
 	PISTON: 0,
 	QUICK_RETURN: 4,
 }
