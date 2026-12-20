@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://bvol1gf6s2j52"]
+
+[ext_resource type="Theme" uid="uid://na71u2kdmo3b" path="res://main_theme.tres" id="1_kyw3p"]
+[ext_resource type="Script" uid="uid://donvue5mdkawf" path="res://Examples/Example.gd" id="2_gttml"]
+[ext_resource type="PackedScene" uid="uid://bqmsdgd6cpttc" path="res://Examples/ExampleBots/inchWorm.tscn" id="3_k6eke"]
+[ext_resource type="PackedScene" uid="uid://biagbupbodyhu" path="res://Examples/ExampleBots/raceCar.tscn" id="4_jnnbf"]
+[ext_resource type="PackedScene" uid="uid://cjfl3bywf37ed" path="res://Examples/ExampleBots/SawKiller.tscn" id="5_lw2v6"]
+[ext_resource type="PackedScene" uid="uid://glbk1xij6dot" path="res://Examples/ExampleBots/truckBot.tscn" id="6_6k5tn"]
+
+[sub_resource type="Gradient" id="Gradient_tjrlb"]
+offsets = PackedFloat32Array(0, 0.4511628)
+colors = PackedColorArray(0.8557075, 0.9575537, 1, 1, 0.037804425, 0.5392803, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_4tboo"]
+frequency = 0.0476
+fractal_gain = 1.215
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_osowc"]
+noise = SubResource("FastNoiseLite_4tboo")
+color_ramp = SubResource("Gradient_tjrlb")
+
+[sub_resource type="LabelSettings" id="LabelSettings_470mv"]
+font_size = 32
+outline_size = 11
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Examples" type="Control" unique_id=1994138077]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_kyw3p")
+script = ExtResource("2_gttml")
+
+[node name="Background" type="TextureRect" parent="." unique_id=717396146]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
+mouse_filter = 2
+texture = SubResource("NoiseTexture2D_osowc")
+
+[node name="Label" type="Label" parent="." unique_id=326025890]
+layout_mode = 0
+offset_left = 430.0
+offset_top = 14.0
+offset_right = 718.0
+offset_bottom = 46.0
+text = "Bot Bot Revolution"
+label_settings = SubResource("LabelSettings_470mv")
+
+[node name="btnBack" type="Button" parent="." unique_id=1825762646]
+layout_mode = 0
+offset_left = 931.0
+offset_top = 13.0
+offset_right = 1143.0
+offset_bottom = 92.0
+theme_override_font_sizes/font_size = 24
+text = "Back to Main Menu"
+
+[node name="_RigidBody2D_309" parent="." unique_id=596955612 instance=ExtResource("3_k6eke")]
+position = Vector2(230, 489)
+
+[node name="_RigidBody2D_126" parent="." unique_id=674760259 instance=ExtResource("4_jnnbf")]
+position = Vector2(161, 246)
+
+[node name="_RigidBody2D_138" parent="." unique_id=572498569 instance=ExtResource("5_lw2v6")]
+position = Vector2(836.99963, 442.99997)
+
+[node name="_RigidBody2D_77" parent="." unique_id=1938609953 instance=ExtResource("6_6k5tn")]
+position = Vector2(832.9999, 193)
+
+[connection signal="pressed" from="btnBack" to="." method="_on_btn_back_pressed"]
