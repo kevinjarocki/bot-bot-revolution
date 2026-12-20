@@ -3,9 +3,9 @@ class_name QuickReturn
 
 @onready var arm : RigidBody2D = $Arm
 
-@export var pivotRatio := 2.0
+@export var pivotDistance := 60.0 # gear center to arm pivot
 @export var armRatio := 3.4
-@export var armSnap := 100.0 # how hard the arm chases the crank. over 150 can explode
+@export var armSnap := 100.0 # do NOT exceed 150, can explode
 
 var armLength := 0.0
 var dragging = false
@@ -70,9 +70,11 @@ func _draw() -> void:
 
 func applyCrank():
 	var crank = $Gear.data.crankDistance
-	armLength = crank * pivotRatio * armRatio
+	pivotDistance = maxf(pivotDistance, crank + 10.0) # pivot stays outside the crank circle
+	armLength = pivotDistance * armRatio
 	
 	if arm.freeze:
+		$ArmPin.position = Vector2(0, pivotDistance)
 		arm.position = $ArmPin.position # makes blueprint body stay still so joints build in the right spot
 		$Arm/CollisionShape2D.shape.size = Vector2(12, armLength)
 		$Arm/CollisionShape2D.position = Vector2(0, -armLength / 2)

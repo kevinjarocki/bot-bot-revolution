@@ -22,11 +22,23 @@ rough = true
 friction = 2.0
 rough = true
 
-[node name="Sandbox2" unique_id=907282274 instance=ExtResource("1_oc8oh")]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x6cm1"]
+size = Vector2(64, 64)
+
+[sub_resource type="Gradient" id="Gradient_vt8va"]
+offsets = PackedFloat32Array(0.27722773, 0.6188119, 1)
+colors = PackedColorArray(0, 0.96862745, 0, 1, 0.89411765, 0.99607843, 0.89411765, 0, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8hd6v"]
+gradient = SubResource("Gradient_vt8va")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Sandbox3" unique_id=907282274 instance=ExtResource("1_oc8oh")]
 script = ExtResource("2_btoxa")
 
 [node name="Label" type="Label" parent="CanvasLayer" parent_id_path=PackedInt32Array(1086882352) index="1" unique_id=810117683]
-custom_minimum_size = Vector2(300, 500)
+custom_minimum_size = Vector2(300, 300)
 anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
@@ -50,7 +62,7 @@ autostart = true
 physics_material_override = SubResource("PhysicsMaterial_658kj")
 
 [node name="Line2D" parent="basicLine4" index="0" unique_id=499386963]
-points = PackedVector2Array(-639, 208, -1592, 148)
+points = PackedVector2Array(-645, 214, -1592, 148)
 
 [node name="basicLine21" type="StaticBody2D" parent="." index="3" unique_id=534424545]
 position = Vector2(425, 128)
@@ -185,6 +197,12 @@ position = Vector2(-872, 110)
 
 [node name="Complete" parent="." index="13" unique_id=606329599]
 position = Vector2(4958, 811)
+
+[node name="CollisionShape2D" parent="Complete" index="0" unique_id=168572362]
+shape = SubResource("RectangleShape2D_x6cm1")
+
+[node name="TextureRect" parent="Complete" index="1" unique_id=477299275]
+texture = SubResource("GradientTexture2D_8hd6v")
 
 [node name="RaceGates" parent="." index="14" unique_id=175367160 instance=ExtResource("7_l6nmj")]
 scale = Vector2(2, 2)
