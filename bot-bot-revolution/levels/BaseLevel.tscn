@@ -7,6 +7,16 @@
 [ext_resource type="Script" uid="uid://ch83f76yrh0rj" path="res://levels/basic_line.gd" id="5_2mnwc"]
 [ext_resource type="Script" uid="uid://vgx53pon3w8g" path="res://levels/line_2d.gd" id="6_j08x7"]
 [ext_resource type="Script" uid="uid://dtihif2u4ha0g" path="res://levels/motor_switches.gd" id="7_motorsw"]
+[ext_resource type="AudioStream" uid="uid://c04q2u63bawjh" path="res://audio/voice/Sound 01.wav" id="8_h7m5i"]
+[ext_resource type="AudioStream" uid="uid://beqw5hsfwh138" path="res://audio/voice/Sound 02.wav" id="9_a4m2w"]
+[ext_resource type="AudioStream" uid="uid://5a1a8iollve2" path="res://audio/voice/Sound 03.wav" id="10_ml5sj"]
+[ext_resource type="AudioStream" uid="uid://tph6fyfxm2vs" path="res://audio/voice/Sound 04.wav" id="11_q2bj0"]
+[ext_resource type="AudioStream" uid="uid://c4ocejjkkvykt" path="res://audio/voice/Sound 05.wav" id="12_wipgv"]
+[ext_resource type="AudioStream" uid="uid://c4x8nuidu0oxa" path="res://audio/voice/Sound 06.wav" id="13_f5msl"]
+[ext_resource type="AudioStream" uid="uid://ddhlhe2ge3b82" path="res://audio/voice/Sound 07.wav" id="14_7gvol"]
+[ext_resource type="AudioStream" uid="uid://j1hancxtu7v2" path="res://audio/voice/Sound 08.wav" id="15_xuujq"]
+[ext_resource type="AudioStream" uid="uid://csusiaqpmsj7k" path="res://audio/voice/Sound 09.wav" id="16_y6dbl"]
+[ext_resource type="AudioStream" uid="uid://bcgqok2vbwfdf" path="res://audio/voice/Sound 10.wav" id="17_6g738"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x6cm1"]
 size = Vector2(64, 64)
@@ -20,7 +30,20 @@ gradient = SubResource("Gradient_vt8va")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
-[node name="Sandbox2" type="Node2D" unique_id=907282274]
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_byohs"]
+streams_count = 10
+stream_0/stream = ExtResource("8_h7m5i")
+stream_1/stream = ExtResource("9_a4m2w")
+stream_2/stream = ExtResource("10_ml5sj")
+stream_3/stream = ExtResource("11_q2bj0")
+stream_4/stream = ExtResource("12_wipgv")
+stream_5/stream = ExtResource("13_f5msl")
+stream_6/stream = ExtResource("14_7gvol")
+stream_7/stream = ExtResource("15_xuujq")
+stream_8/stream = ExtResource("16_y6dbl")
+stream_9/stream = ExtResource("17_6g738")
+
+[node name="Sandbox3" type="Node2D" unique_id=907282274]
 script = ExtResource("1_x6cm1")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1086882352]
@@ -83,4 +106,8 @@ offset_right = 40.0
 offset_bottom = 40.0
 texture = SubResource("GradientTexture2D_8hd6v")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=654984716]
+stream = SubResource("AudioStreamRandomizer_byohs")
+
 [connection signal="body_entered" from="Complete" to="." method="_on_complete_body_entered"]
+[connection signal="finished" from="AudioStreamPlayer" to="." method="_on_audio_stream_player_finished"]
