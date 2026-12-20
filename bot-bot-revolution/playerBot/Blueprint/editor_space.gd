@@ -327,6 +327,18 @@ func _on_wheel_radius_slider_value_changed(value: float) -> void:
 
 func _input(event):
 	
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_WHEEL_UP:
+		if wheel_radius_slider.is_visible_in_tree():
+			wheel_radius_slider.value += 1
+		if teeth_slider.is_visible_in_tree():
+			teeth_slider.value += 1
+	
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+		if wheel_radius_slider.is_visible_in_tree():
+			wheel_radius_slider.value -= 1
+		if teeth_slider.is_visible_in_tree():
+			teeth_slider.value -= 1
+	
 	if $DeleteOverlay.delete_mode and event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
 		if !$EditingGrid.get_global_rect().has_point(get_global_mouse_position()) and !$HBoxContainer/DeleteModeButton.is_hovered():
 			$HBoxContainer/DeleteModeButton.button_pressed = false
