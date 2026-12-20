@@ -15,20 +15,19 @@ outline_color = Color(0.124543816, 0.12812501, 0.12653944, 1)
 [node name="Sandbox2" unique_id=907282274 instance=ExtResource("1_qyb5k")]
 
 [node name="Label" type="Label" parent="CanvasLayer" parent_id_path=PackedInt32Array(1086882352) index="2" unique_id=406639102]
-custom_minimum_size = Vector2(300, 300)
 anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -210.0
-offset_right = 210.0
-offset_bottom = 31.0
+offset_left = -275.0
+offset_top = 7.0
+offset_right = 152.0
+offset_bottom = 170.0
 grow_horizontal = 2
 text = "Now learn to climb. 
 Like riding your bike, 
 lower, slower gearing helps with torque"
 label_settings = SubResource("LabelSettings_76ugp")
 horizontal_alignment = 1
-vertical_alignment = 1
 autowrap_mode = 2
 script = ExtResource("3_s1bpp")
 

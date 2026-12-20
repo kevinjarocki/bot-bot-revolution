@@ -2,6 +2,18 @@
 extends Node2D
 class_name Gear
 
+#Revolution Counter stuff
+signal revCounter()
+
+var previousRevolution := 0.000
+var revolutionCounter := 0.0:
+	set(value):
+		if value >= 1:
+			revCounter.emit()
+			revolutionCounter = 0
+		else:
+			revolutionCounter = value
+
 var meshList: Array[Gear] = []
 var toothRate := 0.0:
 	set(value):
@@ -47,8 +59,6 @@ var dragging = false
 func _ready() -> void:
 	apply_data()
 
-
-
 #PHYSICS
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint(): return
@@ -92,7 +102,9 @@ func _physics_process(delta: float) -> void:
 		$AudioStreamPlayer.pitch_scale = motorPitch
 	else:
 		$AudioStreamPlayer.playing = false
-
+	
+	revolutionCounter += absf(rotation/TAU - previousRevolution)
+	previousRevolution = rotation/TAU
 
 				
 # Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -60,6 +60,8 @@ func _ready() -> void:
 	if Game.has_part_limits():
 		level_label.text = Game.LEVELS[BotHolder.currentLevel]["name"]
 	
+	status_label.text = Game.LEVELS[BotHolder.currentLevel]["help"]
+	
 	_draw_Bot()
 
 	wheel_drop_guide = WheelDropGuideScene.new()
@@ -411,7 +413,7 @@ func _on_wall_button_toggled(toggled_on: bool) -> void:
 		$HBoxContainer/DeleteModeButton.button_pressed = false
 		firstWall = true
 		line2Dnode.clear_points()
-		$WallsTooltip.visible = true
+		#$WallsTooltip.visible = true
 		wallToggleBtn.text = "Click nodes to place exterior walls for your bot"
 		
 	if !toggled_on:
@@ -424,7 +426,7 @@ func _on_wall_button_toggled(toggled_on: bool) -> void:
 			
 		wallToggleBtn.button_pressed = false
 		wallToggleBtn.text = "Paint a chassis"
-		$WallsTooltip.visible = false
+		#$WallsTooltip.visible = false
 	
 	pass # Replace with function body.
 
@@ -528,49 +530,8 @@ func _pack_up_bot():
 	
 	_draw_Bot()
 	
-	#Confirmation of bot
-	return _confirm_bot()
-
-#Makes it so nothing else can be interacted with and then asks to confirm bot
-func _confirm_bot():
-	gameplayBlockingRect = ColorRect.new()
-	gameplayBlockingRect.color = Color(0,0,0,0.1)
-	gameplayBlockingRect.mouse_filter = Control.MOUSE_FILTER_STOP
-	gameplayBlockingRect.size = get_viewport().get_visible_rect().size
-	add_child(gameplayBlockingRect)
-	
-	var panelContainer = PanelContainer.new()
-	panelContainer.position = Vector2(214,55)
-	panelContainer.size = Vector2(922,125)
-	gameplayBlockingRect.add_child(panelContainer)
-	
-	var HboxCont = HBoxContainer.new()
-	panelContainer.add_child(HboxCont)
-	HboxCont.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	
-	var confirmButton = Button.new()
-	confirmButton.text = "Continue"
-	confirmButton.pressed.connect(_confirmation_pressed.bind(true))
-	confirmButton.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	HboxCont.add_child(confirmButton)
-	
-	var backButton = Button.new()
-	backButton.text = "Back"
-	backButton.pressed.connect(_confirmation_pressed.bind(false))
-	backButton.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	HboxCont.add_child(backButton)
-
-func _confirmation_pressed(answer: bool):
-	
-	if answer:
-		get_tree().change_scene_to_file(level_scene)
-		pass
-	
-	else:
-		gameplayBlockingRect.queue_free()
-		pass
-		
-	pass
+	#Launch level
+	get_tree().change_scene_to_file(level_scene)
 
 #You press top right button and now we create the bot and send it over to the selected level (or the sandbox if none)
 func _on_launch_pressed() -> void:
