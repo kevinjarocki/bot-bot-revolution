@@ -20,13 +20,13 @@ func start_wheel_drag(wheel: Wheel) -> void:
 
 
 func start_menu_drag(part_name: String) -> void:
-	if part_name == Game.WHEEL:
+	if part_name == Game.WHEEL or part_name == Game.SAW:
 		dragging_from_menu = true
 		queue_redraw()
 
 
 func end_menu_drag(part_name: String) -> void:
-	if part_name == Game.WHEEL:
+	if part_name == Game.WHEEL or part_name == Game.SAW:
 		dragging_from_menu = false
 		queue_redraw()
 
