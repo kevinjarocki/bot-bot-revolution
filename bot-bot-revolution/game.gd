@@ -94,6 +94,17 @@ const LEVEL_9_PARTS := {
 	QUICK_RETURN: 4,
 }
 
+const LEVEL_10_PARTS := {
+	STARTER_REV_CORE: 0,
+	REFINED_REV_CORE: 0,
+	PRECISE_REV_CORE: 3,
+	GEAR: 4,
+	WHEEL: 0,
+	SAW: 0,
+	PISTON: 0,
+	QUICK_RETURN: 4,
+}
+
 const LEVELS := {
 	1: {"name": "Level 1 - Move", "scene": "res://levels/level1.tscn", "parts": LEVEL_1_PARTS, "help": "Drag a motor from the left into the blueprint, the motor can accept a wheel; or drag in some more gears to mesh with the motor. Drag wheels onto gears and then enclose at least the axle of every gear in a chassis body by painting it's outer walls."},
 	2: {"name": "Level 2 - Climb", "scene": "res://levels/level2.tscn", "parts": LEVEL_2_PARTS, "help": "A small motor is slow but powerful; a large motor is fast but weak. Try changing the teeth counts."},
@@ -104,6 +115,7 @@ const LEVELS := {
 	7: {"name": "Level 7 - Hunt", "scene": "res://levels/level5.tscn", "parts": LEVEL_7_PARTS, "help": ""},
 	8: {"name": "Level 8 - Leap", "scene": "res://levels/BigJump.tscn", "parts": LEVEL_8_PARTS, "help": ""},
 	9: {"name": "Level 9 - Hop Along", "scene": "res://levels/HopAlong.tscn", "parts": LEVEL_9_PARTS, "help": "Use pistons and quick returns to move the chasis to the finish line."},
+	10: {"name": "Level 10 - Whack Attack", "scene": "res://levels/WhackAttack.tscn", "parts": LEVEL_9_PARTS, "help": "Break the boxes using any tools provided, like whack-a-mole!"},
 }
 
 # Part name -> number of that part available in the current level.
