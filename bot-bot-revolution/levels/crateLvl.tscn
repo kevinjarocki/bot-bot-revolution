@@ -1,88 +1,18 @@
 [gd_scene format=3 uid="uid://cl0t7j0a8i5xj"]
 
-[ext_resource type="Script" uid="uid://igtmixsfrdl0" path="res://levels/baseLevelClass.gd" id="1_7ier7"]
-[ext_resource type="Theme" uid="uid://na71u2kdmo3b" path="res://main_theme.tres" id="2_e3n85"]
-[ext_resource type="Script" uid="uid://b1wtxcdxdhdcv" path="res://levels/editor.gd" id="3_f422u"]
-[ext_resource type="Script" uid="uid://dtihif2u4ha0g" path="res://levels/motor_switches.gd" id="4_gm4sl"]
-[ext_resource type="Texture2D" uid="uid://c35hiqvenlx0d" path="res://levels/BlueprintNoiseTexture.tres" id="5_1t0yj"]
-[ext_resource type="Script" uid="uid://ch83f76yrh0rj" path="res://levels/basic_line.gd" id="6_yhod5"]
-[ext_resource type="Script" uid="uid://vgx53pon3w8g" path="res://levels/line_2d.gd" id="7_f10gs"]
+[ext_resource type="PackedScene" uid="uid://dctlge0vtiurt" path="res://levels/BaseLevel.tscn" id="1_bv0bo"]
 [ext_resource type="PackedScene" uid="uid://duscy3b8e778o" path="res://enemyBots/Crate.tscn" id="8_e3n85"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_x6cm1"]
-size = Vector2(64, 64)
+[node name="Sandbox3" unique_id=907282274 instance=ExtResource("1_bv0bo")]
 
-[sub_resource type="Gradient" id="Gradient_vt8va"]
-offsets = PackedFloat32Array(0.27722773, 0.6188119, 1)
-colors = PackedColorArray(0, 0.96862745, 0, 1, 0.89411765, 0.99607843, 0.89411765, 0, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_8hd6v"]
-gradient = SubResource("Gradient_vt8va")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-
-[node name="Sandbox2" type="Node2D" unique_id=907282274]
-script = ExtResource("1_7ier7")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1086882352]
-
-[node name="Editor" type="Button" parent="CanvasLayer" unique_id=372877819]
-offset_left = 973.0
-offset_top = 4.0
-offset_right = 1146.0
-offset_bottom = 65.0
-theme = ExtResource("2_e3n85")
-text = "Return to Editor"
-script = ExtResource("3_f422u")
-
-[node name="MotorSwitches" type="HBoxContainer" parent="CanvasLayer" unique_id=1086882360]
-offset_left = 8.0
-offset_top = 8.0
-theme = ExtResource("2_e3n85")
-theme_override_constants/separation = 12
-script = ExtResource("4_gm4sl")
-
-[node name="Parallax2D" type="Parallax2D" parent="." unique_id=204471874]
-repeat_size = Vector2(512, 512)
-repeat_times = 10
-
-[node name="TextureRect" type="TextureRect" parent="Parallax2D" unique_id=940981046]
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("5_1t0yj")
-
-[node name="basicLine4" type="StaticBody2D" parent="." unique_id=699185854]
-position = Vector2(425, 128)
-script = ExtResource("6_yhod5")
-
-[node name="Line2D" type="Line2D" parent="basicLine4" unique_id=499386963]
+[node name="Line2D" parent="basicLine4" parent_id_path=PackedInt32Array(699185854) index="0" unique_id=499386963]
 points = PackedVector2Array(-810, -221, -719, 59, 341, 52, 1499, 71, 1584, -306)
-width = 8.0
-script = ExtResource("7_f10gs")
-jitterStrength = 1
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="basicLine4" unique_id=689647135]
-polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
-
-[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1546390933]
-position = Vector2(231, -119)
-
-[node name="Complete" type="Area2D" parent="." unique_id=606329599]
+[node name="Complete" parent="." index="4" unique_id=606329599]
 position = Vector2(1578, 89)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Complete" unique_id=168572362]
-position = Vector2(32, 32)
-shape = SubResource("RectangleShape2D_x6cm1")
-
-[node name="TextureRect" type="TextureRect" parent="Complete" unique_id=477299275]
-offset_right = 40.0
-offset_bottom = 40.0
-texture = SubResource("GradientTexture2D_8hd6v")
-
-[node name="Crate" parent="." unique_id=558740699 instance=ExtResource("8_e3n85")]
+[node name="Crate" parent="." index="5" unique_id=558740699 instance=ExtResource("8_e3n85")]
 position = Vector2(632, 117)
 rotation = -0.027540445
 mass = 1000.0
 bot_name = "crate"
-
-[connection signal="body_entered" from="Complete" to="." method="_on_complete_body_entered"]
