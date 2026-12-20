@@ -419,13 +419,18 @@ func _on_wall_button_toggled(toggled_on: bool) -> void:
 	if !toggled_on:
 		$Brush.visible = false
 		remove_child(blueprintBlockingRect)
+		wallToggleBtn.text = "Re-Design Chassis"
 		if line2Dnode.points.size() <= 2:
 			line2Dnode.clear_points()
+			wallToggleBtn.text = "Paint a Chassis"
 		elif line2Dnode.points[0] != line2Dnode.points[-1]:
 			_make_chasis_line(line2Dnode.points[0])
 			
+			
 		wallToggleBtn.button_pressed = false
-		wallToggleBtn.text = "Paint a chassis"
+		
+		
+		
 		#$WallsTooltip.visible = false
 	
 	pass # Replace with function body.
