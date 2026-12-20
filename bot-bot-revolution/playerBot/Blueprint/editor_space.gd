@@ -332,7 +332,15 @@ func _input(event):
 			$HBoxContainer/DeleteModeButton.button_pressed = false
 		return
 	
-	elif $DeleteOverlay.delete_mode:
+	if event is InputEventMouseButton and event.button_mask == 2 and event.pressed and not event.is_echo():
+		$HBoxContainer/DeleteModeButton.button_pressed = true
+		pass
+	
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and not event.pressed:
+		$HBoxContainer/DeleteModeButton.button_pressed = false
+		pass
+	
+	if $DeleteOverlay.delete_mode:
 		return
 	
 	if event is InputEventMouse:
@@ -360,7 +368,7 @@ func _input(event):
 			#If clicked outside of area, therefore, exit wall build mode
 			else:
 				wallToggleBtn.press()
-
+		
 func _make_chasis_line(tempPos):
 	#This "firstwall" is just to place a temporary visual at the location. This gets deleted after the second click is located and therefore a real wall is drawn
 	if firstWall:
@@ -426,11 +434,8 @@ func _on_wall_button_toggled(toggled_on: bool) -> void:
 		elif line2Dnode.points[0] != line2Dnode.points[-1]:
 			_make_chasis_line(line2Dnode.points[0])
 			
-			
 		wallToggleBtn.button_pressed = false
-		
-		
-		
+
 		#$WallsTooltip.visible = false
 	
 	pass # Replace with function body.
@@ -575,7 +580,6 @@ func findMountBody(joint: Joint2D) -> RigidBody2D:
 			return node
 		node = node.get_parent()
 	return null
-
 
 func _on_pivot_slider_value_changed(value: float) -> void:
 	var crankPart := _getCrankPart()
