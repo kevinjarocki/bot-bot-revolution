@@ -9,8 +9,9 @@ const PRECISE_REV_CORE := "Precise Rev Core"
 const WHEEL := "Wheel"
 const SAW := "Saw"
 const PISTON := "Piston"
+const QUICK_RETURN := "Quick Return"
 
-const ALL_PARTS: Array[String] = [GEAR, STARTER_REV_CORE, REFINED_REV_CORE, PRECISE_REV_CORE, WHEEL, SAW, PISTON]
+const ALL_PARTS: Array[String] = [GEAR, STARTER_REV_CORE, REFINED_REV_CORE, PRECISE_REV_CORE, WHEEL, SAW, PISTON, QUICK_RETURN]
 # these are hidden from the parts menu instead of greyed out when a level gives none
 const HIDDEN_WHEN_UNAVAILABLE: Array[String] = [REFINED_REV_CORE, PRECISE_REV_CORE]
 
@@ -38,6 +39,7 @@ const LEVEL_4_PARTS := {
 	GEAR: 8,
 	WHEEL: 2,
 	PISTON: 1,
+	QUICK_RETURN: 1,
 }
 const LEVEL_5_PARTS := {
 	STARTER_REV_CORE: 1,
@@ -47,6 +49,7 @@ const LEVEL_5_PARTS := {
 	WHEEL: 2,
 	SAW: 1,
 	PISTON: 1,
+	QUICK_RETURN: 1,
 }
 const LEVEL_6_PARTS := {
 	STARTER_REV_CORE: 1,
@@ -56,6 +59,7 @@ const LEVEL_6_PARTS := {
 	WHEEL: 2,
 	SAW: 1,
 	PISTON: 1,
+	QUICK_RETURN: 1,
 }
 
 const LEVEL_7_PARTS := {
@@ -65,6 +69,7 @@ const LEVEL_7_PARTS := {
 	GEAR: 8,
 	WHEEL: 2,
 	SAW: 1,
+	QUICK_RETURN: 1,
 }
 
 const LEVEL_8_PARTS := {
@@ -75,6 +80,7 @@ const LEVEL_8_PARTS := {
 	WHEEL: 4,
 	SAW: 2,
 	PISTON: 2,
+	QUICK_RETURN: 1,
 }
 
 const LEVELS := {

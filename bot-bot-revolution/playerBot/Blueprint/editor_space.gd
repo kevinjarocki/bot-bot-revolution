@@ -1,5 +1,7 @@
 extends Control
 
+const WheelDropGuideScene := preload("res://playerBot/Blueprint/wheel_drop_guide.gd")
+
 @export var weight = 0.00004 #this number times total area for a weight (Full blueprint is 1,000,000)
 @export var toothWeight = 0.05
 
@@ -35,6 +37,7 @@ var selected_gear: Gear
 var selected_gear_color: Color
 var selected_wheel: Wheel
 var selected_wheel_color: Color
+var wheel_drop_guide: WheelDropGuide
 
 @onready var part_items: Array[Node] = $PanelContainer/VBoxContainer.find_children("*", "MenuPartItem", true, false)
 @onready var level_label: Label = $VBoxContainer/HBoxContainer/LevelLabel
@@ -55,6 +58,13 @@ func _ready() -> void:
 		level_label.text = Game.LEVELS[BotHolder.currentLevel]["name"]
 	
 	_draw_Bot()
+
+	wheel_drop_guide = WheelDropGuideScene.new()
+	wheel_drop_guide.z_index = 100
+	$EditingGrid/SubViewportContainer/SubViewport.add_child(wheel_drop_guide)
+	for item in part_items:
+		item.drag_started.connect(wheel_drop_guide.start_menu_drag)
+		item.drag_ended.connect(wheel_drop_guide.end_menu_drag)
 	
 	line2Dnode.width = Settings.SNAP_SIZE.y/2
 	blueprintNode.child_entered_tree.connect(_on_blueprint_child_entered)
@@ -174,10 +184,10 @@ func _on_gear_selected(gear: Gear) -> void:
 	_select_gear(gear)
 
 func _on_wheel_selected(wheel: Wheel) -> void:
-	print(wallToggleBtn.button_pressed)
 	if wallToggleBtn.button_pressed or $DeleteOverlay.delete_mode:
 		return
 	_select_wheel(wheel)
+	wheel_drop_guide.start_wheel_drag(wheel)
 
 func _select_gear(gear: Gear) -> void:
 	_select_wheel(null)

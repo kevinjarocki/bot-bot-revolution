@@ -19,6 +19,7 @@
 [ext_resource type="AudioStream" uid="uid://4aiswoqi3dx" path="res://audio/sounds/purchaseFail.wav" id="14_vhdxi"]
 [ext_resource type="PackedScene" uid="uid://cvw875c566862" path="res://mechanicalParts/saw.tscn" id="18_saw"]
 [ext_resource type="PackedScene" uid="uid://sy4d1tqadfs3" path="res://mechanicalParts/piston.tscn" id="19_piston"]
+[ext_resource type="PackedScene" uid="uid://cjed6qrx246nj" path="res://mechanicalParts/quickReturn.tscn" id="21_quick_return"]
 [ext_resource type="Texture2D" uid="uid://d2oy77tnu0sg4" path="res://GameArt/brush.png" id="20_7kuvf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ljcrk"]
@@ -192,7 +193,7 @@ text = "Starter Rev Core"
 horizontal_alignment = 1
 
 [node name="MotorizedGearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/StarterRevCoreEntry" unique_id=224124619 node_paths=PackedStringArray("name_label")]
-custom_minimum_size = Vector2(0, 72)
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 stretch = true
 script = ExtResource("3_item")
@@ -205,7 +206,7 @@ name_label = NodePath("../MotorizedGearLabel")
 transparent_bg = true
 handle_input_locally = false
 gui_disable_input = true
-size = Vector2i(190, 72)
+size = Vector2i(190, 60)
 render_target_update_mode = 4
 
 [node name="Camera2D" type="Camera2D" parent="PanelContainer/VBoxContainer/StarterRevCoreEntry/MotorizedGearItem/SubViewport" unique_id=224124621]
@@ -214,7 +215,7 @@ anchor_mode = 0
 zoom = Vector2(0.58, 0.58)
 
 [node name="SampleGear" type="Node2D" parent="PanelContainer/VBoxContainer/StarterRevCoreEntry/MotorizedGearItem/SubViewport" unique_id=224124622]
-position = Vector2(78, 35)
+position = Vector2(78, 29)
 script = ExtResource("8_geardraw")
 radius = 25.2
 teeth = 7
@@ -230,7 +231,7 @@ text = "Refined Rev Core"
 horizontal_alignment = 1
 
 [node name="MotorizedGearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/RefinedRevCore" unique_id=1722389596 node_paths=PackedStringArray("name_label")]
-custom_minimum_size = Vector2(0, 72)
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 stretch = true
 script = ExtResource("3_item")
@@ -243,7 +244,7 @@ name_label = NodePath("../MotorizedGearLabel")
 transparent_bg = true
 handle_input_locally = false
 gui_disable_input = true
-size = Vector2i(190, 72)
+size = Vector2i(190, 60)
 render_target_update_mode = 4
 
 [node name="Camera2D" type="Camera2D" parent="PanelContainer/VBoxContainer/RefinedRevCore/MotorizedGearItem/SubViewport" unique_id=2025482852]
@@ -252,7 +253,7 @@ anchor_mode = 0
 zoom = Vector2(0.58, 0.58)
 
 [node name="SampleGear" type="Node2D" parent="PanelContainer/VBoxContainer/RefinedRevCore/MotorizedGearItem/SubViewport" unique_id=1079069459]
-position = Vector2(78, 35)
+position = Vector2(78, 29)
 script = ExtResource("8_geardraw")
 radius = 25.2
 teeth = 7
@@ -268,7 +269,7 @@ text = "Precise Rev Core"
 horizontal_alignment = 1
 
 [node name="MotorizedGearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/PreciseRevCore" unique_id=242750620 node_paths=PackedStringArray("name_label")]
-custom_minimum_size = Vector2(0, 72)
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 stretch = true
 script = ExtResource("3_item")
@@ -281,7 +282,7 @@ name_label = NodePath("../MotorizedGearLabel")
 transparent_bg = true
 handle_input_locally = false
 gui_disable_input = true
-size = Vector2i(190, 72)
+size = Vector2i(190, 60)
 render_target_update_mode = 4
 
 [node name="Camera2D" type="Camera2D" parent="PanelContainer/VBoxContainer/PreciseRevCore/MotorizedGearItem/SubViewport" unique_id=246851906]
@@ -290,7 +291,7 @@ anchor_mode = 0
 zoom = Vector2(0.58, 0.58)
 
 [node name="SampleGear" type="Node2D" parent="PanelContainer/VBoxContainer/PreciseRevCore/MotorizedGearItem/SubViewport" unique_id=1321813556]
-position = Vector2(78, 35)
+position = Vector2(78, 29)
 script = ExtResource("8_geardraw")
 radius = 25.2
 teeth = 7
@@ -341,6 +342,45 @@ script = ExtResource("3_item")
 part_scene = ExtResource("18_saw")
 part_name = "Saw"
 name_label = NodePath("../SawLabel")
+
+[node name="QuickReturnEntry" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=1650000010]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="QuickReturnLabel" type="Label" parent="PanelContainer/VBoxContainer/QuickReturnEntry" unique_id=1650000011]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 12
+text = "Quick Return"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="QuickReturnItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/QuickReturnEntry" unique_id=1650000012 node_paths=PackedStringArray("name_label")]
+custom_minimum_size = Vector2(94, 48)
+layout_mode = 2
+stretch = true
+script = ExtResource("3_item")
+part_scene = ExtResource("21_quick_return")
+part_name = "Quick Return"
+name_label = NodePath("../QuickReturnLabel")
+
+[node name="SubViewport" type="SubViewport" parent="PanelContainer/VBoxContainer/QuickReturnEntry/QuickReturnItem" unique_id=1650000013]
+transparent_bg = true
+handle_input_locally = false
+gui_disable_input = true
+size = Vector2i(94, 48)
+render_target_update_mode = 4
+
+[node name="Camera2D" type="Camera2D" parent="PanelContainer/VBoxContainer/QuickReturnEntry/QuickReturnItem/SubViewport" unique_id=1650000014]
+anchor_mode = 0
+zoom = Vector2(0.42, 0.42)
+
+[node name="QuickReturnPreview" parent="PanelContainer/VBoxContainer/QuickReturnEntry/QuickReturnItem/SubViewport" unique_id=1650000015 instance=ExtResource("21_quick_return")]
+position = Vector2(55, 24)
+rotation = 1.5707964
 
 [node name="Control" type="Control" parent="PanelContainer/VBoxContainer" unique_id=1303148721]
 layout_mode = 2

@@ -1,6 +1,9 @@
 class_name MenuPartItem
 extends Control
 
+signal drag_started(part_name: String)
+signal drag_ended(part_name: String)
+
 @export var part_scene: PackedScene
 @export var part_gear_data: gearData
 @export var part_name: String
@@ -8,6 +11,7 @@ extends Control
 
 # -1 means unlimited
 var remaining := -1
+var drag_in_progress := false
 
 func _ready() -> void:
 	_update_sample_from_gear_data()
@@ -61,6 +65,8 @@ func _get_drag_data(_at_position: Vector2) -> Variant:
 	var holder := Control.new()
 	holder.add_child(preview)
 	set_drag_preview(holder)
+	drag_in_progress = true
+	drag_started.emit(part_name)
 
 	return {
 		"scene": part_scene,
@@ -69,6 +75,12 @@ func _get_drag_data(_at_position: Vector2) -> Variant:
 		"gear_drawing": _get_gear_drawing_data(),
 		"part_name": part_name,
 	}
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_DRAG_END and drag_in_progress:
+		drag_in_progress = false
+		drag_ended.emit(part_name)
 
 func _get_preview_texture() -> Texture2D:
 	if "texture" in self:
