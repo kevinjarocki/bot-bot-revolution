@@ -18,6 +18,11 @@
 [ext_resource type="AudioStream" uid="uid://csusiaqpmsj7k" path="res://audio/voice/Sound 09.wav" id="16_y6dbl"]
 [ext_resource type="AudioStream" uid="uid://bcgqok2vbwfdf" path="res://audio/voice/Sound 10.wav" id="17_6g738"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_470mv"]
+font_size = 48
+outline_size = 15
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x6cm1"]
 size = Vector2(64, 64)
 
@@ -48,15 +53,6 @@ script = ExtResource("1_x6cm1")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1086882352]
 
-[node name="Editor" type="Button" parent="CanvasLayer" unique_id=372877819]
-offset_left = 973.0
-offset_top = 4.0
-offset_right = 1146.0
-offset_bottom = 65.0
-theme = ExtResource("2_vt8va")
-text = "Return to Editor"
-script = ExtResource("3_w37d0")
-
 [node name="MotorSwitches" type="HBoxContainer" parent="CanvasLayer" unique_id=1086882360]
 offset_left = 8.0
 offset_top = 8.0
@@ -69,6 +65,64 @@ offset_left = 9.0
 offset_top = 608.0
 offset_right = 364.0
 offset_bottom = 640.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1354702431]
+offset_left = 997.0
+offset_top = 5.0
+offset_right = 1133.0
+offset_bottom = 83.0
+theme = ExtResource("2_vt8va")
+
+[node name="Editor" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=372877819]
+custom_minimum_size = Vector2(150, 75)
+layout_mode = 2
+theme = ExtResource("2_vt8va")
+text = "Return to Editor"
+script = ExtResource("3_w37d0")
+
+[node name="Time" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1958953715]
+layout_mode = 2
+text = "Time:"
+
+[node name="Revolutions" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1016617433]
+layout_mode = 2
+text = "Total Revolutions:"
+
+[node name="GameComplete" type="PanelContainer" parent="CanvasLayer" unique_id=2084388052]
+visible = false
+offset_right = 1152.0
+offset_bottom = 648.0
+theme = ExtResource("2_vt8va")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/GameComplete" unique_id=670533140]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="CanvasLayer/GameComplete/VBoxContainer" unique_id=286268057]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme = ExtResource("2_vt8va")
+
+[node name="Header" type="Label" parent="CanvasLayer/GameComplete/VBoxContainer" unique_id=1555660216]
+layout_mode = 2
+text = "Level Complete!"
+label_settings = SubResource("LabelSettings_470mv")
+horizontal_alignment = 1
+
+[node name="Timer" type="Label" parent="CanvasLayer/GameComplete/VBoxContainer" unique_id=2123914213]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+
+[node name="Revolutions" type="Label" parent="CanvasLayer/GameComplete/VBoxContainer" unique_id=1247456714]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+
+[node name="Continue" type="Button" parent="CanvasLayer/GameComplete/VBoxContainer" unique_id=1433056059]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Continue"
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=204471874]
 repeat_size = Vector2(512, 512)
@@ -111,5 +165,6 @@ stream = SubResource("AudioStreamRandomizer_byohs")
 pitch_scale = 1.26
 bus = &"Voice"
 
+[connection signal="pressed" from="CanvasLayer/GameComplete/VBoxContainer/Continue" to="." method="_on_continue_pressed"]
 [connection signal="body_entered" from="Complete" to="." method="_on_complete_body_entered"]
 [connection signal="finished" from="AudioStreamPlayer" to="." method="_on_audio_stream_player_finished"]

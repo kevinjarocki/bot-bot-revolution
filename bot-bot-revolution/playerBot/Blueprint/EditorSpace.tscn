@@ -199,7 +199,7 @@ stretch = true
 script = ExtResource("3_item")
 part_scene = ExtResource("2_rtmrw")
 part_gear_data = ExtResource("8_vyqg5")
-part_name = "Starter Rev Core"
+part_name = "Starter Motor"
 name_label = NodePath("../MotorizedGearLabel")
 
 [node name="SubViewport" type="SubViewport" parent="PanelContainer/VBoxContainer/StarterRevCoreEntry/MotorizedGearItem" unique_id=224124620]
@@ -237,7 +237,7 @@ stretch = true
 script = ExtResource("3_item")
 part_scene = ExtResource("2_rtmrw")
 part_gear_data = ExtResource("9_ffjkj")
-part_name = "Refined Rev Core"
+part_name = "Intermediate Motor"
 name_label = NodePath("../MotorizedGearLabel")
 
 [node name="SubViewport" type="SubViewport" parent="PanelContainer/VBoxContainer/RefinedRevCore/MotorizedGearItem" unique_id=1066533409]
@@ -275,7 +275,7 @@ stretch = true
 script = ExtResource("3_item")
 part_scene = ExtResource("2_rtmrw")
 part_gear_data = ExtResource("10_78otk")
-part_name = "Precise Rev Core"
+part_name = "Advanced Motor"
 name_label = NodePath("../MotorizedGearLabel")
 
 [node name="SubViewport" type="SubViewport" parent="PanelContainer/VBoxContainer/PreciseRevCore/MotorizedGearItem" unique_id=1319823706]
@@ -607,6 +607,7 @@ label_settings = SubResource("LabelSettings_b280r")
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=860286033]
 layout_mode = 2
 text = "Build your bot, then press \"Send it\""
+autowrap_mode = 3
 
 [node name="Brush" type="Sprite2D" parent="." unique_id=1367566328]
 visible = false
