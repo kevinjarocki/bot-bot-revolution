@@ -452,7 +452,7 @@ func _pack_up_bot():
 	#If there is no chassis drawn
 	if line2Dnode.points.size() == 0:
 		var label = Label.new()
-		label.text = "At least a chassis is required to launch into a level"
+		label.text = "Paint your chassis before you start"
 		$VBoxContainer.add_child(label)
 		label.add_theme_font_size_override("font_size", 24)
 		get_tree().create_timer(2.0).timeout.connect(label.queue_free)
@@ -576,11 +576,11 @@ func _confirmation_pressed(answer: bool):
 func _on_launch_pressed() -> void:
 	var over_limit := _get_over_limit_parts()
 	if not over_limit.is_empty():
-		status_label.text = "Too many parts for this level: " + ", ".join(over_limit)
+		status_label.text = "Incompatible parts for this level: " + ", ".join(over_limit)
 		$EditingGrid/DropTarget/AudioStreamPlayer2D.play()
 		return
 	if not _pack_up_bot():
-		status_label.text = "Place walls around your bot before sending it"
+		status_label.text = "Use the Paint Chassis button in the bottom left"
 		return
 	if level_scene == "":
 		level_scene = "res://levels/sandbox.tscn"

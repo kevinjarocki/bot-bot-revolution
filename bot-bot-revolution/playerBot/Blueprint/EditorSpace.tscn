@@ -581,7 +581,7 @@ grow_horizontal = 0
 
 [node name="DeleteModeButton" type="Button" parent="HBoxContainer" unique_id=180483402]
 layout_mode = 2
-tooltip_text = "Click a blueprint part or its red X to delete it."
+tooltip_text = "Click parts (x)  to delete"
 toggle_mode = true
 text = "Delete Mode"
 
@@ -622,7 +622,7 @@ layout_mode = 2
 
 [node name="ChangeLevelButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=66002417]
 layout_mode = 2
-tooltip_text = "Go back to the level select screen. Your bot is kept."
+tooltip_text = "Return to level select"
 text = "Change Level"
 
 [node name="LevelLabel" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=959283619]
@@ -632,7 +632,11 @@ label_settings = SubResource("LabelSettings_b280r")
 
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=860286033]
 layout_mode = 2
-text = "Build your bot, then press \"Send it\""
+text = "Heres where you create your Bots
+Power with a motor
+Use gears to move that motion around
+Paint a chassis/frame around your bot 
+Make sure your axles are inside the chassis"
 
 [node name="Brush" type="Sprite2D" parent="." unique_id=1367566328]
 visible = false
