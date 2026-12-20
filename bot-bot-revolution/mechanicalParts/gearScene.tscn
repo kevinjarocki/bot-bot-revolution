@@ -61,6 +61,7 @@ shape = SubResource("CircleShape2D_syp7s")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1423116472]
 stream = ExtResource("7_21yso")
 autoplay = true
+bus = &"Motors"
 
 [connection signal="dropped" from="." to="." method="_on_dropped"]
 [connection signal="area_entered" from="meshArea" to="." method="_on_mesh_area_area_entered"]
