@@ -1,5 +1,16 @@
-[gd_scene format=3 uid="uid://dq4jigk22keru"]
+[gd_scene format=3 uid="uid://dtde3mu1vsu5t"]
 
 [ext_resource type="PackedScene" uid="uid://dctlge0vtiurt" path="res://levels/BaseLevel.tscn" id="1_kp4td"]
+[ext_resource type="Script" uid="uid://cdlaoitnsn47g" path="res://levels/whack_attack.gd" id="2_prsa0"]
 
 [node name="Sandbox3" unique_id=907282274 instance=ExtResource("1_kp4td")]
+script = ExtResource("2_prsa0")
+
+[node name="Line2D" parent="basicLine4" parent_id_path=PackedInt32Array(699185854) index="0" unique_id=499386963]
+points = PackedVector2Array(1006, 134, -2254, 157)
+
+[node name="SpawnPoint" parent="." index="3" unique_id=1546390933]
+position = Vector2(-1528, 115)
+
+[node name="SpawnPoint2" type="Marker2D" parent="." index="4" unique_id=1562880246]
+position = Vector2(653, 195)
