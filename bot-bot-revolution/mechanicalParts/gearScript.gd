@@ -20,6 +20,7 @@ var chainPush := 0.0
 var chainDrag := 0.0
 var chainWheels: Array[Wheel] = []
 
+var motorPitch := 40.0
 #stuff to visualize strain
 var strain := -2.0
 @export var maxShake := 3.0 #units in pixels of shaking
@@ -82,6 +83,15 @@ func _physics_process(delta: float) -> void:
 		toothRate = 0
 	if data.isMotorized:
 		updateStrain()
+	if abs(toothRate) > 0 and data.isMotorized:
+		if $AudioStreamPlayer.playing:
+			pass
+		else:
+			$AudioStreamPlayer.play()
+		motorPitch = (1.6)/80 * abs(toothRate) + 0.20
+		$AudioStreamPlayer.pitch_scale = motorPitch
+	else:
+		$AudioStreamPlayer.playing = false
 
 
 				
