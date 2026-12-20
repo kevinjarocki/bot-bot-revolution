@@ -58,6 +58,17 @@ corner_detail = 5
 
 [sub_resource type="Theme" id="Theme_c5he3"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7rb4a"]
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+bg_color = Color(0.29301494, 0.58473504, 0.76862746, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_470mv"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_mj7u7"]
@@ -498,6 +509,7 @@ text = "Direction: Clockwise"
 [node name="ReverseMotorButton" type="Button" parent="PartControlsWindow/MarginContainer/VBoxContainer/MotorControls" unique_id=919402558]
 layout_mode = 2
 tooltip_text = "Reverse the selected motor's spin direction."
+theme_override_styles/normal = SubResource("StyleBoxFlat_7rb4a")
 text = "Reverse Direction"
 
 [node name="WheelControls" type="VBoxContainer" parent="PartControlsWindow/MarginContainer/VBoxContainer" unique_id=513667280]
