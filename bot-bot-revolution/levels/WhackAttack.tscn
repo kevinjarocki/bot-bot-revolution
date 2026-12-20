@@ -2,12 +2,21 @@
 
 [ext_resource type="PackedScene" uid="uid://dctlge0vtiurt" path="res://levels/BaseLevel.tscn" id="1_kp4td"]
 [ext_resource type="Script" uid="uid://cdlaoitnsn47g" path="res://levels/whack_attack.gd" id="2_prsa0"]
+[ext_resource type="Theme" uid="uid://na71u2kdmo3b" path="res://main_theme.tres" id="3_theme"]
 
 [node name="Sandbox3" unique_id=907282274 instance=ExtResource("1_kp4td")]
 script = ExtResource("2_prsa0")
 
+[node name="Goal" type="Label" parent="CanvasLayer" parent_id_path=PackedInt32Array(1086882352) index="2" unique_id=1739204518]
+offset_left = 974.0
+offset_top = 73.0
+offset_right = 1062.0
+offset_bottom = 96.0
+theme = ExtResource("3_theme")
+text = "Destroyed: "
+
 [node name="Line2D" parent="basicLine4" parent_id_path=PackedInt32Array(699185854) index="0" unique_id=499386963]
-points = PackedVector2Array(1006, 134, -2254, 157)
+points = PackedVector2Array(969, -346, 965.603, 134.28497, -2254, 157, 782, 136, -2299, 155, -2418, 145, -2455, 134, -2527, 108, -2566, 56, -2582, 18, -2608, -42, -2626, -97, -2634, -154, -2652, -234, -2660, -257, -2673, -314, -2673, -351)
 
 [node name="SpawnPoint" parent="." index="3" unique_id=1546390933]
 position = Vector2(-1528, 115)
@@ -28,4 +37,5 @@ position = Vector2(-135, 148)
 position = Vector2(584, 139)
 
 [node name="Complete" parent="." index="9" unique_id=606329599]
-position = Vector2(868, 70)
+visible = false
+position = Vector2(309, 1152)
