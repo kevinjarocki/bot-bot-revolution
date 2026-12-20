@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://bqmsdgd6cpttc"]
+
+[ext_resource type="PackedScene" uid="uid://sy4d1tqadfs3" path="res://mechanicalParts/piston.tscn" id="2_u8y6a"]
+[ext_resource type="PackedScene" uid="uid://d0i3a0wjkau2k" path="res://mechanicalParts/gearScene.tscn" id="3_ci3f7"]
+[ext_resource type="Script" uid="uid://b263y6gwqnv86" path="res://mechanicalParts/gearData.gd" id="4_e3lla"]
+[ext_resource type="PackedScene" uid="uid://dx7ttsbf88ies" path="res://mechanicalParts/wheel.tscn" id="5_nbuul"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_kcgw2"]
+friction = 0.1
+
+[sub_resource type="Resource" id="Resource_lsqmo"]
+script = ExtResource("4_e3lla")
+isMotorized = true
+motorPower = 720000000.0
+motorRpm = 80
+metadata/_custom_type_script = "uid://b263y6gwqnv86"
+
+[sub_resource type="Resource" id="Resource_ue0lv"]
+script = ExtResource("4_e3lla")
+metadata/_custom_type_script = "uid://b263y6gwqnv86"
+
+[node name="_RigidBody2D_309" type="RigidBody2D" unique_id=596955612]
+physics_material_override = SubResource("PhysicsMaterial_kcgw2")
+gravity_scale = 0.0
+max_contacts_reported = 5
+
+[node name="_CollisionPolygon2D_301" type="CollisionPolygon2D" parent="." unique_id=909245277]
+polygon = PackedVector2Array(-180, -15, -180, -3, -180, 9, -180, 21, 300, 21, 300, -3, 300, -15, -180, -15)
+
+[node name="_Line2D_302" type="Line2D" parent="." unique_id=233457762]
+points = PackedVector2Array(-180, -15, -180, -3, -180, 9, -180, 21, 300, 21, 300, -3, 300, -15, -180, -15)
+
+[node name="Piston" parent="." unique_id=925559695 instance=ExtResource("2_u8y6a")]
+position = Vector2(168, 9)
+rotation = 1.5707964
+metadata/part_name = "Piston"
+
+[node name="Gear" parent="." unique_id=579158803 instance=ExtResource("3_ci3f7")]
+position = Vector2(278.141, 5.1266174)
+rotation = 429.99875
+scale = Vector2(0.9999999, 0.9999999)
+data = SubResource("Resource_lsqmo")
+metadata/part_name = "Precise Rev Core"
+
+[node name="Wheel" parent="Gear" unique_id=1376154193 instance=ExtResource("5_nbuul")]
+top_level = true
+position = Vector2(278, 4.9999924)
+rotation = -2.795366
+inertia = 54964.793
+linear_velocity = Vector2(44.22179, 1.2670013)
+angular_velocity = 7.9043555
+radius = 40.0
+isLive = true
+metadata/part_name = "Wheel"
+
+[node name="Gear2" parent="." unique_id=52444002 instance=ExtResource("3_ci3f7")]
+position = Vector2(-168, 9)
+rotation = -173.23439
+data = SubResource("Resource_ue0lv")
+metadata/part_name = "Gear"
+
+[node name="Wheel" parent="Gear2" unique_id=1921837718 instance=ExtResource("5_nbuul")]
+top_level = true
+position = Vector2(-167, 9)
+rotation = 2.3136897
+inertia = 54964.793
+linear_velocity = Vector2(44.329185, 0.52517104)
+angular_velocity = -5.9885654
+isLive = true
+metadata/part_name = "Wheel"

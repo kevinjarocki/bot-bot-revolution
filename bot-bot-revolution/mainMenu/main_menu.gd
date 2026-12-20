@@ -48,4 +48,4 @@ func _on_btnsandbox_pressed() -> void:
 	get_tree().root.add_child(sound)
 	sound.play()
 	Game.clear_level()
-	get_tree().change_scene_to_file("res://levels/sandbox.tscn")
+	get_tree().change_scene_to_file("res://Examples/ExampleScene.tscn")
