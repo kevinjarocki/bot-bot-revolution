@@ -32,7 +32,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 				var translationSpeed = ((contactNode.linear_velocity - linear_velocity).length())
 				
 				if translationSpeed > 40:
-					contactNode.currentHealth -= abs(damage * rotationSpeed * (translationSpeed*.03) * 0.03)
+					contactNode.currentHealth -= abs(damage * clampf(rotationSpeed, 1, rotationSpeed) * (translationSpeed*.03) * 0.03)
 				else:
 					contactNode.currentHealth -= abs(damage * rotationSpeed  * 0.03)
 				timerNode.start(0.1)
