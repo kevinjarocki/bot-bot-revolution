@@ -30,6 +30,10 @@ func _ready() -> void:
 	add_child(inst4)
 	
 	inst.global_position = $SpawnPoint2.global_position
+	inst1.global_position = $SpawnPoint3.global_position
+	inst2.global_position = $SpawnPoint4.global_position
+	inst3.global_position = $SpawnPoint5.global_position
+	inst4.global_position = $SpawnPoint6.global_position
 	inst.killed.connect(_level_complete)
 	
 	super()

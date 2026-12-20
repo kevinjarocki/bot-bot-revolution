@@ -9,7 +9,7 @@ env:
   GODOT_VERSION: 4.8
   EXPORT_NAME: index  # Recommended to use 'index' for web builds
   ITCH_USERNAME: kevinjarocki
-  ITCH_GAME_ID: bot-bot-revolution
+  ITCH_GAME_ID: gearpocalypse
 
 jobs:
   export-web:
