@@ -350,9 +350,15 @@ func _make_chasis_line(tempPos):
 		line2Dnode.remove_point(line2Dnode.points.size() - 1)
 	
 	#If the new point will intersect, all previous segments (except for most recent segment)
-	elif line2Dnode.points.size() >= 3 and _intersection_checker(tempPos):
-		line2Dnode.clear_points()
-		firstWall = true
+	elif line2Dnode.points.size() >= 3 and _intersection_checker(tempPos) != null:
+		print("homo")
+		if _intersection_checker(tempPos) == tempPos:
+			print("wowee")
+			_make_chasis_line(line2Dnode.points[0])
+		else:
+			print("burb")
+			line2Dnode.clear_points()
+			firstWall = true
 	
 	#If you complete the enclosure. Toggle off build mode
 	elif (line2Dnode.points.size() >=2 ) and (line2Dnode.points[0] == tempPos):
@@ -392,12 +398,13 @@ func _on_wall_button_toggled(toggled_on: bool) -> void:
 
 #Checks intersections but ignores the most recent line
 func _intersection_checker(tempPos):
+	
 	for x in range(line2Dnode.points.size() - 2):
 		var checker = Geometry2D.segment_intersects_segment(line2Dnode.points[0+x], line2Dnode.points[1+x], line2Dnode.points[-1], tempPos)
 		if (checker != null) and (checker != line2Dnode.points[-1]) and (line2Dnode.points[0] != checker):
-			return true
+			return checker
 			
-	return false
+	return null
 
 func _on_delete_mode_button_toggled(toggled_on: bool) -> void:
 	if toggled_on:

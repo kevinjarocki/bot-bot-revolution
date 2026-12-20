@@ -26,12 +26,14 @@ func _on_player_bot_killed():
 	get_tree().change_scene_to_file.call_deferred("res://playerBot/Blueprint/EditorSpace.tscn")
 
 func _level_complete():
+	
 	if not BotHolder.completedLevels.has(BotHolder.currentLevel):
 		BotHolder.completedLevels.append(BotHolder.currentLevel)
+	
+	BotHolder.playerBot = null
+	
 	if !$AudioStreamPlayer.playing:
 		$AudioStreamPlayer.play()	
 	
-
-
 func _on_audio_stream_player_finished() -> void:
 	get_tree().change_scene_to_file.call_deferred("res://levelSelect/LevelSelect.tscn")
