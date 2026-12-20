@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://wbrf1jepkvf0"]
+
+[ext_resource type="PackedScene" uid="uid://dctlge0vtiurt" path="res://levels/BaseLevel.tscn" id="1_7whys"]
+[ext_resource type="PackedScene" path="res://enemyBots/TrashTalker.tscn" id="2_b2xli"]
+[ext_resource type="Script" uid="uid://mhhgg8l1kx3x" path="res://levels/boxer_scene.gd" id="2_ngrqx"]
+
+[node name="Sandbox3" unique_id=907282274 instance=ExtResource("1_7whys")]
+script = ExtResource("2_ngrqx")
+enemyScene = ExtResource("2_b2xli")
+
+[node name="Line2D" parent="basicLine4" parent_id_path=PackedInt32Array(699185854) index="0" unique_id=499386963]
+position = Vector2(8612.554, -110.57141)
+scale = Vector2(5.3986487, 1.1607143)
+points = PackedVector2Array(-2098, -592, -2018.3854, 416.61536, -1858.3453, 477.7846, -1583.0912, 416.61536, -1440.4629, 421.7846, -1306.7258, -542.2769)
+
+[node name="SpawnPoint" parent="." index="3" unique_id=1546390933]
+position = Vector2(-1308, -60)
+
+[node name="Complete" parent="." index="4" unique_id=606329599]
+position = Vector2(1571, 1657)
+
+[node name="SpawnPoint2" type="Marker2D" parent="." index="6" unique_id=71853170]
+position = Vector2(735, 246)

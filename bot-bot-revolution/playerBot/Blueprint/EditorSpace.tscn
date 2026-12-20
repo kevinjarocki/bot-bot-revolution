@@ -599,11 +599,13 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_as1oc")
 text = "Start Level"
 
 [node name="EnemyNameEdit" type="LineEdit" parent="HBoxContainer" unique_id=1177189241]
+visible = false
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 placeholder_text = "Enemy Name"
 
 [node name="SaveEnemyButton" type="Button" parent="HBoxContainer" unique_id=551290536]
+visible = false
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 text = "ExportBot"
