@@ -617,3 +617,37 @@ func _on_pivot_slider_value_changed(value: float) -> void:
 		crankPart.pivotDistance = value
 		crankPart.applyCrank() # moves the pin and resizes the arm
 	_update_part_controls()
+
+
+func _on_save_enemy_button_pressed() -> void:
+	saveEnemy($HBoxContainer/EnemyNameEdit.text)
+	
+func saveEnemy(enemyName : String) -> void:
+	if enemyName.is_empty() or line2Dnode.points.is_empty():
+		status_label.text = "Paint a chassis and give it a name first"
+		return
+	_pack_up_bot()
+	gameplayBlockingRect.queue_free()
+	
+	var enemy: RigidBody2D = BotHolder.playerBot.duplicate()
+	enemy.set_script(preload("res://enemyBots/enemyBot.gd"))
+	enemy.name = enemyName
+	for node in enemy.find_children("*", "", true, false):
+		if node is Camera2D:
+			node.free() # enemies dont need your camera
+			continue
+		if node.owner == null:
+			node.owner = enemy # only owned nodes get saved
+		if node.scene_file_path != "":
+			enemy.set_editable_instance(node, true) # keeps joint node a inside wheel scenes
+		if node is Gear and node.data != null:
+			node.data.resource_local_to_scene = true # each enemy copy gets its own motor data
+	for node in enemy.find_children("*", "", true, false):
+		for connection in node.get_incoming_connections():
+			if connection.flags & CONNECT_PERSIST:
+				connection.signal.disconnect(connection.callable) # part scenes remake these when loaded
+	var scene := PackedScene.new()
+	scene.pack(enemy)
+	ResourceSaver.save(scene, "res://enemyBots/" + enemyName + ".tscn")
+	enemy.free() # the copy never entered the tree so free it ourselves
+	status_label.text = "Saved enemyBots/" + enemyName + ".tscn"

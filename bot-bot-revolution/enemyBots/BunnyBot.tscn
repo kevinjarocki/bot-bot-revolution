@@ -1,0 +1,421 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://enemyBots/enemyBot.gd" id="1_wpf1j"]
+[ext_resource type="PackedScene" path="res://mechanicalParts/quickReturn.tscn" id="2_1wl0c"]
+[ext_resource type="Script" path="res://mechanicalParts/quick_return.gd" id="3_7cbcs"]
+[ext_resource type="Script" path="res://mechanicalParts/gearScript.gd" id="4_ie4k1"]
+[ext_resource type="Resource" path="res://mechanicalParts/crankData.tres" id="5_16dkt"]
+[ext_resource type="Script" path="res://mechanicalParts/gear_drawing.gd" id="6_16cb8"]
+[ext_resource type="Texture2D" path="res://mechanicalParts/tooth.png" id="7_stsy5"]
+[ext_resource type="Texture2D" path="res://playerBot/Blueprint/dot.png" id="8_imptn"]
+[ext_resource type="Script" path="res://mechanicalParts/axle_pin.gd" id="9_dlm7g"]
+[ext_resource type="AudioStream" path="res://audio/voice/motor.wav" id="10_x5asf"]
+[ext_resource type="Texture2D" path="res://GameArt/gearDecal.png" id="11_aptwd"]
+[ext_resource type="Script" path="res://mechanicalParts/livePart.gd" id="12_kw1lo"]
+[ext_resource type="PackedScene" path="res://mechanicalParts/gearScene.tscn" id="13_fn8sl"]
+[ext_resource type="Script" path="res://mechanicalParts/gearData.gd" id="14_p1sws"]
+[ext_resource type="PackedScene" path="res://mechanicalParts/piston.tscn" id="15_gtdvt"]
+[ext_resource type="Script" path="res://mechanicalParts/piston.gd" id="16_qodh5"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wpf1j"]
+friction = 0.1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w5mym"]
+resource_local_to_scene = true
+radius = 70.5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gi1yx"]
+resource_local_to_scene = true
+radius = 59.5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_syp7s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ooub0"]
+resource_local_to_scene = true
+size = Vector2(12, 136)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0crvv"]
+radius = 15.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_08nif"]
+resource_local_to_scene = true
+radius = 70.5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mq07e"]
+resource_local_to_scene = true
+radius = 59.5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r2qrf"]
+resource_local_to_scene = true
+size = Vector2(12, 136)
+
+[sub_resource type="Resource" id="Resource_1wl0c"]
+resource_local_to_scene = true
+script = ExtResource("14_p1sws")
+teeth = 13
+isMotorized = true
+motorPower = 720000000.0
+motorRpm = 80
+motorReversed = true
+metadata/_custom_type_script = "uid://b263y6gwqnv86"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uwtlb"]
+resource_local_to_scene = true
+radius = 63.3
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iql6c"]
+resource_local_to_scene = true
+radius = 52.3
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s34g0"]
+resource_local_to_scene = true
+radius = 70.5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rfalo"]
+resource_local_to_scene = true
+radius = 59.5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h11vp"]
+size = Vector2(50, 27)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h1wbl"]
+radius = 15.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ts7bl"]
+size = Vector2(20, 131)
+
+[node name="BunnyBot" type="RigidBody2D" unique_id=1459623868]
+mass = 3.23909
+physics_material_override = SubResource("PhysicsMaterial_wpf1j")
+script = ExtResource("1_wpf1j")
+
+[node name="_CollisionPolygon2D_87" type="CollisionPolygon2D" parent="." unique_id=1718785523]
+polygon = PackedVector2Array(19.448395, -64.96561, -28.551605, -52.965607, -52.551605, -16.965607, -64.551605, -4.9656067, -124.551605, -4.9656067, -136.5516, 7.0343933, -172.5516, 7.0343933, -184.5516, 19.034393, -172.5516, 55.03441, -136.5516, 67.03441, -112.551605, 91.03441, -64.551605, 103.03441, -16.551605, 103.03441, -16.551605, 79.03441, 7.448395, 79.03441, 43.448395, 103.03441, 115.44827, 103.03441, 127.44827, 91.03441, 127.44827, 43.03441, 115.44827, 7.0343933, 115.44827, -28.965607, 139.44827, -52.965607, 139.44827, -76.96561, 127.44827, -112.96561, 91.44827, -136.9656, 55.448273, -136.9656, 19.448395, -112.96561, 19.448395, -88.96561, 19.448395, -64.96561)
+
+[node name="_Line2D_88" type="Line2D" parent="." unique_id=201595880]
+points = PackedVector2Array(19.448395, -64.96561, -28.551605, -52.965607, -52.551605, -16.965607, -64.551605, -4.9656067, -124.551605, -4.9656067, -136.5516, 7.0343933, -172.5516, 7.0343933, -184.5516, 19.034393, -172.5516, 55.03441, -136.5516, 67.03441, -112.551605, 91.03441, -64.551605, 103.03441, -16.551605, 103.03441, -16.551605, 79.03441, 7.448395, 79.03441, 43.448395, 103.03441, 115.44827, 103.03441, 127.44827, 91.03441, 127.44827, 43.03441, 115.44827, 7.0343933, 115.44827, -28.965607, 139.44827, -52.965607, 139.44827, -76.96561, 127.44827, -112.96561, 91.44827, -136.9656, 55.448273, -136.9656, 19.448395, -112.96561, 19.448395, -88.96561, 19.448395, -64.96561)
+
+[node name="QuickReturn" parent="." unique_id=641755891 instance=ExtResource("2_1wl0c")]
+position = Vector2(92.00003, 84.9998)
+rotation = -2.094395
+script = ExtResource("3_7cbcs")
+pivotDistance = 40.0
+metadata/part_name = "Quick Return"
+
+[node name="Gear" parent="QuickReturn" index="0" unique_id=579158803]
+process_physics_priority = -1
+rotation = 943.918
+script = ExtResource("4_ie4k1")
+data = ExtResource("5_16dkt")
+
+[node name="gearDrawing" parent="QuickReturn/Gear" index="0" unique_id=8637574]
+script = ExtResource("6_16cb8")
+radius = 54.0
+teeth = 15
+tooth_texture = ExtResource("7_stsy5")
+
+[node name="meshArea" parent="QuickReturn/Gear" index="1" unique_id=1918827377]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" parent="QuickReturn/Gear/meshArea" index="0" unique_id=1964742267]
+shape = SubResource("CircleShape2D_w5mym")
+
+[node name="CollisionShape2D" parent="QuickReturn/Gear/bodyArea" parent_id_path=PackedInt32Array(641755891, 579158803, 1142921721) index="0" unique_id=1977651252]
+shape = SubResource("CircleShape2D_gi1yx")
+debug_color = Color(0.70196074, 0.17503338, 0.19598708, 0.41960785)
+
+[node name="crankArt" parent="QuickReturn/Gear" index="3" unique_id=1467965794]
+modulate = Color(0.21133202, 0.2117647, 0.036273487, 1)
+position = Vector2(30, 0)
+texture = ExtResource("8_imptn")
+
+[node name="AxlePin" parent="QuickReturn/Gear" index="4" unique_id=231798946]
+script = ExtResource("9_dlm7g")
+
+[node name="pinFinder" parent="QuickReturn/Gear" index="5" unique_id=955279145]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" parent="QuickReturn/Gear/pinFinder" index="0" unique_id=746891167]
+shape = SubResource("CircleShape2D_syp7s")
+
+[node name="AudioStreamPlayer" parent="QuickReturn/Gear" index="6" unique_id=1423116472]
+stream = ExtResource("10_x5asf")
+autoplay = true
+bus = &"Motors"
+
+[node name="Sprite2D" parent="QuickReturn/Gear" index="7" unique_id=1035104931]
+position = Vector2(0.4843757, -13)
+scale = Vector2(0.43710938, 0.65000004)
+texture = ExtResource("11_aptwd")
+
+[node name="ArmPin" parent="QuickReturn" index="1" unique_id=360347028]
+position = Vector2(0, 40)
+node_a = NodePath("../..")
+node_b = NodePath("../Arm")
+
+[node name="Arm" parent="QuickReturn" index="2" unique_id=1258479004]
+position = Vector2(0, 40)
+rotation = 0.36389086
+mass = 0.1
+freeze = true
+script = ExtResource("12_kw1lo")
+
+[node name="CollisionShape2D" parent="QuickReturn/Arm" index="0" unique_id=1279401461]
+position = Vector2(0, -68)
+shape = SubResource("RectangleShape2D_ooub0")
+
+[node name="AxlePin" parent="QuickReturn/Arm" index="1" unique_id=1633200867]
+position = Vector2(0, -136)
+script = ExtResource("9_dlm7g")
+
+[node name="Area2D" parent="QuickReturn/Arm/AxlePin" index="0" unique_id=813564239]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="QuickReturn/Arm/AxlePin/Area2D" index="0" unique_id=898551172]
+shape = SubResource("CircleShape2D_0crvv")
+
+[node name="QuickReturn2" parent="." unique_id=2086805154 instance=ExtResource("2_1wl0c")]
+position = Vector2(-87.99994, 48.9998)
+rotation = -1.8325956
+scale = Vector2(0.9999998, 0.9999998)
+script = ExtResource("3_7cbcs")
+pivotDistance = 40.0
+metadata/part_name = "Quick Return"
+
+[node name="Gear" parent="QuickReturn2" index="0" unique_id=579158803]
+process_physics_priority = -1
+rotation = 984.07196
+script = ExtResource("4_ie4k1")
+data = ExtResource("5_16dkt")
+
+[node name="gearDrawing" parent="QuickReturn2/Gear" index="0" unique_id=8637574]
+script = ExtResource("6_16cb8")
+radius = 54.0
+teeth = 15
+tooth_texture = ExtResource("7_stsy5")
+
+[node name="meshArea" parent="QuickReturn2/Gear" index="1" unique_id=1918827377]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" parent="QuickReturn2/Gear/meshArea" index="0" unique_id=1964742267]
+shape = SubResource("CircleShape2D_08nif")
+
+[node name="CollisionShape2D" parent="QuickReturn2/Gear/bodyArea" parent_id_path=PackedInt32Array(2086805154, 579158803, 1142921721) index="0" unique_id=1977651252]
+shape = SubResource("CircleShape2D_mq07e")
+debug_color = Color(0.70196074, 0.17503338, 0.19598708, 0.41960785)
+
+[node name="crankArt" parent="QuickReturn2/Gear" index="3" unique_id=1467965794]
+modulate = Color(0.21133202, 0.2117647, 0.036273487, 1)
+position = Vector2(30, 0)
+texture = ExtResource("8_imptn")
+
+[node name="AxlePin" parent="QuickReturn2/Gear" index="4" unique_id=231798946]
+script = ExtResource("9_dlm7g")
+
+[node name="pinFinder" parent="QuickReturn2/Gear" index="5" unique_id=955279145]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" parent="QuickReturn2/Gear/pinFinder" index="0" unique_id=746891167]
+shape = SubResource("CircleShape2D_syp7s")
+
+[node name="AudioStreamPlayer" parent="QuickReturn2/Gear" index="6" unique_id=1423116472]
+stream = ExtResource("10_x5asf")
+autoplay = true
+bus = &"Motors"
+
+[node name="Sprite2D" parent="QuickReturn2/Gear" index="7" unique_id=1035104931]
+position = Vector2(0.4843757, -13)
+scale = Vector2(0.43710938, 0.65000004)
+texture = ExtResource("11_aptwd")
+
+[node name="ArmPin" parent="QuickReturn2" index="1" unique_id=360347028]
+position = Vector2(0, 40)
+node_a = NodePath("../..")
+node_b = NodePath("../Arm")
+
+[node name="Arm" parent="QuickReturn2" index="2" unique_id=1258479004]
+position = Vector2(0, 40)
+rotation = -0.34688285
+mass = 0.1
+freeze = true
+script = ExtResource("12_kw1lo")
+
+[node name="CollisionShape2D" parent="QuickReturn2/Arm" index="0" unique_id=1279401461]
+position = Vector2(0, -68)
+shape = SubResource("RectangleShape2D_r2qrf")
+
+[node name="AxlePin" parent="QuickReturn2/Arm" index="1" unique_id=1633200867]
+position = Vector2(0, -136)
+script = ExtResource("9_dlm7g")
+
+[node name="Area2D" parent="QuickReturn2/Arm/AxlePin" index="0" unique_id=813564239]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="QuickReturn2/Arm/AxlePin/Area2D" index="0" unique_id=898551172]
+shape = SubResource("CircleShape2D_0crvv")
+
+[node name="Gear" parent="." unique_id=760834500 instance=ExtResource("13_fn8sl")]
+process_physics_priority = -1
+position = Vector2(8.000092, 12.9999695)
+rotation = -2.84735
+scale = Vector2(0.9999998, 0.9999998)
+script = ExtResource("4_ie4k1")
+data = SubResource("Resource_1wl0c")
+metadata/part_name = "Precise Rev Core"
+
+[node name="gearDrawing" parent="Gear" index="0" unique_id=8637574]
+script = ExtResource("6_16cb8")
+radius = 46.800000000000004
+teeth = 13
+tooth_texture = ExtResource("7_stsy5")
+
+[node name="meshArea" parent="Gear" index="1" unique_id=1918827377]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" parent="Gear/meshArea" index="0" unique_id=1964742267]
+shape = SubResource("CircleShape2D_uwtlb")
+
+[node name="CollisionShape2D" parent="Gear/bodyArea" parent_id_path=PackedInt32Array(760834500, 1142921721) index="0" unique_id=1977651252]
+shape = SubResource("CircleShape2D_iql6c")
+debug_color = Color(0.70196074, 0.17503338, 0.19598708, 0.41960785)
+
+[node name="crankArt" parent="Gear" index="3" unique_id=1467965794]
+visible = false
+modulate = Color(0.21133202, 0.2117647, 0.036273487, 1)
+position = Vector2(50, 0)
+texture = ExtResource("8_imptn")
+
+[node name="AxlePin" parent="Gear" index="4" unique_id=231798946]
+script = ExtResource("9_dlm7g")
+
+[node name="pinFinder" parent="Gear" index="5" unique_id=955279145]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" parent="Gear/pinFinder" index="0" unique_id=746891167]
+shape = SubResource("CircleShape2D_syp7s")
+
+[node name="AudioStreamPlayer" parent="Gear" index="6" unique_id=1423116472]
+stream = ExtResource("10_x5asf")
+pitch_scale = 0.5466667
+autoplay = true
+bus = &"Motors"
+
+[node name="Sprite2D" parent="Gear" index="7" unique_id=1035104931]
+position = Vector2(0.4843757, -13)
+scale = Vector2(0.43710938, 0.65000004)
+texture = ExtResource("11_aptwd")
+
+[node name="Piston" parent="." unique_id=925559695 instance=ExtResource("15_gtdvt")]
+position = Vector2(79.44827, -76.96561)
+rotation = 2.8797932
+script = ExtResource("16_qodh5")
+metadata/part_name = "Piston"
+
+[node name="Gear" parent="Piston" index="0" unique_id=579158803]
+process_physics_priority = -1
+rotation = 886.628
+script = ExtResource("4_ie4k1")
+data = ExtResource("5_16dkt")
+
+[node name="gearDrawing" parent="Piston/Gear" index="0" unique_id=8637574]
+script = ExtResource("6_16cb8")
+radius = 54.0
+teeth = 15
+tooth_texture = ExtResource("7_stsy5")
+
+[node name="meshArea" parent="Piston/Gear" index="1" unique_id=1918827377]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" parent="Piston/Gear/meshArea" index="0" unique_id=1964742267]
+shape = SubResource("CircleShape2D_s34g0")
+
+[node name="CollisionShape2D" parent="Piston/Gear/bodyArea" parent_id_path=PackedInt32Array(925559695, 579158803, 1142921721) index="0" unique_id=1977651252]
+shape = SubResource("CircleShape2D_rfalo")
+debug_color = Color(0.70196074, 0.17503338, 0.19598708, 0.41960785)
+
+[node name="crankArt" parent="Piston/Gear" index="3" unique_id=1467965794]
+modulate = Color(0.21133202, 0.2117647, 0.036273487, 1)
+position = Vector2(30, 0)
+texture = ExtResource("8_imptn")
+
+[node name="AxlePin" parent="Piston/Gear" index="4" unique_id=231798946]
+script = ExtResource("9_dlm7g")
+
+[node name="pinFinder" parent="Piston/Gear" index="5" unique_id=955279145]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" parent="Piston/Gear/pinFinder" index="0" unique_id=746891167]
+shape = SubResource("CircleShape2D_syp7s")
+
+[node name="AudioStreamPlayer" parent="Piston/Gear" index="6" unique_id=1423116472]
+stream = ExtResource("10_x5asf")
+autoplay = true
+bus = &"Motors"
+
+[node name="Sprite2D" parent="Piston/Gear" index="7" unique_id=1035104931]
+position = Vector2(0.4843757, -13)
+scale = Vector2(0.43710938, 0.65000004)
+texture = ExtResource("11_aptwd")
+
+[node name="GrooveJoint2D" parent="Piston" index="1" unique_id=1437251600]
+position = Vector2(0, 145)
+node_a = NodePath("../..")
+node_b = NodePath("PistonHeadRigid2D")
+length = 60.0
+initial_offset = 30.0
+
+[node name="PistonHeadRigid2D" parent="Piston/GrooveJoint2D" index="0" unique_id=1770241377]
+position = Vector2(0, 30)
+freeze = true
+script = ExtResource("12_kw1lo")
+
+[node name="CollisionShape2D" parent="Piston/GrooveJoint2D/PistonHeadRigid2D" index="0" unique_id=1007483871]
+shape = SubResource("RectangleShape2D_h11vp")
+
+[node name="Sprite2D" parent="Piston/GrooveJoint2D/PistonHeadRigid2D" index="1" unique_id=833268561]
+position = Vector2(0, 19.300417)
+scale = Vector2(1.26, 0.545)
+texture = ExtResource("8_imptn")
+
+[node name="AxlePin" parent="Piston/GrooveJoint2D/PistonHeadRigid2D" index="2" unique_id=2067903729]
+script = ExtResource("9_dlm7g")
+
+[node name="Area2D" parent="Piston/GrooveJoint2D/PistonHeadRigid2D/AxlePin" index="0" unique_id=1140654966]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" parent="Piston/GrooveJoint2D/PistonHeadRigid2D/AxlePin/Area2D" index="0" unique_id=1560275001]
+shape = SubResource("CircleShape2D_h1wbl")
+
+[node name="Shaft" parent="Piston/GrooveJoint2D" index="1" unique_id=235121280]
+position = Vector2(1554.719, 1311.9233)
+
+[node name="CollisionShape2D" parent="Piston/GrooveJoint2D/Shaft" index="0" unique_id=2034343959]
+position = Vector2(0, -35.5)
+shape = SubResource("RectangleShape2D_ts7bl")
+
+[node name="DampedSpringJoint2D" parent="Piston" index="2" unique_id=799895400]
+node_a = NodePath("../..")
+node_b = NodePath("../GrooveJoint2D/PistonHeadRigid2D")
+length = 175.0
+rest_length = 194.30042
+stiffness = 2000.0
+damping = 0.01
+
+[editable path="QuickReturn"]
+[editable path="QuickReturn/Gear"]
+[editable path="QuickReturn2"]
+[editable path="QuickReturn2/Gear"]
+[editable path="Gear"]
+[editable path="Piston"]
+[editable path="Piston/Gear"]

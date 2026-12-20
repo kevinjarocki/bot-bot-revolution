@@ -35,16 +35,17 @@ wait_time = 7.0
 one_shot = true
 autostart = true
 
-[node name="Line2D" parent="basicLine4" parent_id_path=PackedInt32Array(699185854) index="0" unique_id=499386963]
-position = Vector2(1.3497314, 118.90729)
-scale = Vector2(1.0293428, 0.37086093)
-points = PackedVector2Array(1250.9442, -1148.4286, 1368.4949, -762.8393, 1339.3501, -255.91074, 1205.2839, -53.67859, 867.2042, -40.196472, 807.9431, -88.73218, 743.82446, -50.982178, 265.84952, -61.767883, 160.92819, -137.26788, 56.978394, -61.767883, -313.16074, -83.339294, -372.42184, -107.60718, -434.59744, -83.339294, -885.37054, -48.285767, -1008.75024, -299.0536, -1034.9806, -797.8929, -989.3203, -1097.1964)
+[node name="basicLine4" parent="." index="2" unique_id=699185854]
+position = Vector2(0, 0)
+
+[node name="Line2D" parent="basicLine4" index="0" unique_id=499386963]
+points = PackedVector2Array(1250.9442, -1148.4286, 1368.4949, -762.8393, 1339.3501, -255.91074, 1205.2839, -53.67859, 867.2042, -40.196472, 806, -64, 743.82446, -50.982178, 265.84952, -61.767883, 163, -78, 56.978394, -61.767883, -313.16074, -83.339294, -374, -92, -434.59744, -83.339294, -885.37054, -48.285767, -1008.75024, -299.0536, -1034.9806, -797.8929, -989.3203, -1097.1964)
 
 [node name="SpawnPoint" parent="." index="3" unique_id=1546390933]
-position = Vector2(-134, 105)
+position = Vector2(-632, -188)
 
 [node name="SpawnPoint2" type="Marker2D" parent="." index="4" unique_id=1188585277]
-position = Vector2(1116, 123)
+position = Vector2(946, -158)
 
 [node name="Complete" parent="." index="5" unique_id=606329599]
 position = Vector2(2209, 614)
