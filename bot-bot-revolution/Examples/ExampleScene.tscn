@@ -3,7 +3,8 @@
 [ext_resource type="Theme" uid="uid://na71u2kdmo3b" path="res://main_theme.tres" id="1_kyw3p"]
 [ext_resource type="Script" uid="uid://donvue5mdkawf" path="res://Examples/Example.gd" id="2_gttml"]
 [ext_resource type="PackedScene" path="res://enemyBots/BunnyBot.tscn" id="3_o8ooe"]
-[ext_resource type="PackedScene" path="res://enemyBots/ManualTransmission.tscn" id="4_cwhbs"]
+[ext_resource type="PackedScene" uid="uid://fb60ckg3xmki" path="res://enemyBots/ManualTransmission.tscn" id="4_cwhbs"]
+[ext_resource type="PackedScene" path="res://enemyBots/millipede.tscn" id="5_cwhbs"]
 
 [sub_resource type="Gradient" id="Gradient_tjrlb"]
 offsets = PackedFloat32Array(0, 0.4511628)
@@ -21,6 +22,9 @@ color_ramp = SubResource("Gradient_tjrlb")
 font_size = 32
 outline_size = 11
 outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cwhbs"]
+size = Vector2(1464, 905)
 
 [node name="Examples" type="Control" unique_id=1994138077]
 layout_mode = 3
@@ -64,8 +68,35 @@ text = "Back to Main Menu"
 
 [node name="BunnyBot" parent="." unique_id=1459623868 instance=ExtResource("3_o8ooe")]
 position = Vector2(267, 475)
+freeze = true
+
+[node name="millipede" parent="." unique_id=391146632 instance=ExtResource("5_cwhbs")]
+position = Vector2(800, 150)
+freeze = true
+
+[node name="ZeroGrav" type="Area2D" parent="." unique_id=440270965]
+gravity_space_override = 3
+gravity = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZeroGrav" unique_id=1339000388]
+position = Vector2(578, 365.5)
+shape = SubResource("RectangleShape2D_cwhbs")
 
 [node name="ManualTransmission" parent="." unique_id=1416683311 instance=ExtResource("4_cwhbs")]
-position = Vector2(736, 454)
+position = Vector2(751, 453)
+freeze = true
 
 [connection signal="pressed" from="btnBack" to="." method="_on_btn_back_pressed"]
+
+[editable path="ManualTransmission"]
+[editable path="ManualTransmission/Gear"]
+[editable path="ManualTransmission/Piston"]
+[editable path="ManualTransmission/Piston/Gear"]
+[editable path="ManualTransmission/Piston/GrooveJoint2D/PistonHeadRigid2D/Gear2"]
+[editable path="ManualTransmission/Gear3"]
+[editable path="ManualTransmission/Gear3/Wheel"]
+[editable path="ManualTransmission/Gear4"]
+[editable path="ManualTransmission/Gear5"]
+[editable path="ManualTransmission/Gear5/Wheel"]
+[editable path="ManualTransmission/Gear6"]
+[editable path="ManualTransmission/Gear6/Wheel"]
