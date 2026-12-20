@@ -9,11 +9,9 @@ extends Control
 # -1 means unlimited
 var remaining := -1
 
-
 func _ready() -> void:
 	_update_sample_from_gear_data()
 	update_availability(0)
-
 
 # placed = how many of this part are already in the blueprint
 func update_availability(placed: int) -> void:
@@ -72,7 +70,6 @@ func _get_drag_data(_at_position: Vector2) -> Variant:
 		"part_name": part_name,
 	}
 
-
 func _get_preview_texture() -> Texture2D:
 	if "texture" in self:
 		return get("texture") as Texture2D
@@ -80,7 +77,6 @@ func _get_preview_texture() -> Texture2D:
 	if viewport != null:
 		return viewport.get_texture()
 	return null
-
 
 func _get_gear_drawing_data() -> Dictionary:
 	var sample := get_node_or_null("SubViewport/SampleGear")
@@ -92,7 +88,6 @@ func _get_gear_drawing_data() -> Dictionary:
 		"tooth_size": sample.tooth_size,
 		"tooth_texture": sample.tooth_texture,
 	}
-
 
 func _get_gear_data() -> Variant:
 	if part_gear_data == null:

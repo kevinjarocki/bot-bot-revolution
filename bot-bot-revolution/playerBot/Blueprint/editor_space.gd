@@ -385,7 +385,7 @@ func _on_wall_button_toggled(toggled_on: bool) -> void:
 			_make_chasis_line(line2Dnode.points[0])
 			
 		wallToggleBtn.button_pressed = false
-		wallToggleBtn.text = "Wall Piece"
+		wallToggleBtn.text = "Paint a chassis"
 		$WallsTooltip.visible = false
 	
 	pass # Replace with function body.
