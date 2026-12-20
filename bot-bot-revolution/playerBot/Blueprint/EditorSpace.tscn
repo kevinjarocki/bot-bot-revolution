@@ -632,11 +632,6 @@ label_settings = SubResource("LabelSettings_b280r")
 
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=860286033]
 layout_mode = 2
-text = "Heres where you create your Bots
-Power with a motor
-Use gears to move that motion around
-Paint a chassis/frame around your bot 
-Make sure your axles are inside the chassis"
 autowrap_mode = 3
 
 [node name="Brush" type="Sprite2D" parent="." unique_id=1367566328]
