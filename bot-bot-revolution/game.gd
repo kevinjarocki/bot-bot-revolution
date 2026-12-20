@@ -67,6 +67,16 @@ const LEVEL_7_PARTS := {
 	SAW: 1,
 }
 
+const LEVEL_8_PARTS := {
+	STARTER_REV_CORE: 0,
+	REFINED_REV_CORE: 0,
+	PRECISE_REV_CORE: 3,
+	GEAR: 8,
+	WHEEL: 4,
+	SAW: 2,
+	PISTON: 2,
+}
+
 const LEVELS := {
 	1: {"name": "Level 1 - Move", "scene": "res://levels/level1.tscn", "parts": LEVEL_1_PARTS},
 	2: {"name": "Level 2 - Climb", "scene": "res://levels/level2.tscn", "parts": LEVEL_2_PARTS},
@@ -75,6 +85,7 @@ const LEVELS := {
 	5: {"name": "Level 5 - Destroy", "scene": "res://levels/crateLvl.tscn", "parts": LEVEL_5_PARTS},
 	6: {"name": "Level 6 - Battle", "scene": "res://levels/level4Attack.tscn", "parts": LEVEL_6_PARTS},
 	7: {"name": "Level 7 - Hunt", "scene": "res://levels/level5.tscn", "parts": LEVEL_7_PARTS},
+	8: {"name": "Level 8 - Leap", "scene": "res://levels/BigJump.tscn", "parts": LEVEL_8_PARTS},
 }
 
 # Part name -> number of that part available in the current level.

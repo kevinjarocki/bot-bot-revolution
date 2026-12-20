@@ -101,7 +101,7 @@ layout_mode = 2
 text = "Gear"
 horizontal_alignment = 1
 
-[node name="GearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/GearPistonRow/GearEntry" node_paths=PackedStringArray("name_label") unique_id=224124609]
+[node name="GearItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/GearPistonRow/GearEntry" unique_id=224124609 node_paths=PackedStringArray("name_label")]
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 stretch = true
@@ -138,7 +138,7 @@ layout_mode = 2
 text = "Piston"
 horizontal_alignment = 1
 
-[node name="PistonItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/GearPistonRow/PistonEntry" node_paths=PackedStringArray("name_label") unique_id=1650000003]
+[node name="PistonItem" type="SubViewportContainer" parent="PanelContainer/VBoxContainer/GearPistonRow/PistonEntry" unique_id=1650000003 node_paths=PackedStringArray("name_label")]
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 stretch = true
