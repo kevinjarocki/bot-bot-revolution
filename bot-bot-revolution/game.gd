@@ -127,7 +127,9 @@ const LEVELS := {
 	8: {"name": "Level 8 - Leap", "scene": "res://levels/BigJump.tscn", "parts": LEVEL_8_PARTS, "help": ""},
 	9: {"name": "Level 9 - Hop Along", "scene": "res://levels/HopAlong.tscn", "parts": LEVEL_9_PARTS, "help": "Use pistons and quick returns to move the chasis to the finish line."},
 	10: {"name": "Level 10 - Whack Attack", "scene": "res://levels/WhackAttack.tscn", "parts": LEVEL_9_PARTS, "help": "Break the boxes using any tools provided, like whack-a-mole!"},
-  	12: {"name": "Bonus Levels - SkiJump", "scene": "res://levels/SkiJump.tscn", "parts": PARTS_99, "help": ""},
+	12: {"name": "Bonus Levels - SkiJump", "scene": "res://levels/SkiJump.tscn", "parts": PARTS_99, "help": ""},
+	13: {"name": "Bonus Levels - Hammertime", "scene": "res://levels/HammerScene.tscn", "parts": PARTS_99, "help": ""},
+	14: {"name": "Bonus Levels - Trash Talk", "scene": "res://levels/BoxerScene.tscn", "parts": PARTS_99, "help": ""},
 }
 
 # Part name -> number of that part available in the current level.
