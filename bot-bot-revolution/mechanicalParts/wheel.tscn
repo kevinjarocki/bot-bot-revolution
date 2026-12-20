@@ -27,9 +27,11 @@ stream_2/stream = ExtResource("6_e003h")
 
 [node name="Wheel" type="RigidBody2D" unique_id=1376154193]
 input_pickable = true
+mass = 0.5
 physics_material_override = SubResource("PhysicsMaterial_l5kno")
 inertia = 1250.0
 linear_damp_mode = 1
+angular_damp_mode = 1
 script = ExtResource("1_nfgq8")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=615673714]

@@ -9,6 +9,7 @@ rough = true
 bounce = 0.05
 
 [node name="Saw" unique_id=1376154193 instance=ExtResource("1_tjuir")]
+mass = 0.1
 physics_material_override = SubResource("PhysicsMaterial_axoqb")
 script = ExtResource("2_mj7u7")
 damage = 10.0

@@ -14,4 +14,4 @@ points = PackedVector2Array(-1119, -310, -1069, 44, -331, 61, -87.75, 57.25, 37.
 position = Vector2(-3056, -121)
 
 [node name="Complete" parent="." index="4" unique_id=606329599]
-position = Vector2(10357, 4632)
+position = Vector2(10616, 4755)

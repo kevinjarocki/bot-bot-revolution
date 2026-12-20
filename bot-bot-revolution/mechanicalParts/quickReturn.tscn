@@ -14,6 +14,8 @@ radius = 15.0
 
 [node name="QuickReturn" type="Node2D" unique_id=641755891]
 script = ExtResource("1_s3bke")
+twistStiffness = 7200000.0
+twistDamping = 100000.0
 
 [node name="Gear" parent="." unique_id=579158803 instance=ExtResource("2_lwpgl")]
 data = ExtResource("3_hltj8")

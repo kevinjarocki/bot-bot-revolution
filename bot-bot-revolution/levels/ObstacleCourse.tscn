@@ -12,7 +12,7 @@ font_size = 30
 outline_size = 2
 outline_color = Color(0.124543816, 0.12812501, 0.12653944, 1)
 
-[node name="Sandbox2" unique_id=907282274 instance=ExtResource("1_gejl2")]
+[node name="Sandbox3" unique_id=907282274 instance=ExtResource("1_gejl2")]
 
 [node name="Label" type="Label" parent="CanvasLayer" parent_id_path=PackedInt32Array(1086882352) index="3" unique_id=2057677405]
 custom_minimum_size = Vector2(300, 500)
@@ -46,7 +46,7 @@ scale = Vector2(2, 2)
 
 [node name="Line2D" parent="basicLine4" index="0" unique_id=499386963]
 position = Vector2(-94, 149)
-points = PackedVector2Array(1286, -35, 1240, 58, 1169, 74, 1127, 84, 1087, 98, 1015, 134, 958, 170, 849, 187, 756, 178, 710, 149, 686, 101, 643, 63, 583, 56, 552, 65, 444, 108, 391, 116)
+points = PackedVector2Array(1310, -147, 1298.5, -56.5, 1266, 14, 1232.5, 47, 1169, 74, 1127, 84, 1087, 98, 1015, 134, 943, 158, 860.5, 167, 771, 161, 722, 139.5, 682.5, 111, 637, 81.5, 591, 75, 549, 82, 444, 108, 364.5, 107.5, 259.5, 90.5, 177, 59.5)
 
 [node name="SpawnPoint" parent="." index="4" unique_id=1546390933]
 position = Vector2(-133, -38)
