@@ -294,7 +294,7 @@ func _on_wheel_radius_slider_value_changed(value: float) -> void:
 func _input(event):
 	
 	if $DeleteOverlay.delete_mode and event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
-		if !$EditingGrid.get_global_rect().has_point(get_global_mouse_position()):
+		if !$EditingGrid.get_global_rect().has_point(get_global_mouse_position()) and !$HBoxContainer/DeleteModeButton.is_hovered():
 			$HBoxContainer/DeleteModeButton.button_pressed = false
 		return
 	
