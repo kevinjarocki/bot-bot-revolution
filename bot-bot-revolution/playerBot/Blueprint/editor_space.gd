@@ -534,9 +534,9 @@ func _pack_up_bot():
 	BotHolder.playerBot = playerBotRigid
 	
 	_draw_Bot()
-	
+	return true
 	#Launch level
-	get_tree().change_scene_to_file(level_scene)
+	#get_tree().change_scene_to_file(level_scene)
 
 #You press top right button and now we create the bot and send it over to the selected level (or the sandbox if none)
 func _on_launch_pressed() -> void:
@@ -593,7 +593,6 @@ func saveEnemy(enemyName : String) -> void:
 		status_label.text = "Paint a chassis and give it a name first"
 		return
 	_pack_up_bot()
-	gameplayBlockingRect.queue_free()
 	
 	var enemy: RigidBody2D = BotHolder.playerBot.duplicate()
 	enemy.set_script(preload("res://enemyBots/enemyBot.gd"))
