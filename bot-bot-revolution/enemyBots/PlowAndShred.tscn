@@ -123,6 +123,7 @@ radius = 50.0
 mass = 7.0341697
 physics_material_override = SubResource("PhysicsMaterial_tsfvo")
 script = ExtResource("1_vqcx4")
+maxHealth = 5000
 
 [node name="_CollisionPolygon2D_133" type="CollisionPolygon2D" parent="." unique_id=6187056]
 polygon = PackedVector2Array(-93.42856, -70.28572, -105.42856, -46.28572, -105.42856, -22.28572, -129.42856, 13.714279, -165.42856, 49.71428, -189.42856, 73.71428, -45.42856, 61.71428, 158.57144, 85.71428, 206.57144, 85.71428, 242.57144, 85.71428, 242.57144, -82.28572, 74.57144, -82.28572, 2.5714417, -82.28572, -93.42856, -70.28572)
